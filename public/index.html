@@ -5,446 +5,256 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Application of Artificial Intelligence in Accounting | DPS Doranda, Ranchi</title>
 <style>
-:root{--bg:#f5f6ff;--card:#fff;--ink:#1b1f3b;--mute:#6b7194;--line:#e6e8f5;--brand:#5b5bf0;--brand2:#7c5cff;--soft:#eef0ff;
---good:#16a34a;--goodbg:#e8f8ee;--warn:#d97706;--warnbg:#fff4de;--bad:#e11d48;--badbg:#ffe9ee;--info:#2563eb;--infobg:#e7f0ff;
---shadow:0 1px 2px #1b1f3b0d,0 8px 24px #1b1f3b0f;--r:18px}
+:root{--navy:#0b1f3a;--navy2:#12335c;--ink:#0f172a;--mute:#64748b;--soft:#94a3b8;--line:#e2e8f0;--bg:#f4f6f9;--card:#fff;--acc:#2456d6;--acc-bg:#eaf0fe;--gold:#c9a227;
+--pos:#047857;--pos-bg:#e7f6ef;--neg:#b42318;--neg-bg:#fdecea;--amb:#b45309;--amb-bg:#fdf3e1;--sky:#0369a1;--sky-bg:#e6f3fb;--r:14px;--sh:0 1px 2px #0f172a0a,0 4px 16px #0f172a0d}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-h1,h2,h3{margin:0}
-button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block;transition:.15s}
-button:hover,.btn:hover{border-color:var(--brand);color:var(--brand)}
-button.primary,.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;font-weight:700;box-shadow:0 6px 16px #5b5bf044}
-button.primary:hover{filter:brightness(1.07);color:#fff}
-button.sm{padding:5px 11px;font-size:13px;border-radius:9px}
-button.big{padding:13px 24px;font-size:16px;border-radius:14px}
-button:disabled{opacity:.45;cursor:not-allowed}
-.danger:hover{border-color:var(--bad)!important;color:var(--bad)!important}
-.sp{flex:1}
-/* top bar */
-.top{background:linear-gradient(120deg,#171a3f,#2c2a7a);color:#fff;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}
-.logo i{background:linear-gradient(135deg,#8b8bff,#c58bff);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal}
-.top .co{color:#bfc3ff;font-size:13px}
-.top button{background:#ffffff1a;color:#fff;border-color:#ffffff30}
-.top button:hover{background:#ffffff2e;color:#fff;border-color:#fff6}
-.truth{display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:4px 6px 4px 12px;font-size:13px}
-.truth .seg{display:flex;background:#0003;border-radius:10px;padding:3px}
-.truth .seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13px}
-.truth .seg button.on{background:#fff;color:#2c2a7a;font-weight:700}
-nav{background:#fff;border-bottom:1px solid var(--line);padding:0 18px;display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:5}
-nav a{padding:14px 16px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;font-weight:700}
-nav a.on{color:var(--brand);border-color:var(--brand)}
-nav a.hide{display:none}
-main{max-width:1180px;margin:0 auto;padding:24px 18px 110px}
-.tab{display:none}.tab.on{display:block;animation:fade .25s}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.grid{display:grid;gap:16px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
-.two{grid-template-columns:1.7fr 1fr;align-items:start}.two-eq{grid-template-columns:1fr 1fr;align-items:start}
-@media(max-width:900px){.two,.two-eq{grid-template-columns:1fr}}
-.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border:1px solid #fff}
-.card h3{font-size:17px;margin-bottom:12px}
-.note{color:var(--mute);font-size:13px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;outline:none}
-input:focus,select:focus{border-color:var(--brand)}
-input[type=range]{padding:0;width:100%;accent-color:var(--brand)}
-.pos{color:var(--good)}.neg{color:var(--bad)}
-/* hero */
-.hero{background:linear-gradient(120deg,#4f46e5,#8b5cf6 60%,#c084fc);color:#fff;border-radius:24px;padding:26px 30px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px #5b5bf044}
-.hero h2{font-size:26px;line-height:1.25;margin-bottom:8px}
-.hero p{margin:0;opacity:.92;max-width:620px;font-size:16px}
-.hero .pill{display:inline-block;background:#ffffff26;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
-.hero .ringbox{text-align:center;font-size:12px;opacity:.95}
-.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
-.nx{background:#fff;border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s;border:1px solid #fff}
-.nx:hover{transform:translateY(-2px);border-color:var(--brand)}
-.nx b{display:block}.nx span.i{font-size:26px}.nx small{color:var(--mute)}
-.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
-.kpi .v{font-size:23px;font-weight:800;margin:3px 0}
-.kpi .s{font-size:12.5px;color:var(--mute)}
-canvas{width:100%;height:290px;display:block}
-.bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
-.bar .n{width:100px;color:var(--mute)}.bar .t{flex:1;background:#eef0f8;border-radius:6px;height:14px;overflow:hidden}
-.bar .t i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fb7185);border-radius:6px}.bar .a{width:92px;text-align:right}
-.ins{padding:10px 13px;border-radius:12px;margin:8px 0;font-size:14px}
-.ins.good{background:var(--goodbg);color:#0f5f2e}.ins.warn{background:var(--warnbg);color:#8a4b00}.ins.bad{background:var(--badbg);color:#9f1239}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-bottom:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-/* reconcile */
-.verdict{border-radius:20px;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-.verdict.ok{background:var(--goodbg)}.verdict.todo{background:var(--warnbg)}
-.verdict .em{font-size:40px}.verdict h2{font-size:22px}.verdict p{margin:2px 0 0;color:#4b5075}
-.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-@media(max-width:700px){.lanes{grid-template-columns:1fr}}
-.lane{background:#fff;border-radius:18px;padding:16px 18px;cursor:pointer;border:2.5px solid transparent;box-shadow:var(--shadow);transition:.15s}
-.lane:hover{transform:translateY(-2px)}.lane.on{border-color:var(--brand)}
-.lane b{font-size:32px;display:block;line-height:1.1}.lane .t{font-weight:700}.lane small{color:var(--mute)}
-.lane.g b{color:var(--good)}.lane.r b{color:var(--bad)}.lane.b b{color:var(--info)}
-.find{border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--line)}
-.find .ic{font-size:26px;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
-.find.s-high .ic{background:var(--badbg)}.find.s-medium .ic{background:var(--warnbg)}.find.s-low .ic{background:var(--infobg)}
-.find .body{flex:1}.find .ti{font-weight:800}.find .why{margin:2px 0}.find .de{color:var(--mute);font-size:13px}
-.find .am{font-weight:800;white-space:nowrap;font-size:16px}
-.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
-.t-high,.t-mismatch,.t-duplicate{background:var(--badbg);color:var(--bad)}
-.t-medium,.t-unrecorded{background:var(--warnbg);color:var(--warn)}
-.t-low,.t-timing{background:var(--infobg);color:var(--info)}
-.t-matched,.t-queried{background:var(--goodbg);color:var(--good)}
-.brs .start,.brs .end{border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:800}
-.brs .start{background:linear-gradient(120deg,#eef0ff,#f5eeff);border:1.5px solid #cfd2ff}
-.brs .end{background:var(--goodbg);margin-top:6px}.brs .end.bad{background:var(--badbg)}
-.brs .ln{display:flex;gap:10px;padding:10px 6px;border-bottom:1px dashed var(--line);align-items:flex-start}
-.brs .ln .sg{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;flex:none;margin-top:1px}
-.sg.p{background:var(--goodbg);color:var(--good)}.sg.m{background:var(--badbg);color:var(--bad)}.sg.x{background:var(--infobg);color:var(--info)}
-.brs .ln .tx{flex:1}.brs .ln .tx small{color:var(--mute);display:block}.brs .ln .n{color:var(--mute);font-size:12px}
-.brs .ln .a{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.brs .ln.zero{opacity:.45}
-/* tables */
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;color:var(--mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
-td{padding:8px;border-bottom:1px solid #f0f1f8;vertical-align:top}
-td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
-.scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
-.seg2{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
-.seg2 button{border:0;background:transparent;border-radius:9px;padding:7px 14px}.seg2 button.on{background:#fff;color:var(--brand);font-weight:800;box-shadow:var(--shadow)}
-.stat{background:var(--soft);border-radius:14px;padding:10px 16px;min-width:120px}.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:var(--mute)}
-.stats{display:flex;gap:10px;flex-wrap:wrap}
-.empty{text-align:center;padding:70px 20px}.empty .em{font-size:54px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:10px;font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:#c3cddc;background:#f8fafc}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.primary:hover{background:var(--navy2)}
+button.lg{padding:13px 24px;font-size:15.5px;border-radius:12px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.linkbtn{background:none;border:0;color:var(--acc);padding:6px 4px;font-weight:600}
+.linkbtn:hover{background:none;text-decoration:underline}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* masthead */
+.mast{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;border-bottom:3px solid var(--gold)}
+.mast .in{max-width:1120px;margin:0 auto;padding:22px 20px 20px}
+.mast .kick{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#e8d48a;font-weight:700}
+.mast h1{font-size:clamp(24px,3.6vw,38px);font-weight:750;margin:6px 0 12px;line-height:1.15}
+.mast .team{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:#b8c6dc}
+.mast .team b{font-weight:600;color:#fff;border:1px solid #ffffff3a;border-radius:99px;padding:3px 12px;background:#ffffff12}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 20px 70px}
+/* steps */
+.steps{display:flex;gap:6px;align-items:center;margin:0 0 18px;font-size:13.5px;font-weight:600;color:var(--soft);flex-wrap:wrap}
+.steps .s{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px}
+.steps .s i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#e8edf4;color:var(--mute)}
+.steps .s.on{color:var(--ink);background:#fff;box-shadow:var(--sh)}.steps .s.on i{background:var(--navy);color:#fff}
+.steps .s.done{color:var(--pos)}.steps .s.done i{background:var(--pos);color:#fff}
+.steps .ln{width:28px;height:1px;background:var(--line)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin-bottom:18px}
+.card h2{font-size:18px;font-weight:700}
+.card .sub{color:var(--mute);margin:4px 0 0}
+.head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}.sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:700;border:1px solid transparent}
+.chip.on{background:var(--pos-bg);color:var(--pos)}.chip.off{background:var(--amb-bg);color:var(--amb)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.aitag{font-size:10.5px;font-weight:800;letter-spacing:.06em;border:1px solid #b9c8f5;color:var(--acc);background:var(--acc-bg);border-radius:5px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+/* upload */
+.drops{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.drops{grid-template-columns:1fr}}
+.drop{position:relative;display:flex;gap:14px;align-items:center;border:1.5px dashed #bcc7d8;border-radius:12px;padding:20px;background:#fbfcfe;cursor:pointer;transition:.15s;min-height:104px}
+.drop:hover,.drop.over{border-color:var(--acc);background:var(--acc-bg)}
+.drop .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#eef2f8;color:var(--navy);flex:none}
+.drop .ic svg{width:24px;height:24px}
+.drop b{display:block;font-size:16px}.drop small{color:var(--mute)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop.has{border-style:solid;border-color:#9fd3bb;background:#f6fcf9}.drop.has .ic{background:var(--pos-bg);color:var(--pos)}
+.drop .fn{font-weight:700;color:var(--pos);word-break:break-all;font-size:14px}
+.drop .rm{position:relative;z-index:2;margin-left:auto;padding:4px 10px;font-size:12.5px}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.hint{color:var(--mute);font-size:13px}
+/* working */
+.work{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+@media(max-width:820px){.work{grid-template-columns:1fr}}
+.tl{position:relative}
+.st{display:flex;gap:14px;padding:10px 0;position:relative}
+.st:not(:last-child)::after{content:"";position:absolute;left:12px;top:36px;bottom:-8px;width:2px;background:var(--line)}
+.st .ico{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;background:#eef2f8;color:var(--soft);border:2px solid #fff;z-index:1}
+.st.run .ico{background:#fff;border:3px solid #cdd8f4;border-top-color:var(--acc);animation:sp .8s linear infinite}
+.st.ok .ico{background:var(--pos);color:#fff}.st.warn .ico{background:var(--amb);color:#fff}.st.fail .ico{background:var(--neg);color:#fff}
+@keyframes sp{to{transform:rotate(360deg)}}
+.st .t{font-weight:650}.st.wait .t{color:var(--soft);font-weight:500}.st .d{color:var(--mute);font-size:13.5px;margin-top:1px}
+.maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.maps span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#f8fafc;color:#334155}
+.maps span b{color:var(--acc);font-weight:700}
+.bar{height:5px;background:#e8edf4;border-radius:9px;overflow:hidden;margin:2px 0 14px}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s}
+.log{background:#0b1f3a;color:#c8d6ea;border-radius:12px;padding:14px 16px;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;height:100%;min-height:260px;max-height:420px;overflow:auto}
+.log div{white-space:pre-wrap}.log .tm{color:#6f86a8;margin-right:8px}.log .ok{color:#7ee0b0}.log .wn{color:#f1c36d}.log .er{color:#ff9b93}.log .hd{color:#fff;font-weight:700}
+.cursor::after{content:"▍";animation:bk 1s steps(2) infinite;color:#7aa2ff}@keyframes bk{50%{opacity:0}}
+/* results */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--k,#cbd5e1);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+.kpi small{display:block;color:var(--mute);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.kpi b{display:block;font-size:28px;line-height:1.25;font-weight:750;letter-spacing:-.02em}.kpi span{color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px}
+.badge.ok{background:var(--pos-bg);color:var(--pos)}.badge.no{background:var(--neg-bg);color:var(--neg)}
+table.brs{width:100%;border-collapse:collapse}
+.brs td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.brs td.n{text-align:right;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.brs small{display:block;color:var(--mute);font-size:12.5px;font-weight:400;margin-top:1px}
+.brs tr.ln{cursor:pointer;transition:background .12s}.brs tr.ln:hover td{background:#f5f8ff}
+.brs tr.ln.sel td{background:var(--acc-bg)}
+.brs tr.ln .go{opacity:0;color:var(--acc);font-size:12px;font-weight:700;margin-left:8px}.brs tr.ln:hover .go,.brs tr.ln.sel .go{opacity:1}
+.brs tr.tot td{font-weight:750;background:#f8fafc;border-top:1.5px solid #cbd5e1}
+.brs tr.fin td{font-weight:750;border-bottom:3px double #94a3b8}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+/* effect bars */
+.fx{display:grid;grid-template-columns:150px 1fr 96px;gap:8px 10px;align-items:center;font-size:13px;margin-top:6px}
+.fx .lb{color:#334155;line-height:1.25}
+.fx .tr{position:relative;height:22px;background:#f1f5f9;border-radius:6px;cursor:pointer}
+.fx .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#94a3b8}
+.fx .tr i{position:absolute;top:3px;bottom:3px;border-radius:4px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.fx .tr:hover{background:#e8eef7}.fx .tr.sel{outline:2px solid var(--acc)}
+.fx .v{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;gap:10px;margin:0 0 10px;font-size:13px;color:var(--mute)}.ends b{display:block;color:var(--ink);font-size:15.5px}
+.say{line-height:1.7;color:#1e293b}.say p{margin:0 0 6px}
+/* items */
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;border-radius:0;padding:7px 14px;font-size:13.5px;background:#fff;color:var(--mute)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--navy);color:#fff}.seg button b{font-weight:700;margin-left:4px;opacity:.75}
+.search{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;background:#fff}
+select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+.fchip{display:inline-flex;gap:6px;align-items:center;background:var(--acc-bg);color:var(--acc);border-radius:99px;padding:4px 6px 4px 12px;font-size:12.5px;font-weight:700}
+.fchip button{border:0;background:none;padding:0 6px;color:var(--acc);font-size:15px;line-height:1}
+.it{border:1px solid var(--line);border-left:4px solid var(--c,#94a3b8);border-radius:10px;margin:8px 0;background:#fff;transition:box-shadow .15s}
+.it:hover{box-shadow:var(--sh)}
+.it.high{--c:var(--neg)}.it.medium{--c:#d97706}.it.low{--c:#38a0d4}
+.it summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:11px 14px}
+.it summary::-webkit-details-marker{display:none}
+.it .ti{flex:1;min-width:0}.it .ti b{display:block;font-weight:650}.it .ti small{color:var(--mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .am{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it .tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.tag.high{background:var(--neg-bg);color:var(--neg)}.tag.medium{background:var(--amb-bg);color:var(--amb)}.tag.low{background:var(--sky-bg);color:var(--sky)}
+.it .chev{color:var(--soft);transition:transform .15s}.it[open] .chev{transform:rotate(90deg)}
+.it .body{padding:0 16px 14px 16px;color:#334155;font-size:14px}
+.it .body .fix{margin-top:8px;background:var(--acc-bg);color:#1e3a8a;border-radius:8px;padding:8px 12px;font-weight:600}
+.it .body .why{margin-top:8px;color:var(--mute)}
+.empty{color:var(--mute);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.foot{text-align:center;color:var(--soft);font-size:12.5px;margin-top:8px}
+.fade{animation:up .5s both}@keyframes up{from{opacity:0;transform:translateY(8px)}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:9}
+@media print{body{background:#fff}.mast{background:#0b1f3a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.noprint,#up,#wk,.steps,.bar2,.chev{display:none!important}.card,.kpi{box-shadow:none}.it{break-inside:avoid}}
+
+/* ---- app shell ---- */
+.wrap.app{max-width:1320px;padding-top:18px}
+.shell{display:grid;grid-template-columns:232px 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 40px #0f172a14;overflow:hidden;min-height:640px}
+.side{background:var(--navy);color:#cfd9ea;display:flex;flex-direction:column;padding:16px 12px}
+.sbrand{display:flex;gap:11px;align-items:center;padding:6px 8px 16px;border-bottom:1px solid #ffffff1c;margin-bottom:12px}
+.sbrand i{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b6cf0,#1c3f9e);display:grid;place-items:center;color:#fff;flex:none}
+.sbrand b{color:#fff;font-size:15px;display:block;line-height:1.2}.sbrand small{color:#8ea3c4;display:block;font-size:12px;line-height:1.3;max-width:150px}
+.snav{display:flex;flex-direction:column;gap:2px;flex:1}
+.snav button{background:none;border:0;color:#b6c4dc;justify-content:flex-start;border-radius:9px;padding:10px 12px;font-weight:600;font-size:14.5px;width:100%;position:relative}
+.snav button:hover{background:#ffffff12;color:#fff;border:0}
+.snav button.on{background:#ffffff1f;color:#fff}
+.snav button.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;background:var(--gold)}
+.snav button:disabled{opacity:.35}
+.snav .bd{margin-left:auto;background:#e5484d;color:#fff;border-radius:99px;font-size:11.5px;padding:1px 8px;font-weight:800}
+.snav .sep{height:1px;background:#ffffff1c;margin:8px 6px}
+.sfoot{border-top:1px solid #ffffff1c;padding-top:12px;display:grid;gap:10px}
+.sfoot button{background:#ffffff14;border-color:#ffffff26;color:#fff;justify-content:center}.sfoot button:hover{background:#ffffff24;border-color:#ffffff40;color:#fff}
+.sfoot .chip{justify-self:start}
+.main{min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+.mbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:16px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.mbar h2{font-size:20px}.mbar .crumb{color:var(--mute);font-size:13px}
+.pane{display:none;padding:22px 24px 30px;animation:up .35s both}.pane.on{display:block}
+.pane .card{box-shadow:none}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;padding:10px;gap:8px;align-items:center}.sbrand{border:0;padding:0;margin:0}.sbrand small{display:none}.snav{flex-direction:row;flex:none}.snav button{white-space:nowrap}.snav button.on::before{display:none}.sfoot{display:none}.snav .sep{display:none}}
+/* sample sets */
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:6px}
+.set{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;cursor:pointer;transition:.15s;position:relative}
+.set:hover{border-color:var(--acc);box-shadow:var(--sh);transform:translateY(-1px)}
+.set b{display:block;font-size:15.5px}.set small{color:var(--mute);display:block;margin:2px 0 10px}
+.set .tags{display:flex;gap:6px;flex-wrap:wrap}.set .tg{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--neg-bg);color:var(--neg)}.set .tg.t{background:var(--sky-bg);color:var(--sky)}
+.set .dl{margin-top:10px;font-size:12.5px;color:var(--mute)}.set .dl a{color:var(--acc);font-weight:600;text-decoration:none;margin-right:12px}.set .dl a:hover{text-decoration:underline}
+.set .go{position:absolute;right:14px;top:14px;color:var(--soft)}
+.divider{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 12px}.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+/* overview rings, charts */
+.ringrow{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.legend2{display:grid;gap:7px;font-size:13.5px;flex:1;min-width:170px}.legend2 div{display:flex;gap:8px;align-items:center}.legend2 i{width:10px;height:10px;border-radius:3px;flex:none}.legend2 b{margin-left:auto;font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:1000px){.g2{grid-template-columns:1fr}}
+.hb{display:grid;grid-template-columns:130px 1fr 84px;gap:8px;align-items:center;margin:8px 0;font-size:13px}.hb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.hb .tr{background:#eef2f7;height:10px;border-radius:9px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:9px;transition:width .7s}.hb .v{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.hl2{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.hl2:last-child{border:0}.hl2 .e{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--acc-bg);color:var(--acc);flex:none;font-weight:800;font-size:13px}
+svg.ch text{font:11px Inter,system-ui,sans-serif;fill:#64748b}svg.ch.w text{font-size:14px}
+.hist{display:flex;align-items:flex-end;gap:10px;height:175px;margin-top:14px}.hist div{flex:1;text-align:center;font-size:11.5px;color:var(--mute)}.hist i{display:block;border-radius:6px 6px 0 0;background:var(--acc);margin:0 auto 4px;width:70%;min-height:3px}
+.chk{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.chk:last-child{border:0}.chk .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;flex:none}.chk .d.ok{background:var(--pos)}.chk .d.wn{background:var(--amb)}.chk .d.bd{background:var(--neg)}
 /* chat */
-.chat{display:flex;flex-direction:column;height:calc(100vh - 250px);min-height:440px}
-.log{flex:1;overflow:auto;padding:6px 2px}
-.msg{max-width:80%;padding:11px 15px;border-radius:18px;margin:9px 0;white-space:pre-wrap}
-.msg.u{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;margin-left:auto;border-bottom-right-radius:5px}
-.msg.a{background:var(--soft);border-bottom-left-radius:5px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.chip{background:var(--soft);color:var(--brand);border:0;border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:600}
-.chip.on{background:var(--brand);color:#fff}
-.chat form{display:flex;gap:8px}.chat input{flex:1;padding:13px 16px;border-radius:14px}
-dialog{border:0;border-radius:20px;padding:24px;width:min(470px,92vw);box-shadow:0 24px 70px #0005}
-dialog::backdrop{background:#0a0f2299}
-dialog label{display:block;font-size:12px;color:var(--mute);margin:11px 0 3px;font-weight:700}dialog input,dialog select{width:100%}
-#toast{position:fixed;top:16px;right:16px;background:#171a3f;color:#fff;padding:12px 18px;border-radius:14px;display:none;z-index:200;max-width:380px;box-shadow:0 10px 30px #0004}
-/* tour */
-#tour{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#171a3f;color:#fff;padding:16px 20px;border-radius:18px;width:min(780px,94vw);display:none;gap:14px;align-items:center;box-shadow:0 14px 50px #0007;z-index:50}
-#tour p{margin:0;flex:1}#tour small{color:#a9aeff;display:block;font-weight:700;margin-bottom:2px}
-#tour button{background:#ffffff1f;color:#fff;border-color:#ffffff30}#tour button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2))}
-.spot{position:relative;z-index:40;box-shadow:0 0 0 5px #fbbf24,0 0 0 9999px #0f172a8c!important;border-radius:16px;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 9px #fbbf2488,0 0 0 9999px #0f172a8c}}
-/* wizard */
-#wiz{position:fixed;inset:0;background:radial-gradient(circle at 15% 10%,#e0e7ff,transparent 45%),radial-gradient(circle at 90% 90%,#fae8ff,transparent 45%),#f5f6ff;z-index:70;display:none;overflow:auto}
-#wiz.on{display:block}
-.wz{max-width:880px;margin:0 auto;padding:26px 20px 40px;min-height:100vh;display:flex;flex-direction:column}
-.wz .prog{display:flex;gap:8px;align-items:center;margin:4px 0 22px}
-.wz .prog .dot{flex:1;height:7px;border-radius:9px;background:#dcdff5;overflow:hidden}.wz .prog .dot.done i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
-.wz .prog .lbl{font-size:12px;color:var(--mute);font-weight:700;white-space:nowrap;margin-left:6px}
-.wz .stepbox{flex:1;animation:fade .3s}
-.wz h1{font-size:32px;line-height:1.2;margin-bottom:8px}.wz .sub{color:var(--mute);font-size:17px;margin-bottom:22px;max-width:680px}
-.opts{display:grid;gap:14px}.opts.c2{grid-template-columns:1fr 1fr}.opts.c3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:720px){.opts.c2,.opts.c3{grid-template-columns:1fr}}
-.opt{background:#fff;border:2.5px solid transparent;border-radius:20px;padding:18px 20px;cursor:pointer;box-shadow:var(--shadow);position:relative;transition:.15s;display:flex;gap:14px;align-items:flex-start;text-align:left}
-.opt:hover{transform:translateY(-2px)}
-.opt.on{border-color:var(--brand);background:linear-gradient(160deg,#fff,#f1f0ff)}
-.opt .ic{font-size:32px;line-height:1}.opt b{display:block;font-size:17px;margin-bottom:2px}.opt span.d{color:var(--mute);font-size:14px}
-.opt .ck{position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:50%;border:2px solid #cfd2ee;display:grid;place-items:center;font-size:13px;color:#fff}
-.opt.on .ck{background:var(--brand);border-color:var(--brand)}
-.opt .rec{position:absolute;top:-10px;left:18px;background:var(--good);color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:99px}
-.opt ul{margin:8px 0 0;padding-left:18px;color:#4b5075;font-size:13.5px}.opt ul li{margin:3px 0}
-.opt.vertical{flex-direction:column}
-.bigcard{padding:24px}
-.flow{display:flex;gap:10px;align-items:center;justify-content:center;margin:18px 0;flex-wrap:wrap;font-weight:700}
-.flow .bx{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);text-align:center;min-width:140px}
-.flow .ar{font-size:24px;color:var(--brand)}
-.wz .foot{display:flex;gap:10px;align-items:center;margin-top:26px;padding-top:16px}
-.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:6px}
-.fine h3{font-size:16px}
-.sumrow{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0;box-shadow:var(--shadow)}.sumrow .e{font-size:24px}.sumrow b{display:block}.sumrow small{color:var(--mute)}
-.hint{background:#fff8e1;border-radius:12px;padding:10px 14px;font-size:14px;color:#7a4b00;margin-top:14px}
-.upl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.upl label.btn{border-style:dashed;border-width:2px}
-.upl .ok{color:var(--good);font-weight:700}
-.welcome{text-align:center;padding-top:7vh}
-.welcome h1{font-size:40px}.welcome .sub{margin:10px auto 26px}
-.welcome .pair{display:flex;justify-content:center;gap:16px;align-items:center;margin:20px 0 30px;flex-wrap:wrap}
-.welcome .pair .bx{background:#fff;border-radius:20px;padding:18px 26px;box-shadow:var(--shadow);font-weight:800;font-size:18px}
-.welcome .pair .bx small{display:block;color:var(--mute);font-weight:500;font-size:13px}
-.welcome .pair .eq{font-size:30px;animation:bob 1.6s infinite}@keyframes bob{50%{transform:scale(1.25)}}
-
-#imp{width:min(1020px,96vw);max-height:92vh;overflow:auto;padding:24px 26px}
-#imp table{font-size:12.5px}#imp td,#imp th{padding:6px 8px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
-#imp .tw{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:8px 0 14px}
-#imp tr.bad td{background:#ffe9ee}#imp h4{margin:16px 0 4px;font-size:15px}
-.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}
-.mapgrid label{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:3px}.mapgrid select{width:100%}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pill2{background:var(--soft);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
-.pill2.ok{background:var(--goodbg);color:var(--good)}.pill2.warn{background:var(--warnbg);color:var(--warn)}.pill2.bad{background:var(--badbg);color:var(--bad)}
-
-.ins-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.kpi2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi2 small{color:var(--mute);font-weight:700;font-size:12px}.kpi2 b{display:block;font-size:22px;margin-top:2px}.kpi2 span{font-size:12px;color:var(--mute)}
-.hbar{display:grid;grid-template-columns:120px 1fr 86px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.hbar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.hbar .tr{background:var(--soft);border-radius:99px;height:12px;overflow:hidden}.hbar .tr i{display:block;height:100%;border-radius:99px}.hbar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-.heat{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}.heat div{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#fff;font-weight:700}
-.hl{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);margin:8px 0;align-items:flex-start}.hl .e{font-size:20px}
-.chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:13.5px}.chk .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
-.chk .ok{background:var(--goodbg);color:var(--good)}.chk .wn{background:var(--warnbg);color:var(--warn)}.chk .bd{background:var(--badbg);color:var(--bad)}
-.hist{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}.hist div{flex:1;text-align:center;font-size:11px;color:var(--mute)}.hist i{display:block;border-radius:8px 8px 0 0;background:linear-gradient(#7c7cf8,#5b5bf0);margin-bottom:4px}
-
-.event{background:linear-gradient(120deg,#0f1233,#23206b 55%,#3b2a8f);color:#fff;text-align:center;padding:16px 20px 14px;border-bottom:1px solid #ffffff22}
-.event .kick{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#b9bcff;font-weight:700}
-.event h1{margin:4px 0 8px;font-size:clamp(20px,3.4vw,34px);line-height:1.15;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#d9d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.event .meta{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:#d7d9ff}
-.event .meta b{color:#fff}.event .nm{color:#fff;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:99px;padding:3px 12px}
-@media print{.event{-webkit-print-color-adjust:exact}}
+.chat{display:flex;flex-direction:column;height:min(66vh,560px);border:1px solid var(--line);border-radius:12px;background:#fff}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:82%;padding:10px 14px;border-radius:14px;line-height:1.6}.m.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}.m.a{align-self:flex-start;background:#f1f5f9;border-bottom-left-radius:4px}.m p{margin:0 0 6px}.m p:last-child{margin:0}
+.sug{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}.sug button{font-size:13px;padding:6px 12px;border-radius:99px;color:var(--acc);border-color:#c8d6fb;background:var(--acc-bg)}
+.cin{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line)}.cin input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+@media print{.side,.mbar .noprint,.snav{display:none!important}.shell{display:block;border:0;box-shadow:none}.pane{display:none!important}body.ps #p-statement{display:block!important}body.ps #home{display:none}}
 </style>
 </head>
 <body>
-
-<div id="wiz"></div>
-
-<div class="event" id="event">
-  <div class="kick">Exhibition organised by DPS Doranda, Ranchi</div>
+<header class="mast"><div class="in">
+  <div class="kick">Ideathon · Exhibition organised by DPS Doranda, Ranchi</div>
   <h1>Application of Artificial Intelligence in Accounting</h1>
-  <div class="meta"><span>Team</span><span class="nm">Aarav Sharma</span><span class="nm">Shaurya Vardhan</span><span class="nm">Anuj Kumar</span></div>
-</div>
-<div class="top">
-  <div class="logo"><i>⚖</i><div>BRS Agent<div class="co" id="co"></div></div></div>
-  <div class="sp"></div>
-  <div class="truth" title="When the two records disagree, which one do you believe?">Ground truth
-    <div class="seg"><button id="tb-passbook" onclick="setTruth('passbook')">🏦 Passbook</button><button id="tb-cashbook" onclick="setTruth('cashbook')">📒 Cash book</button></div></div>
-  <button onclick="startTour()">▶ Guided tour</button>
-  <button onclick="openWizard(1)">⚙ Setup</button>
-  <button onclick="startOver()">↺ Start over</button>
-</div>
-<nav id="nav">
-  <a data-t="dash" class="on">🏠 Overview</a><a data-t="recon">⚖️ Reconcile</a><a data-t="records">📒 Entries</a><a data-t="insights">🔍 Insights</a>
-  <a data-t="proj">🔮 Forecast</a><a data-t="chat">💬 Ask AI</a><a data-t="lab">🧪 Lab</a>
-</nav>
-<main>
-  <section class="tab on" id="t-dash"></section>
-  <section class="tab" id="t-recon"></section>
-  <section class="tab" id="t-records">
-    <div class="card" style="margin-bottom:16px">
-      <div class="row">
-        <h3 style="margin:0">Bring in your data</h3><span class="sp"></span>
-        <label class="btn">⬆ Cash book CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('cashbook',this)"></label>
-        <label class="btn">⬆ Passbook CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('passbook',this)"></label>
-        <button onclick="copySample('cashbook')">📋 Copy sample cash book</button><button onclick="copySample('passbook')">📋 Copy sample passbook</button>
-      </div>
-      <div class="row" style="margin-top:12px"><span class="note">Opening balance (before the first entry):</span>
-        <input id="ob-cb" type="number" style="width:140px" placeholder="Cash book"><input id="ob-pb" type="number" style="width:140px" placeholder="Passbook"><button onclick="saveOpening()">Save</button></div>
-      <p class="note" style="margin:10px 0 0">Columns: date, particulars/description, ref (cheque no.), type, amount, category. In your cash book a receipt is a debit and a payment is a credit; in the passbook it is the other way round.</p>
+  <div class="team"><span>Team</span><b>Aarav Sharma</b><b>Shaurya Vardhan</b><b>Anuj Kumar</b></div>
+</div></header>
+<main class="wrap" id="wrap">
+  <div id="home">
+  <section class="card" id="up">
+    <div class="head"><div><h2>Bank reconciliation, prepared by AI</h2><p class="sub">Upload the cash book and the bank passbook as CSV files. The AI reads them, matches each entry and prepares the statement.</p></div><span class="sp"></span><span class="chip off" id="aiPill"><span class="dot"></span>checking AI</span></div>
+    <div class="drops">
+      <label class="drop" id="d-cashbook"><input type="file" accept=".csv,.tsv,.txt,text/csv" data-k="cashbook" aria-label="Upload cash book CSV">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></div>
+        <div><b>Cash book</b><small id="s-cashbook">Your own record. Drop a CSV here or click to browse.</small><div class="fn" id="f-cashbook"></div></div><button class="rm" id="rm-cashbook" style="display:none" type="button">Remove</button></label>
+      <label class="drop" id="d-passbook"><input type="file" accept=".csv,.tsv,.txt,text/csv" data-k="passbook" aria-label="Upload passbook CSV">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div>
+        <div><b>Bank passbook</b><small id="s-passbook">The bank's record. Drop a CSV here or click to browse.</small><div class="fn" id="f-passbook"></div></div><button class="rm" id="rm-passbook" style="display:none" type="button">Remove</button></label>
     </div>
-    <div class="row" style="margin-bottom:12px">
-      <div class="seg2"><button id="sg-cashbook" class="on" onclick="setKind('cashbook')">📒 Cash book</button><button id="sg-passbook" onclick="setKind('passbook')">🏦 Passbook</button></div>
-      <input id="q" placeholder="🔎 Search…" oninput="renderRecords()" style="width:200px">
-      <label class="note"><input type="checkbox" id="iss" onchange="renderRecords()"> Only show problems</label>
-      <span class="sp"></span><span class="note" id="rcount"></span>
-      <button class="primary" onclick="openForm()">＋ Add entry</button>
-    </div>
-    <div class="scroll"><table id="rtable"></table></div>
+    <div class="actions"><button class="primary lg" id="go" disabled onclick="run()"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg>Prepare my BRS</button><span class="hint" id="hint">Add both files to continue.</span></div>
+    <div class="divider">or start with a ready-made set</div>
+    <div class="sets" id="sets"></div>
   </section>
-  <section class="tab" id="t-insights"></section>
-  <section class="tab" id="t-proj"></section>
-  <section class="tab" id="t-lab"></section>
-  <section class="tab" id="t-chat">
-    <div class="card chat">
-      <div class="row" style="margin-bottom:6px"><h3 style="margin:0">💬 Ask about your numbers</h3><span class="tag t-low" id="mode">offline mode</span></div>
-      <div class="log" id="log"></div><div class="chips" id="chips"></div>
-      <form onsubmit="return ask(event)"><input id="msg" placeholder="e.g. How much profit did we make? What should I fix first?" autocomplete="off"><button class="primary">Send</button></form>
-    </div>
-  </section>
-</main>
+  </div>
 
-<dialog id="imp"></dialog>
-<dialog id="dlg"><form method="dialog" onsubmit="return saveForm(event)"><h3 id="dtitle" style="margin:0 0 6px"></h3><div id="dfields"></div>
-  <div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" onclick="dlg.close()">Cancel</button><button class="primary">Save</button></div></form></dialog>
-<div id="tour"><p><small id="tour-n"></small><span id="tour-t"></span></p><button onclick="tourStep(-1)">◀ Back</button><button class="primary" id="tour-next" onclick="tourStep(1)">Next ▶</button><button onclick="endTour()">✕</button></div>
+  <div class="shell" id="app" style="display:none">
+    <aside class="side">
+      <div class="sbrand"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg></i><div><b>BRS Agent</b><small id="sco">Reconciliation</small></div></div>
+      <nav class="snav" id="snav">
+        <button data-p="overview"><svg class="i" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/></svg>Overview</button>
+        <button data-p="statement"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Statement</button>
+        <button data-p="entries"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Entries<span class="bd" id="bd" style="display:none"></span></button>
+        <button data-p="insights"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
+        <button data-p="ask"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask AI</button>
+        <div class="sep"></div>
+        <button data-p="activity"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>AI activity</button>
+      </nav>
+      <div class="sfoot"><span class="chip off" id="aiPill2"><span class="dot"></span>AI</span><button onclick="newRec()">New reconciliation</button></div>
+    </aside>
+    <section class="main">
+      <div class="mbar"><div><div class="crumb" id="crumb">Reconciliation</div><h2 id="ptitle">Overview</h2></div><span class="sp"></span><span id="pbadge"></span><button class="noprint" onclick="printStatement()"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Print statement</button></div>
+      <div class="pane" id="p-activity">
+        <div class="head"><div><h2 id="wt">AI working in background</h2><p class="sub" id="ws">Reading, recognising and matching your books.</p></div></div>
+        <div class="bar"><i id="pg"></i></div>
+        <div class="work"><div class="tl" id="stages"></div><div class="log" id="log" aria-live="polite"></div></div>
+      </div>
+      <div class="pane" id="p-overview"></div>
+      <div class="pane" id="p-statement"></div>
+      <div class="pane" id="p-entries"></div>
+      <div class="pane" id="p-insights"></div>
+      <div class="pane" id="p-ask"></div>
+    </section>
+  </div>
+  <div class="foot">Files are read in this browser session only and are not stored.</div>
+</main>
 <div id="toast"></div>
-<datalist id="cats"></datalist>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const inr=(n,d=0)=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const cls=n=>n<0?'neg':'pos';
-let ST={cashbook:[],passbook:[],settings:{}},REC={},MET={},PRJ={},kind='cashbook',edit=null,adj={rev:0,exp:0,h:6},lane='attention';
-const S=()=>ST.settings||{},beg=()=>S().level!='pro';
-const TRUTH={passbook:{icon:'🏦',name:'Passbook',other:'cash book'},cashbook:{icon:'📒',name:'Cash book',other:'passbook'}};
-const dlg=$('#dlg');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ST={ai:false},REC={},FILES={cashbook:null,passbook:null},RUNNING=false,CTX={name:''},DONE=false;
 
 async function api(url,opt={}){const r=await fetch(url,opt);let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||r.statusText);return j}
 const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
-function toast(t,ms=3600){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms)}
-const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){toast('⚠ '+e.message,5200)}};
+function toast(t,ms=4200){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms)}
 
-/* ---------- tabs & chrome ---------- */
-function show(t){$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));$$('.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));
-  if(t=='dash')drawDash();if(t=='proj')drawProj();if(t=='insights')drawIns()}
-$$('nav a').forEach(a=>a.onclick=()=>{endSpot();show(a.dataset.t)});
-function chrome(){
-  $('#co').textContent=ST.company||S().business||'Not set up yet';
-  $('#tb-passbook').classList.toggle('on',S().truth=='passbook');$('#tb-cashbook').classList.toggle('on',S().truth=='cashbook');
-  const g=S().goals||[];const vis={recon:g.includes('reconcile'),proj:g.includes('forecast'),chat:g.includes('chat')};
-  $$('nav a').forEach(a=>{if(a.dataset.t in vis)a.classList.toggle('hide',!vis[a.dataset.t])});
-  $('#ob-cb').value=ST.cb_open;$('#ob-pb').value=ST.pb_open;$('#cats').innerHTML=(ST.categories||[]).map(c=>`<option>${c}</option>`).join('');
-  $('#mode').textContent=ST.ai?'AI mode (DeepInfra)':ST.llm?'Claude mode':'offline mode'}
-async function refresh(){
-  [ST,REC,MET,PRJ]=await Promise.all([api('/api/state'),api('/api/reconcile'),api('/api/metrics'),api(`/api/projection?months=${adj.h}&rev=${adj.rev}&exp=${adj.exp}`)]);
-  chrome();renderDash();renderRecon();renderRecords();renderIns();renderProj();renderLab();
-  const on=$('nav a.on').dataset.t;if(on=='dash')drawDash();if(on=='proj')drawProj();if(on=='insights')drawIns()}
-const refreshG=guard(refresh);
-const setTruth=guard(async t=>{await post('/api/settings',{truth:t});await refresh();
-  toast(t=='passbook'?'🏦 Passbook is now the ground truth: fixes go to your cash book':'📒 Cash book is now the ground truth: differences become questions for the bank')});
-const startOver=guard(async()=>{await post('/api/reset');await refresh();openWizard(0)});
-const emptyCard=()=>`<div class="card empty"><div class="em">🧭</div><h2>Let's get you set up</h2><p class="note">Answer a few quick questions and load some data. It takes about a minute.</p><button class="primary big" onclick="openWizard(0)">Start setup</button></div>`;
-
-/* ---------- charts (offline canvas) ---------- */
-function cv(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);g.clearRect(0,0,r.width,r.height);return[g,r.width,r.height]}
-const compact=v=>Math.abs(v)>=1e5?(v/1e5).toFixed(v%1e5?1:0)+'L':Math.abs(v)>=1e3?Math.round(v/1e3)+'k':Math.round(v);
-function chart(c,labels,bars,lines){
-  const[g,W,H]=cv(c),L=48,R=10,T=14,B=28,pw=W-L-R,ph=H-T-B;let all=[];bars.concat(lines).forEach(s=>s.data.forEach(v=>v!=null&&all.push(v)));
-  let mx=Math.max(0,...all),mn=Math.min(0,...all);const st=Math.pow(10,Math.floor(Math.log10((mx-mn)||1)));mx=Math.ceil(mx/st)*st;mn=mn<0?Math.floor(mn/st)*st:0;
-  const y=v=>T+ph-(v-mn)/(mx-mn||1)*ph,n=labels.length,gw=pw/n;
-  g.font='11px system-ui';g.fillStyle='#6b7194';g.strokeStyle='#eceef8';g.textAlign='right';
-  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,yy=y(v);g.beginPath();g.moveTo(L,yy);g.lineTo(W-R,yy);g.stroke();g.fillText(compact(v),L-6,yy+4)}
-  g.textAlign='center';labels.forEach((l,i)=>{if(n<=14||i%2==0)g.fillText(l,L+gw*i+gw/2,H-9)});
-  const bw=Math.min(22,gw*.7/Math.max(1,bars.length));
-  bars.forEach((s,k)=>{g.fillStyle=s.color;s.data.forEach((v,i)=>{if(v==null)return;const x=L+gw*i+gw/2-bw*bars.length/2+k*bw;g.beginPath();g.roundRect?g.roundRect(x,Math.min(y(v),y(0)),bw-2,Math.abs(y(v)-y(0)),4):g.rect(x,Math.min(y(v),y(0)),bw-2,Math.abs(y(v)-y(0)));g.fill()})});
-  lines.forEach(s=>{g.strokeStyle=s.color;g.lineWidth=2.6;g.setLineDash(s.dash?[6,5]:[]);g.beginPath();let on=false;
-    s.data.forEach((v,i)=>{if(v==null){on=false;return}const x=L+gw*i+gw/2;on?g.lineTo(x,y(v)):g.moveTo(x,y(v));on=true});g.stroke();g.setLineDash([]);
-    if(!s.dash){g.fillStyle=s.color;s.data.forEach((v,i)=>{if(v!=null){g.beginPath();g.arc(L+gw*i+gw/2,y(v),3.2,0,7);g.fill()}})}});
-  if(mn<0){g.strokeStyle='#98a2b3';g.beginPath();g.moveTo(L,y(0));g.lineTo(W-R,y(0));g.stroke()}}
-const legend=a=>`<div class="legend">${a.map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
-const ring=p=>`<svg viewBox="0 0 120 120" width="124" height="124"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff40" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${3.267*p} 327" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" fill="#fff" font-size="27" font-weight="800">${Math.round(p)}%</text></svg>`;
-
-/* ---------- overview ---------- */
-function renderDash(){
-  const el=$('#t-dash');if(REC.empty&&MET.empty){el.innerHTML=emptyCard();return}
-  const s=REC.stats,t=MET.totals,T=TRUTH[S().truth],g=S().goals||[],open=s.attention;
-  let sentence;
-  if(t){const m=t.revenue?Math.round(100*t.headline_profit/t.revenue):0;
-    sentence=`${esc(ST.company||'Your business')} ${t.headline_profit>=0?'earned':'lost'} <b>${inr(Math.abs(t.headline_profit))}</b> on <b>${inr(t.revenue)}</b> of sales over ${t.months} months${t.headline_profit>=0?` – about ₹${m} for every ₹100 sold`:''}.`}
-  else sentence='Add some entries to see your numbers.';
-  const nx=[];
-  if(g.includes('reconcile')){
-    if(s.fixable)nx.push(['🛠️',S().truth=='passbook'?`Fix ${s.fixable} items in your cash book`:`Raise ${s.fixable} questions with the bank`,'The agent has suggestions ready',"show('recon')"]);
-    if(s.timing)nx.push(['⏳',`${s.timing} cheques are in transit`,'Normal – just waiting for the bank',"lane='timing';renderRecon();show('recon')"]);
-  }
-  if(g.includes('forecast'))nx.push(['🔮','See the next 6 months','Trend forecast with what-if sliders',"show('proj')"]);
-  if(g.includes('chat'))nx.push(['💬','Ask the assistant anything','"What if sales grow 10%?"',"show('chat')"]);
-  const k=(l,lp,v,sub,c='')=>`<div class="card kpi"><div class="l">${beg()?l:lp}</div><div class="v ${c}">${v}</div><div class="s">${sub}</div></div>`;
-  el.innerHTML=`<div class="hero" id="hero"><div style="flex:1;min-width:260px"><span class="pill">${T.icon} Ground truth: ${T.name}</span>
-      <h2>${open?`${open} thing${open>1?'s need':' needs'} your attention`:'Your books agree with the bank ✔'}</h2><p>${sentence}</p></div>
-      <div class="ringbox">${ring(s.match_rate)}<div>of your cash book matches<br>the passbook</div></div></div>
-    <div class="next">${nx.map(n=>`<div class="nx" onclick="${n[3]}"><span class="i">${n[0]}</span><div><b>${n[1]}</b><small>${n[2]}</small></div></div>`).join('')}</div>
-    ${t&&g.includes('insights')?`<div class="grid kpis">
-      ${k('Sales','Revenue',inr(t.revenue),beg()?'Money earned from customers':`avg ${inr(t.avg_revenue)}/mo`)}
-      ${k('Spending','Expenses',inr(t.expenses),beg()?`${t.expense_ratio}% of every rupee of sales`:`${t.expense_ratio}% of revenue`)}
-      ${k('Profit','Net profit',inr(t.headline_profit),S().truth=='passbook'?(t.adjustment?`counting ${inr(Math.abs(t.adjustment))} of bank ${t.adjustment<0?'costs':'income'} not yet in your cash book`:'bank and cash book agree'):'as per your cash book',cls(t.headline_profit))}
-      ${k('Profit per ₹100 sold','Net margin',(beg()?'₹':'')+(t.revenue?(100*t.headline_profit/t.revenue).toFixed(1):0)+(beg()?'':'%'),beg()?'Higher is better':`contribution margin ${t.contribution_margin}%`,cls(t.headline_profit))}
-      ${k('Break-even sales','Break-even / month',inr(t.breakeven_monthly||0),beg()?'Sales you need each month to cover all costs':'fixed costs ÷ contribution margin')}
-      ${k('Money in bank','Bank balance',inr(t.cash_balance),t.cash_cover_months!=null?`covers ${t.cash_cover_months} months of spending`:'',cls(t.cash_balance))}</div>
-    <div class="grid two" style="margin-top:16px">
-      <div class="card"><h3>📊 Month by month</h3>${legend([['#5b5bf0','Sales'],['#f59e0b','Spending'],['#16a34a','Profit']])}<canvas id="c-dash"></canvas></div>
-      <div class="card"><h3>💸 Where the money goes</h3>${MET.expense_breakdown.slice(0,7).map(e=>`<div class="bar"><span class="n">${esc(e.name)}</span><span class="t"><i style="width:${e.pct}%"></i></span><span class="a">${inr(e.amount)}</span></div>`).join('')}
-        <h3 style="margin-top:18px">💡 What the agent noticed</h3>${MET.insights.map(i=>`<div class="ins ${i.tone}">${esc(i.text)}</div>`).join('')}</div></div>
-    <p class="note">Profit is cash-based, worked out from your cash book categories. Capital, drawings, loans and asset purchases are not counted as profit or loss.</p>`:''}`}
-function drawDash(){const c=$('#c-dash');if(!c||MET.empty)return;const m=MET.months;
-  chart(c,m.map(x=>x.label),[{color:'#5b5bf0',data:m.map(x=>x.revenue)},{color:'#f59e0b',data:m.map(x=>x.expenses)}],[{color:'#16a34a',data:m.map(x=>x.profit)}])}
-
-/* ---------- reconcile ---------- */
-const ICON={mismatch:'🔢',duplicate:'👯',dishonour:'💥',unrecorded_debit:'🏷️',unrecorded_credit:'💰',pending_payment:'✍️',pending_receipt:'📥'};
-function renderRecon(){
-  const el=$('#t-recon');if(REC.empty){el.innerHTML=emptyCard();return}
-  const s=REC.stats,b=REC.brs,tr=S().truth,T=TRUTH[tr];
-  const att=REC.findings.filter(f=>f.group=='attention'),tim=REC.findings.filter(f=>f.group=='timing');
-  const list=lane=='timing'?tim:lane=='matched'?[]:att;
-  const fx=s.fixable;
-  el.innerHTML=`<div class="verdict ${s.attention?'todo':'ok'}"><div class="em">${s.attention?'🛠️':'✅'}</div>
-    <div style="flex:1;min-width:240px"><h2>${s.attention?`${s.attention} thing${s.attention>1?'s':''} to sort out`:'Everything reconciles'}</h2>
-      <p>${tr=='passbook'?`Treating your <b>🏦 passbook</b> as correct. Where the records differ, I'll suggest changes to your <b>cash book</b>.`:`Treating your <b>📒 cash book</b> as correct. Where the records differ, I'll prepare questions for the <b>bank</b>.`}
-      ${s.queried?` <b>${s.queried}</b> question(s) already raised.`:''}</p></div>
-    ${fx?`<button class="primary big" id="fixbtn" onclick="applyAll()">${tr=='passbook'?`✨ Fix ${fx} items for me`:`📨 Raise ${fx} bank queries`}</button>`:`<span class="tag t-matched" id="fixbtn">Nothing left to fix</span>`}</div>
-  <div class="lanes" id="lanes">
-    <div class="lane g ${lane=='matched'?'on':''}" onclick="lane='matched';renderRecon()"><b>${s.matched}</b><div class="t">✅ Matched</div><small>Both records agree. Nothing to do.</small></div>
-    <div class="lane r ${lane=='attention'?'on':''}" onclick="lane='attention';renderRecon()"><b>${att.length}</b><div class="t">🛠 Needs your action</div><small>Differences caused by mistakes or missing entries.</small></div>
-    <div class="lane b ${lane=='timing'?'on':''}" onclick="lane='timing';renderRecon()"><b>${tim.length}</b><div class="t">⏳ Just waiting</div><small>Cheques in transit. They sort themselves out.</small></div></div>
-  <div class="grid two-eq">
-    <div class="card"><h3>${lane=='matched'?'✅ Matched entries':lane=='timing'?'⏳ Waiting for the bank':'🛠 Needs your action'}</h3>
-      <div style="max-height:620px;overflow:auto">${lane=='matched'?`<p>${s.matched} entries match between the cash book and passbook. See them in the <a href="#" onclick="show('records');return false">Entries</a> tab.</p>`:
-      list.map(f=>`<div class="find s-${f.severity}"><div class="ic">${ICON[f.type]||'•'}</div><div class="body"><div class="ti">${esc(f.title)}</div>
-        ${beg()&&f.why?`<div class="why">${esc(f.why)}</div>`:''}<div class="de">${esc(f.detail)}</div>
-        ${f.action?`<button class="sm primary" style="margin-top:8px" onclick='applyOne(${JSON.stringify(f.action)})'>${esc(f.action.label)}</button>`:''}
-        ${f.queried?`<span class="tag t-queried" style="margin-top:8px">✔ Query raised</span>`:''}</div><div class="am">${inr(f.amount)}</div></div>`).join('')||'<p class="note">🎉 Nothing here.</p>'}</div></div>
-    <div class="card brs" id="brs"><h3>📄 Bank Reconciliation Statement <span class="note">as on ${REC.period_end}</span></h3>
-      <div class="start"><span>${T.icon} ${b.start_label}<br><span class="note" style="font-weight:500">Starting point · your ground truth</span></span><span>${inr(b.start,2)}</span></div>
-      ${b.lines.map(l=>{const z=!l.n&&!l.amount;const sg=l.sign=='±'?(l.amount<0?'m':'x'):l.sign=='+'?'p':'m';
-        return `<div class="ln ${z?'zero':''}"><div class="sg ${sg}">${l.sign=='±'?(l.amount<0?'−':'±'):l.sign=='+'?'+':'−'}</div><div class="tx">${esc(l.label.replace(/^(Add|Less): |^Add\/\(Less\): /,''))}${l.n?` <span class="n">· ${l.n} item${l.n>1?'s':''}</span>`:''}${beg()?`<small>${esc(l.why)}</small>`:''}</div><div class="a">${z?'–':inr(l.amount,2)}</div></div>`}).join('')}
-      <div class="end ${b.tied?'':'bad'}"><span>= ${b.end_label}</span><span>${inr(b.computed,2)}</span></div>
-      <p style="margin:10px 0 0">${b.tied?`<span class="tag t-matched">✔ Ties out</span> It equals your actual ${T.other} balance of ${inr(b.actual,2)}.`:`<span class="tag t-high">Doesn't tie</span> Actual ${T.other} balance is ${inr(b.actual,2)} (difference ${inr(b.unexplained,2)}). Check the opening balances in the Entries tab.`}</p>
-      ${tr=='passbook'?`<p class="note">After recording the bank items, your corrected cash book balance will be <b>${inr(b.corrected_cb,2)}</b>.</p>`:''}</div></div>`}
-const applyOne=guard(async a=>{await post('/api/apply',a);await refresh();toast(a.kind=='flag_bank'?'📨 Query raised with the bank':'✅ Done – reconciliation re-checked')});
-const applyAll=guard(async()=>{const r=await post('/api/apply',{actions:REC.findings.filter(f=>f.action).map(f=>f.action)});await refresh();
-  toast(S().truth=='passbook'?`✨ ${r.applied} fixes applied – only genuine timing items remain`:`📨 ${r.applied} queries raised for the bank`)});
-
-/* ---------- entries / CRUD ---------- */
-const SL={matched:'✓ matched',timing:'in transit',mismatch:'wrong amount',duplicate:'duplicate',unrecorded:'not in cash book'};
-function setKind(k){kind=k;$('#sg-cashbook').classList.toggle('on',k=='cashbook');$('#sg-passbook').classList.toggle('on',k=='passbook');renderRecords()}
-function renderRecords(){
-  const cb=kind=='cashbook',rows=ST[kind]||[],stm=cb?REC.cb_status||{}:REC.pb_status||{},q=$('#q').value.toLowerCase(),io=$('#iss').checked;
-  let f=rows.filter(r=>(!q||JSON.stringify(r).toLowerCase().includes(q))&&(!io||(stm[r.id]&&stm[r.id]!='matched')));
-  $('#rcount').textContent=`${f.length} of ${rows.length} rows${f.length>200?' (showing 200)':''}`;
-  const head=cb?['Date','Particulars','Ref','Type','Amount','Category','Status','']:['Date','Description','Ref','Type','Amount','Status',''];
-  $('#rtable').innerHTML=`<thead><tr>${head.map(h=>`<th class="${h=='Amount'?'r':''}">${h}</th>`).join('')}</tr></thead><tbody>`+
-   (f.slice(0,200).map(r=>{const s=stm[r.id]||'';const st=s?`<span class="tag t-${s}">${SL[s]||s}</span>`:'';const sign=(r.type=='receipt'||r.type=='deposit')?'pos':'neg';
-    return `<tr><td>${r.date}</td><td>${esc(cb?r.particulars:r.description)}</td><td>${esc(r.ref)}</td><td>${r.type}</td><td class="r ${sign}">${inr(r.amount,2)}</td>${cb?`<td>${esc(r.category)}</td>`:''}<td>${st}</td>
-     <td style="white-space:nowrap"><button class="sm" onclick="openForm('${r.id}')">Edit</button> <button class="sm danger" onclick="del('${r.id}')">Delete</button></td></tr>`}).join('')||`<tr><td colspan="8" class="note" style="padding:30px;text-align:center">No entries yet. Add one, upload a CSV, or run Setup to load demo data.</td></tr>`)+'</tbody>'}
-function openForm(id){
-  const cb=kind=='cashbook';edit=id?ST[kind].find(r=>r.id==id):null;const r=edit||{date:new Date().toISOString().slice(0,10),type:cb?'receipt':'deposit',amount:'',ref:'',category:''};
-  $('#dtitle').textContent=(edit?'Edit ':'Add ')+(cb?'cash book entry':'passbook entry');const types=cb?['receipt','payment']:['deposit','withdrawal'];
-  $('#dfields').innerHTML=`<label>Date</label><input name="date" type="date" value="${r.date}" required>
-   <label>${cb?'Particulars':'Description'}</label><input name="text" value="${esc(cb?r.particulars:r.description)||''}">
-   <label>Cheque / reference no.</label><input name="ref" value="${esc(r.ref)}">
-   <label>Type</label><select name="type">${types.map(t=>`<option ${r.type==t?'selected':''}>${t}</option>`).join('')}</select>
-   <label>Amount (₹)</label><input name="amount" type="number" step="0.01" min="0.01" value="${r.amount}" required>
-   ${cb?`<label>Category</label><input name="category" list="cats" value="${esc(r.category)}">`:''}`;dlg.showModal()}
-const saveForm=guard(async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target.closest('form')));const cb=kind=='cashbook';
-  const body={date:f.date,ref:f.ref,type:f.type,amount:f.amount,[cb?'particulars':'description']:f.text,category:f.category};
-  await api(edit?`/api/${kind}/${edit.id}`:`/api/${kind}`,{method:edit?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  dlg.close();await refresh();toast(edit?'Entry updated – reconciliation re-checked':'Entry added – reconciliation re-checked');return false});
-const del=guard(async id=>{await api(`/api/${kind}/${id}`,{method:'DELETE'});await refresh();toast('Entry deleted – reconciliation re-checked')});
-const upload=guard(async(k,inp)=>{const f=inp.files[0];if(!f)return;inp.value='';await startImport(k,f)});
-const saveOpening=guard(async()=>{await post('/api/settings',{cb_open:$('#ob-cb').value||0,pb_open:$('#ob-pb').value||0});await refresh();toast('Opening balances saved')});
-async function copySample(k){let t=window.SAMPLE_CSV?SAMPLE_CSV[k]:null;try{if(!t)t=await (await fetch(`/sample/${k}.csv`)).text();await navigator.clipboard.writeText(t);toast('Sample '+k+' CSV copied – paste it into a .csv file and upload')}catch(e){toast('Copy was blocked by the browser')}}
-
-/* ---------- forecast ---------- */
-function renderProj(){
-  const el=$('#t-proj');if(PRJ.empty){el.innerHTML=emptyCard();return}const d=PRJ.total_profit-PRJ.base_profit;
-  el.innerHTML=`<div class="hero" style="margin-bottom:16px"><div style="flex:1"><span class="pill">🔮 Next ${PRJ.horizon} months</span><h2>${PRJ.total_profit>=0?'You could earn':'You could lose'} about ${inr(Math.abs(PRJ.total_profit))}</h2>
-    <p>If sales and costs keep following their recent trend${adj.rev||adj.exp?' (with your what-if changes applied)':''}. Your bank balance could reach ${inr(PRJ.end_cash)}.</p></div></div>
-  <div class="grid two"><div class="card"><h3>Sales, spending & profit</h3>${legend([['#5b5bf0','Sales'],['#f59e0b','Spending'],['#16a34a','Profit'],['#98a2b3','dashed = forecast']])}<canvas id="c-proj"></canvas>
-     <p class="note">${PRJ.method}. Confidence: <b>${PRJ.confidence}</b>. It ignores seasonality, so treat it as a guide.</p></div>
-   <div class="card"><h3>🎛 What if…?</h3><div class="seg2" style="margin-bottom:10px"><button class="${adj.h==3?'on':''}" onclick="setAdj('h',3)">3 months</button><button class="${adj.h==6?'on':''}" onclick="setAdj('h',6)">6 months</button><button class="${adj.h==12?'on':''}" onclick="setAdj('h',12)">12 months</button></div>
-     <label class="note">📈 Sales change: <b id="lr">${adj.rev}%</b></label><input type="range" min="-30" max="30" value="${adj.rev}" oninput="$('#lr').textContent=this.value+'%'" onchange="setAdj('rev',+this.value)">
-     <label class="note">💸 Spending change: <b id="le">${adj.exp}%</b></label><input type="range" min="-30" max="30" value="${adj.exp}" oninput="$('#le').textContent=this.value+'%'" onchange="setAdj('exp',+this.value)">
-     <div class="stats" style="margin-top:14px"><div class="stat"><b class="${cls(d)}">${d>=0?'+':''}${inr(d)}</b><span>vs. no change</span></div><div class="stat"><b>${inr(PRJ.end_cash)}</b><span>bank balance at end</span></div></div>
-     <button style="margin-top:12px" onclick="setAdj('reset')">Reset sliders</button></div></div>
-   <div class="card" style="margin-top:16px"><h3>Month-by-month forecast</h3><div class="scroll" style="max-height:300px"><table><thead><tr><th>Month</th><th class="r">Sales</th><th class="r">Spending</th><th class="r">Profit</th><th class="r">Bank balance</th></tr></thead><tbody>
-     ${PRJ.forecast.map(f=>`<tr><td>${f.label}</td><td class="r">${inr(f.revenue)}</td><td class="r">${inr(f.expenses)}</td><td class="r ${cls(f.profit)}">${inr(f.profit)}</td><td class="r">${inr(f.cash)}</td></tr>`).join('')}</tbody></table></div></div>`}
-const setAdj=guard(async(k,v)=>{if(k=='reset'){adj.rev=0;adj.exp=0}else adj[k]=v;PRJ=await api(`/api/projection?months=${adj.h}&rev=${adj.rev}&exp=${adj.exp}`);renderProj();drawProj()});
-function drawProj(){const c=$('#c-proj');if(!c||PRJ.empty)return;const H=PRJ.history,F=PRJ.forecast,n=H.length,pad=a=>a.concat(Array(F.length).fill(null)),fpad=a=>Array(n-1).fill(null).concat(a);
-  const hs=k=>H.map(x=>x[k]),fs=k=>[H[n-1][k],...F.map(x=>x[k])];
-  chart(c,H.concat(F).map(x=>x.label),[],[{color:'#5b5bf0',data:pad(hs('revenue'))},{color:'#5b5bf0',dash:1,data:fpad(fs('revenue'))},{color:'#f59e0b',data:pad(hs('expenses'))},{color:'#f59e0b',dash:1,data:fpad(fs('expenses'))},{color:'#16a34a',data:pad(hs('profit'))},{color:'#16a34a',dash:1,data:fpad(fs('profit'))}])}
-
-/* ---------- assistant ---------- */
-const CHIPS=['How much profit did we make?','What should I fix first?','Show discrepancies','Any duplicate entries?','Which cheques are pending?','Forecast the next 6 months','What if sales grow 10% and costs fall 5%?','Give me advice'];
-$('#chips').innerHTML=CHIPS.map(c=>`<button class="chip" onclick="sendQ(this.textContent)">${c}</button>`).join('');
-const fmtMsg=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=fmtMsg(t);$('#log').appendChild(d);$('#log').scrollTop=1e9}
-addMsg('Hi! 👋 Ask me about profit, reconciliation issues, forecasts or what-if scenarios. Tap a suggestion below to try.','a');
-const sendQ=guard(async q=>{addMsg(q,'u');const r=await post('/api/chat',{message:q});addMsg(r.answer,'a');$('#mode').textContent=r.mode=='claude'?'Claude mode':'offline mode'});
-function ask(e){e.preventDefault();const i=$('#msg'),q=i.value.trim();if(q){i.value='';sendQ(q)}return false}
-
-/* ---------- CSV import: intelligent recognition + preview ---------- */
+/* ---------- reading CSVs (content-based recognition, shared with the AI mapping) ---------- */
 let IMP=null;
 const MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 const DRCR=/^(dr|cr|debit|credit|d|c|receipt|payment|deposit|withdrawal|in|out|rcpt|pmt)\.?$/i;
@@ -467,7 +277,7 @@ const isDate=s=>{s=String(s||'').trim();return !!(s&&(pDate(s,true)||pDate(s,fal
 function pAmt(s){s=String(s??'').trim();if(!s)return NaN;const neg=/^\(.*\)$/.test(s)||/^[^\d]*-/.test(s);s=s.replace(/[^0-9.]/g,'');if(!s)return NaN;const v=parseFloat(s);return neg?-v:v}
 function extractRef(t){t=String(t||'');let m=t.match(/(?:chq|cheque|chk|check)[\s.:#-]*(?:no\.?|dep|paid|deposit|returned)?[\s.:#-]*(\d{5,8})\b/i);if(m)return m[1];
   m=t.match(/\b(UTR[\w-]*\d{6,}|[A-Z]{4}\d{9,}\w*|\d{12,16})\b/);if(m)return m[1];m=t.match(/\b(?:NEFT|RTGS|IMPS|UPI)[\s\/-]+([A-Z0-9]{8,})/i);return m?m[1]:''}
-const SUMMARY=/^\s*(total|closing balance|opening balance|balance b\/?f|brought forward|carried forward|grand total|statement summary)/i;
+const SUMMARY=/^\s*((to|by)\s+)?(total|closing balance|opening balance|balance\s*(b\/?[fd]|c\/?[fd])|brought forward|carried forward|grand total|statement summary)/i;
 
 function colStats(rows,j){const v=rows.map(r=>String(r[j]||'').trim()),ne=v.filter(Boolean),n=Math.max(1,ne.length),lens={};ne.forEach(x=>lens[x.length]=(lens[x.length]||0)+1);
   const ml=Math.max(0,...Object.values(lens));
@@ -546,17 +356,7 @@ function analyze(all,kind,ov){
     if(ov.looks_like&&ov.looks_like!=kind)hint=ov.looks_like;else if(ov.looks_like==kind)hint=null}
   return{hi,ds,headers,rows:data,head:all.slice(0,ds+6),map,layout,conf,notes,dayFirst,desc,kindHint:hint}}
 
-async function startImport(kind,file){
-  const dlgI=$('#imp');
-  if(/\.xlsx?$/i.test(file.name)){IMP={kind,name:file.name,err:'This is an Excel file. In Excel use File → Save As → CSV (Comma delimited), then upload the .csv file.'};drawImp();dlgI.showModal();return}
-  const text=(await file.text()).replace(/^\uFEFF/,''),d=sniff(text),all=parseDelim(text,d).filter(r=>r.some(c=>c.trim()));
-  if(all.length<2){IMP={kind,name:file.name,err:'This file looks empty (no data rows found).'};drawImp();dlgI.showModal();return}
-  IMP={kind,name:file.name,delim:d,all,useOpening:true,aiState:ST.ai?'busy':'off'};runAnalysis();drawImp();dlgI.showModal();
-  if(ST.ai){const me=IMP;try{const r=await post('/api/ai/map',{kind,rows:all.slice(0,40)});
-      if(IMP!==me)return;if(r.ok&&r.map){IMP.ov=r.map;IMP.aiState='done'}else{IMP.aiState='fail';IMP.aiWhy=r.reason||''}}catch(e){if(IMP!==me)return;IMP.aiState='fail';IMP.aiWhy=String(e.message||e)}
-    runAnalysis();drawImp()}}
 function runAnalysis(){const keep={kind:IMP.kind,name:IMP.name,delim:IMP.delim,all:IMP.all,ov:IMP.ov,aiState:IMP.aiState,aiWhy:IMP.aiWhy};IMP={...keep,useOpening:true,...analyze(IMP.all,IMP.kind,IMP.ov)};evalImp()}
-function switchKind(){IMP.kind=IMP.kind=='cashbook'?'passbook':'cashbook';runAnalysis();drawImp()}
 function kwDir(t){t=String(t||'');if(/\bcr\b|credit|deposit|received|interest|salary cr|by /i.test(t)&&!/\bdr\b|debit|withdraw|paid/i.test(t))return 'in';if(/\bdr\b|debit|withdraw|paid|charge|atm|fee|to /i.test(t))return 'out';return null}
 function evalImp(){
   const I=IMP,m=I.map,cb=I.kind=='cashbook',out=[],cell=(r,i)=>i>=0?String(r[i]||'').trim():'';let extracted=0,ignored=0;
@@ -581,276 +381,230 @@ function evalImp(){
   const ds=ok.map(x=>x.rec.date).sort();I.d0=ds[0];I.d1=ds[ds.length-1];I.opening=null;
   if(m.bal>=0&&ok.length){const descO=ok[0].rec.date>ok[ok.length-1].rec.date,cand=ok.filter(x=>x.rec.date==ds[0]),e=descO?cand[cand.length-1]:cand[0],bal=pAmt(e.raw[m.bal]);
     if(!isNaN(bal))I.opening=Math.round((bal-(e.typ=='in'?e.amt:-e.amt))*100)/100}}
-function impSet(k,v){IMP.map[k]=v;evalImp();drawImp()}
-function impLayout(l){IMP.layout=l;evalImp();drawImp()}
-const CONF={ai:['AI','t-matched'],high:['High','t-matched'],med:['Check','t-medium'],low:['Unsure','t-high']};
-function drawImp(){
-  const I=IMP,el=$('#imp'),cb=I.kind=='cashbook',nm=cb?'cash book':'passbook',other=cb?'passbook':'cash book';
-  if(I.err){el.innerHTML=`<h3 style="margin:0 0 8px">Can't read ${esc(I.name)}</h3><div class="ins bad">${esc(I.err)}</div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="primary" onclick="$('#imp').close()">OK</button></div>`;return}
-  const opts=k=>`<option value="-1">— none —</option>`+I.headers.map((h,i)=>`<option value="${i}" ${I.map[k]==i?'selected':''}>${esc(h||'Column '+(i+1))}</option>`).join('');
-  const sel=(label,k)=>`<div><label>${label} ${I.conf[k]?`<span class="tag ${CONF[I.conf[k]][1]}" style="margin-left:4px">${CONF[I.conf[k]][0]}</span>`:''}</label><select onchange="impSet('${k}',+this.value)">${opts(k)}</select></div>`;
-  const lay=[['split','Money in / out columns'],['typed','Amount + Dr/Cr column'],['signed','One +/− amount'],['suffix','Amount ending Dr/Cr'],['balance','Direction from balance']].filter(([k])=>['split','typed','signed'].includes(k)||I.layout==k);
-  const bad=I.out.filter(x=>x.err),ok=I.ok.length;
-  el.innerHTML=`<div class="row"><h3 style="margin:0">🔎 Check your ${nm} file</h3><span class="sp"></span><span class="note">${esc(I.name)} · ${I.rows.length} data rows · separator “${I.delim=='\t'?'tab':I.delim}”</span></div>
-   ${I.aiState=='busy'?'<div class="ins" style="background:var(--soft)">🤖 AI is reading your file to double-check the columns… (the preview below is the built-in guess)</div>':I.aiState=='fail'?'<div class="ins warn">AI could not read this file, so the built-in recognition was used.'+(I.aiWhy?'<br><span class="note">Reason: '+esc(I.aiWhy)+'</span>':'')+'</div>':I.aiState=='done'?'<div class="ins good">🤖 Columns were decided by AI and checked against your data. Review and fix anything below.</div>':''}
-   ${I.kindHint?`<div class="ins warn" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>🤔 This looks like a <b>${I.kindHint=='passbook'?'bank passbook / statement':'cash book'}</b>, not a ${nm}.</span><button class="sm primary" onclick="switchKind()">Read it as a ${other} instead</button></div>`:''}
-   <div class="ins good" style="background:var(--soft);color:var(--ink)"><b>🧠 What I figured out</b><ul style="margin:6px 0 0;padding-left:20px">${I.notes.map(n=>`<li>${esc(n)}</li>`).join('')||'<li>I used the column headings to understand your file.</li>'}${I.extracted?`<li>Pulled cheque / reference numbers out of the description for ${I.extracted} rows that had none (this improves matching).</li>`:''}${I.ignored?`<li>Ignored ${I.ignored} summary line${I.ignored>1?'s':''} (totals / opening balance).</li>`:''}</ul></div>
-   <h4>1 · The top of your file</h4>
-   <div class="tw"><table><tbody>${I.head.map((r,i)=>`<tr style="${i==I.hi?'background:var(--soft);font-weight:700':i<I.ds&&i!=I.hi?'color:var(--mute)':''}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-   <h4>2 · How I'll read it <span class="note">(fix anything that looks wrong)</span></h4>
-   <div class="mapgrid">${sel('Date','date')}${sel(cb?'Particulars':'Description','text')}${sel('Cheque / reference no.','ref')}${cb?sel('Category (optional)','cat'):''}${sel('Running balance (optional)','bal')}
-    <div><label>Date order</label><select onchange="IMP.dayFirst=this.value=='d';evalImp();drawImp()"><option value="d" ${I.dayFirst?'selected':''}>Day first (31/12/2026)</option><option value="m" ${I.dayFirst?'':'selected'}>Month first (12/31/2026)</option></select></div></div>
-   <div class="seg2" style="margin:6px 0">${lay.map(([k,l])=>`<button class="${I.layout==k?'on':''}" onclick="impLayout('${k}')">${l}</button>`).join('')}</div>
-   <div class="mapgrid">${I.layout=='split'?sel(cb?'Money IN (receipts)':'Money IN (deposits)','inCol')+sel(cb?'Money OUT (payments)':'Money OUT (withdrawals)','outCol'):I.layout=='typed'?sel('Amount','amount')+sel('Dr / Cr / type column','type'):I.layout=='balance'?sel('Amount (no sign)','amount'):sel(I.layout=='suffix'?'Amount (ends with Dr/Cr)':'Signed amount (+ in, − out)','amount')}</div>
-   <p class="note" style="margin:0">${cb?'In a cash book, Debit = money received and Credit = money paid.':'In a bank passbook, Credit = money deposited and Debit = money withdrawn.'}</p>
-   <h4>3 · How your data will look</h4>
-   <div class="pills"><span class="pill2 ${ok?'ok':'bad'}">${ok?'✔':'✖'} ${ok} rows ready</span>${bad.length?`<span class="pill2 warn">⚠ ${bad.length} rows skipped</span>`:''}
-     ${ok?`<span class="pill2">Money in ${inr(I.tin)}</span><span class="pill2">Money out ${inr(I.tout)}</span><span class="pill2">${I.d0} → ${I.d1}</span>`:''}</div>
-   ${ok?'':`<div class="ins bad">Nothing readable yet. Choose the right columns above (usually Date and an amount column).</div>`}
-   <div class="tw"><table><thead><tr><th>Line</th><th>Date</th><th>${cb?'Particulars':'Description'}</th><th>Ref</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody>
-    ${I.out.slice(0,10).map(x=>`<tr class="${x.err?'bad':''}"><td>${x.line}</td><td>${x.rec?x.rec.date:esc(String(x.raw[I.map.date]||''))}</td><td>${esc(x.tx)}</td><td>${esc(x.ref)}</td><td>${x.rec?x.rec.type:''}</td><td class="r ${x.typ=='in'?'pos':'neg'}">${x.rec?inr(x.rec.amount,2):''}</td><td>${x.err?`<span class="tag t-high">${esc(x.err)}</span>`:'<span class="tag t-matched">OK</span>'}</td></tr>`).join('')}</tbody></table></div>
-   ${I.out.length>10?`<p class="note" style="margin:-8px 0 8px">Showing 10 of ${I.out.length} rows.</p>`:''}
-   ${bad.length?`<div class="ins warn">Skipped rows: ${bad.slice(0,4).map(x=>`line ${x.line} (${esc(x.err)})`).join('; ')}${bad.length>4?'…':''}</div>`:''}
-   ${I.opening!==null?`<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" ${I.useOpening?'checked':''} onchange="IMP.useOpening=this.checked"> Set the ${nm} opening balance to <b>${inr(I.opening,2)}</b> (worked out from the balance column)</label>`:''}
-   <div class="row" style="justify-content:flex-end;margin-top:12px"><button onclick="$('#imp').close()">Cancel</button><button class="primary big" ${ok?'':'disabled'} onclick="confirmImport()">Import ${ok} rows</button></div>`}
-const confirmImport=guard(async()=>{const I=IMP,r=await post(`/api/import/${I.kind}`,{rows:I.ok.map(x=>x.rec)});
-  if(I.useOpening&&I.opening!==null)await post('/api/settings',{[I.kind=='cashbook'?'cb_open':'pb_open']:I.opening});
-  $('#imp').close();await refresh();setKind(I.kind);if($('#wiz').classList.contains('on'))drawWiz();else show('insights');
-  toast(`✅ Imported ${r.imported} ${I.kind=='cashbook'?'cash book':'passbook'} rows`+(r.ai_categorized?`, AI categorised ${r.ai_categorized}`:'')+(I.opening!==null&&I.useOpening?' and set the opening balance':''))});
 
-/* ---------- INSIGHTS (what is in the uploaded books) ---------- */
-let INS=null;
-const sumA=a=>a.reduce((s,x)=>s+x,0),isInE=e=>e.type=='receipt'||e.type=='deposit';
-const nrm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(CHEQUE|CHQ|CHK|NO)+/,'').replace(/^0+/,'');
-const partyOf=t=>{t=String(t||'');const m=t.match(/\s[-–]\s(.+)$/);let n=m?m[1]:t;n=n.replace(/^(neft|upi|imps|rtgs)[\s\/-]*(cr|dr)?[\s\/-]*/i,'').trim();return n.slice(0,30)||'Unknown'};
-const dayNum=s=>Date.parse(s+'T00:00:00Z')/864e5;
+
+
+/* ---------- step indicator, upload boxes ---------- */
+function setStep(n){$$('#steps .s').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k==n);s.classList.toggle('done',k<n)})}
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function setFile(k,f){if(!f)return;FILES[k]=f;$('#d-'+k).classList.add('has');$('#f-'+k).textContent=f.name+' · '+kb(f.size);$('#s-'+k).style.display='none';$('#rm-'+k).style.display='';refreshGo()}
+function clearFile(k){FILES[k]=null;$('#d-'+k).classList.remove('has');$('#f-'+k).textContent='';$('#s-'+k).style.display='';$('#rm-'+k).style.display='none';$('#d-'+k+' input').value='';refreshGo()}
+function refreshGo(){const ok=FILES.cashbook&&FILES.passbook;$('#go').disabled=!ok||RUNNING;$('#hint').textContent=ok?'Ready. The AI will do the rest.':FILES.cashbook||FILES.passbook?'Add the other file to continue.':'Add both files to continue.'}
+$$('.drop input').forEach(i=>i.onchange=()=>setFile(i.dataset.k,i.files[0]));
+$$('.drop .rm').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();clearFile(b.id.slice(3))});
+$$('.drop').forEach(d=>{['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over')}));
+  ['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{d.classList.remove('over')}));
+  d.addEventListener('drop',ev=>{ev.preventDefault();const f=ev.dataTransfer.files[0];if(f)setFile(d.querySelector('input').dataset.k,f)})});
+
+/* ---------- "AI working in background": timeline + live log ---------- */
+let SG=[],T0=0;
+const tstamp=()=>{const s=(Date.now()-T0)/1000;return String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0')};
+function log(msg,cls=''){const l=$('#log');l.querySelectorAll('.cursor').forEach(e=>e.classList.remove('cursor'));const d=document.createElement('div');d.className='cursor';d.innerHTML=`<span class="tm">${tstamp()}</span><span class="${cls}">${esc(msg)}</span>`;l.appendChild(d);l.scrollTop=l.scrollHeight}
+function drawStages(){const done=SG.filter(s=>s.state!='wait'&&s.state!='run').length;$('#pg').style.width=Math.round(100*(done+(SG.some(s=>s.state=='run')?.5:0))/SG.length)+'%';
+  $('#stages').innerHTML=SG.map(s=>`<div class="st ${s.state}"><div class="ico">${s.state=='ok'?'✓':s.state=='warn'?'!':s.state=='fail'?'×':''}</div><div><div class="t">${esc(s.label)}${s.ai?'<span class="aitag">AI</span>':''}</div>${s.detail?`<div class="d">${esc(s.detail)}</div>`:''}${s.chips?`<div class="maps">${s.chips.map(c=>`<span>${esc(c[0])} <b>←</b> ${esc(c[1])}</span>`).join('')}</div>`:''}</div></div>`).join('')}
+async function stage(id,state,detail,chips){const s=SG.find(x=>x.id==id);if(!s)return;s.state=state;if(detail!==undefined)s.detail=detail;if(chips)s.chips=chips;drawStages();
+  if(state=='run')log(s.label+'…','hd');else if(detail){log((state=='ok'?'✓ ':state=='warn'?'! ':'× ')+detail,state=='ok'?'ok':state=='warn'?'wn':'er');if(chips)chips.forEach(c=>log('    '+c[0]+' ← '+c[1]))}
+  if(state=='ok'||state=='warn')await sleep(420)}
+
+async function ingest(kind){
+  const nm=kind=='cashbook'?'cash book':'passbook',file=FILES[kind];
+  await stage('read_'+kind,'run');
+  if(/\.xlsx?$/i.test(file.name))throw new Error(`The ${nm} is an Excel file. In Excel use File > Save As > CSV, then upload the .csv.`);
+  const text=(await file.text()).replace(/^﻿/,''),d=sniff(text),all=parseDelim(text,d).filter(r=>r.some(c=>c.trim()));
+  if(all.length<2)throw new Error(`The ${nm} file looks empty.`);
+  IMP={kind,name:file.name,delim:d,all,useOpening:true,aiState:ST.ai?'busy':'off'};runAnalysis();
+  await stage('read_'+kind,'ok',`${file.name}: ${all.length-1} lines, separator "${d==='\t'?'tab':d}"`);
+  await stage('ai_'+kind,'run');
+  if(ST.ai){try{const r=await post('/api/ai/map',{kind,rows:all.slice(0,40)});
+      if(r.ok&&r.map){IMP.ov=r.map;IMP.aiState='done'}else{IMP.aiState='fail';IMP.aiWhy=r.reason||''}}catch(e){IMP.aiState='fail';IMP.aiWhy=String(e.message||e)}
+    runAnalysis()}
+  const I=IMP;if(!I.ok.length)throw new Error(`Could not find usable rows in the ${nm}. It needs a date column and amounts.`);
+  const bad=I.out.length-I.ok.length,extra=[];if(bad)extra.push(`${bad} unreadable row(s) skipped`);if(I.ignored)extra.push(`${I.ignored} total/summary row(s) ignored`);if(I.kindHint)extra.push(`this file looks more like a ${I.kindHint==='cashbook'?'cash book':'passbook'}`);
+  const m=I.map,H=I.headers||[],nmOf=j=>H[j]||('Column '+(j+1));
+  const chips=[['Date',m.date],['Description',m.text],['Reference',m.ref],['Money in',m.inCol],['Money out',m.outCol],['Amount',m.amount],['Type',m.type],['Balance',m.bal]].filter(c=>c[1]>=0).map(c=>[c[0],nmOf(c[1])]);
+  const msg=I.aiState=='done'?`AI recognised the columns · ${I.ok.length} entries understood`:I.aiState=='fail'?`AI unavailable (${I.aiWhy||'no reason given'}); built-in reader used · ${I.ok.length} entries understood`:`Built-in reader used (no AI key on this server) · ${I.ok.length} entries understood`;
+  const r=await post('/api/import/'+kind,{rows:I.ok.map(x=>x.rec)});
+  if(I.opening!==null)await post('/api/settings',{[kind=='cashbook'?'cb_open':'pb_open']:I.opening});
+  await stage('ai_'+kind,I.aiState=='done'?(extra.length?'warn':'ok'):'warn',msg+(extra.length?' · '+extra.join(' · '):''),chips);
+  return r}
+
+
+/* ---------- samples ---------- */
+const dl=(name,text)=>URL.createObjectURL(new Blob([text],{type:'text/csv'}));
+async function loadSets(){let S=window.SETS;if(!S){try{S=await api('/api/sets')}catch(e){S=[]}}window.SETS=S;
+  $('#sets').innerHTML=S.length?S.map(s=>`<div class="set" role="button" tabindex="0" data-id="${s.id}"><svg class="i go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><b>${esc(s.title)}</b><small>${esc(s.blurb)}</small>
+    <div class="tags"><span class="tg">${s.actions} to fix</span><span class="tg t">${s.transit} in transit</span></div>
+    <div class="dl">Files: <a download="${s.id}_cashbook.csv" href="${dl('',s.cashbook)}">cash book</a><a download="${s.id}_passbook.csv" href="${dl('',s.passbook)}">passbook</a></div></div>`).join(''):'<p class="hint">No sample sets available.</p>';
+  $$('.set').forEach(el=>{const go=()=>runSet(el.dataset.id);el.onclick=e=>{if(e.target.closest('a'))return;go()};el.onkeydown=e=>{if(e.key=='Enter')go()}})}
+function runSet(id){const s=(window.SETS||[]).find(x=>x.id==id);if(!s||RUNNING)return;
+  setFile('cashbook',new File([s.cashbook],id+'_cashbook.csv',{type:'text/csv'}));setFile('passbook',new File([s.passbook],id+'_passbook.csv',{type:'text/csv'}));CTX={name:s.title};run()}
+
+/* ---------- app shell ---------- */
+const TITLES={overview:'Overview',statement:'Bank Reconciliation Statement',entries:'Entries behind the numbers',insights:'Insights',ask:'Ask AI',activity:'AI activity'};
+function go(p){$$('#snav button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==p));$$('.pane').forEach(e=>e.classList.toggle('on',e.id=='p-'+p));$('#ptitle').textContent=TITLES[p];
+  if(p=='insights'&&DONE)requestAnimationFrame(()=>$$('#p-insights [data-w]').forEach(i=>i.style.width=i.dataset.w+'%'));if(p=='overview'&&DONE)requestAnimationFrame(animFx);window.scrollTo({top:$('#wrap').offsetTop-8,behavior:'smooth'})}
+$$('#snav button[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function lock(on){$$('#snav button[data-p]').forEach(b=>{if(b.dataset.p!='activity')b.disabled=on})}
+function newRec(){DONE=false;RUNNING=false;clearFile('cashbook');clearFile('passbook');CTX={name:''};$('#app').style.display='none';$('#home').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+function printStatement(){if(!DONE){toast('Prepare a reconciliation first.');return}go('statement');document.body.classList.add('ps');setTimeout(()=>window.print(),200)}
+window.addEventListener('afterprint',()=>document.body.classList.remove('ps'));
+
+async function run(){
+  if(RUNNING)return;RUNNING=true;DONE=false;refreshGo();$('#home').style.display='none';$('#app').style.display='grid';lock(true);T0=Date.now();$('#log').innerHTML='';$('#bd').style.display='none';
+  $('#pbadge').innerHTML='<span class="chip off"><span class="dot"></span>AI working</span>';$('#sco').textContent=CTX.name||'Your books';$('#crumb').textContent=(CTX.name||'Your books')+' · reconciliation';
+  $('#wt').textContent='AI working in background';$('#ws').textContent='Reading, recognising and matching your books.';go('activity');
+  SG=[{id:'read_cashbook',label:'Reading the cash book'},{id:'ai_cashbook',label:'Recognising cash book columns',ai:true},{id:'read_passbook',label:'Reading the passbook'},{id:'ai_passbook',label:'Recognising passbook columns',ai:true},{id:'cat',label:'Categorising unclear cash book entries',ai:true},{id:'match',label:'Matching every entry between the two books',ai:true},{id:'explain',label:'Writing the explanation',ai:true}];
+  SG.forEach(s=>s.state='wait');drawStages();log('Session started. AI is '+(ST.ai?'connected.':'not connected, built-in reader will be used.'),'hd');
+  try{
+    ST=await api('/api/state');await post('/api/reset');
+    const a=await ingest('cashbook'),cat=a.ai_categorized||0;await ingest('passbook');
+    await stage('cat','run');await stage('cat',ST.ai?'ok':'warn',ST.ai?(cat?`AI placed ${cat} entries into the right category`:'All entries were already clear'):'Built-in categories used (no AI key on this server)');
+    await stage('match','run');REC=await api('/api/reconcile');if(REC.empty)throw new Error('There is nothing to reconcile.');
+    const s=REC.stats;await stage('match','ok',`${s.matched} of ${s.cb_count} cash book entries matched · ${s.attention} need attention · ${s.timing} timing differences`);
+    await stage('explain','run');let say='',mode='rules';
+    try{const r=await post('/api/chat',{message:'Explain this bank reconciliation to a school student in 5 short bullet points: why the two balances differ, which items matter most, and what to fix first. Use the exact figures.'});say=r.answer||'';mode=r.mode}catch(e){}
+    await stage('explain',mode=='ai'?'ok':'warn',mode=='ai'?'Explanation written by the AI from your figures':'AI not connected, so the built-in explanation is shown');
+    const live=await api('/api/state');ST={...ST,cashbook:live.cashbook,passbook:live.passbook,cb_open:live.cb_open,pb_open:live.pb_open};
+    log('Done. Preparing your windows: Overview, Statement, Entries, Insights, Ask AI.','hd');$('#wt').textContent='AI finished';$('#ws').textContent='Your reconciliation is ready. Use the menu on the left to explore it.';$('#pg').style.width='100%';
+    buildAll(say,mode);DONE=true;lock(false);await sleep(500);go('overview')
+  }catch(e){const r_=SG.find(x=>x.state=='run');if(r_){r_.state='fail';r_.detail=e.message;drawStages()}log('× '+e.message,'er');$('#wt').textContent='Something went wrong';$('#ws').textContent=e.message;toast(e.message,6000);$('#pbadge').innerHTML='<span class="badge no">Stopped</span>'}
+  RUNNING=false;refreshGo()}
+
+/* ---------- helpers ---------- */
+const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${x.replace(/^\s*[-•*]\s+/,'• ')}</p>`).join('');
+const sumA=a=>a.reduce((s,x)=>s+x,0),isInE=e=>e.type=='receipt'||e.type=='deposit',dayNum=s=>Date.parse(s+'T00:00:00Z')/864e5;
 const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
-function buildIns(){
-  const cb=ST.cashbook||[],pb=ST.passbook||[];if(!cb.length&&!pb.length)return null;
-  const book=rows=>{const i=rows.filter(isInE),o=rows.filter(e=>!isInE(e)),ds=rows.map(e=>e.date).sort();
-    return{n:rows.length,tin:sumA(i.map(e=>e.amount)),tout:sumA(o.map(e=>e.amount)),nin:i.length,nout:o.length,d0:ds[0],d1:ds[ds.length-1],big:[...rows].sort((a,b)=>b.amount-a.amount)[0]}};
-  const B={cb:book(cb),pb:book(pb)};
-  // months
-  const mk=s=>s.slice(0,7),months=[...new Set([...cb,...pb].map(e=>mk(e.date)))].sort();
-  const per=(rows,inn)=>months.map(m=>sumA(rows.filter(e=>mk(e.date)==m&&isInE(e)==inn).map(e=>e.amount)));
-  const cbIn=per(cb,true),cbOut=per(cb,false),pbIn=per(pb,true),pbOut=per(pb,false);
-  let bal=+ST.pb_open||0;const pbBal=months.map((m,i)=>(bal+=pbIn[i]-pbOut[i]));
-  const yrs=new Set(months.map(m=>m.slice(0,4))).size>1,lbl=months.map(m=>MN2[+m.slice(5)-1]+(yrs?" '"+m.slice(2,4):''));
-  // where money goes / comes from
-  const grp=(rows,keyf)=>{const m={};rows.forEach(e=>{const k=keyf(e);m[k]=(m[k]||0)+e.amount});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
-  const catOut=grp(cb.filter(e=>!isInE(e)),e=>e.category||'Uncategorised'),catIn=grp(cb.filter(isInE),e=>e.category||'Uncategorised');
-  const payers=grp(cb.filter(isInE),e=>partyOf(e.particulars)),payees=grp(cb.filter(e=>!isInE(e)),e=>partyOf(e.particulars));
-  // rhythm
-  const wd=[0,0,0,0,0,0,0],dm=Array(31).fill(0);cb.filter(e=>!isInE(e)).forEach(e=>{const d=new Date(e.date+'T00:00:00Z');wd[d.getUTCDay()]+=e.amount;dm[d.getUTCDate()-1]+=e.amount});
-  // clearing lag (same ref + direction + amount)
-  const used=new Set(),lags=[];
-  cb.forEach(c=>{const r=nrm(c.ref);if(!r)return;const p=pb.find(x=>!used.has(x.id)&&nrm(x.ref)==r&&isInE(x)==isInE(c)&&Math.abs(x.amount-c.amount)<.01);if(p){used.add(p.id);lags.push(dayNum(p.date)-dayNum(c.date))}});
-  // unusual
-  const byCat={};cb.filter(e=>!isInE(e)).forEach(e=>(byCat[e.category||'x']=byCat[e.category||'x']||[]).push(e.amount));
-  const unusual=cb.filter(e=>{const a=byCat[e.category||'x'];return !isInE(e)&&a&&a.length>=4&&e.amount>=3*med(a)&&e.amount>=20000}).sort((a,b)=>b.amount-a.amount).slice(0,5);
-  const dupKey=e=>[e.date,e.amount,e.type,String(e.particulars||e.description).toLowerCase()].join('|'),seen={};let dups=0;
-  [...cb,...pb].forEach(e=>{const k=(e.particulars!==undefined?'c':'p')+dupKey(e);if(seen[k])dups++;seen[k]=1});
-  const fees=pb.filter(e=>!isInE(e)&&/charge|sms|fee|penal|min.*bal|gst|folio|amc/i.test(e.description||''));
-  // recurring
-  const rg={};cb.forEach(e=>{const k=(isInE(e)?'in|':'out|')+String(e.particulars||'').toLowerCase().replace(/[0-9]+/g,'').replace(/\s+/g,' ').trim().slice(0,28);(rg[k]=rg[k]||[]).push(e)});
-  const recur=Object.entries(rg).map(([k,a])=>{const ms=new Set(a.map(e=>mk(e.date))),am=a.map(e=>e.amount),avg=sumA(am)/am.length;
-    const sd=Math.sqrt(sumA(am.map(x=>(x-avg)**2))/am.length),ds=a.map(e=>e.date).sort(),gaps=ds.slice(1).map((d,i)=>dayNum(d)-dayNum(ds[i]));
-    return{name:a[0].particulars,in:k.startsWith('in'),n:a.length,months:ms.size,avg,cv:avg?sd/avg:1,last:ds[ds.length-1],gap:med(gaps)}}).filter(r=>r.n>=3&&r.months>=3&&r.cv<.12&&r.gap>=20&&r.gap<=40).sort((a,b)=>b.avg-a.avg).slice(0,6);
-  // data health
-  const refPct=x=>x.length?x.filter(e=>String(e.ref||'').trim()).length/x.length*100:100,catPct=cb.length?cb.filter(e=>e.category&&!/^other /i.test(e.category)).length/cb.length*100:100;
-  const ov=(B.cb.d0&&B.pb.d0)?Math.max(0,Math.min(dayNum(B.cb.d1),dayNum(B.pb.d1))-Math.max(dayNum(B.cb.d0),dayNum(B.pb.d0))):0,span=Math.max(1,Math.max(dayNum(B.cb.d1||B.pb.d1),dayNum(B.pb.d1||B.cb.d1))-Math.min(dayNum(B.cb.d0||B.pb.d0),dayNum(B.pb.d0||B.cb.d0))),ovPct=ov/span*100;
-  const mr=REC&&REC.stats?REC.stats.match_rate:null;
-  const checks=[
-    [refPct([...cb,...pb])>=80?'ok':refPct([...cb,...pb])>=50?'wn':'bd',`Cheque / reference numbers present on ${Math.round(refPct([...cb,...pb]))}% of rows`,'Reference numbers are the strongest way to match entries.'],
-    [catPct>=85?'ok':catPct>=60?'wn':'bd',`${Math.round(catPct)}% of cash book rows have a clear category`,'Categories drive the profit and spending charts.'],
-    [!cb.length||!pb.length?'bd':ovPct>=80?'ok':ovPct>=40?'wn':'bd',cb.length&&pb.length?`The two books cover the same dates for ${Math.round(ovPct)}% of the period`:'Only one book is loaded',cb.length&&pb.length?'Reconciliation works best when both cover the same months.':'Upload the other book to reconcile.'],
-    [dups==0?'ok':'wn',dups?`${dups} possible duplicate row${dups>1?'s':''}`:'No duplicate rows found','Same date, amount and narration twice in one book.'],
-    [(+ST.cb_open||+ST.pb_open)?'ok':'wn',(+ST.cb_open||+ST.pb_open)?'Opening balances are set':'Opening balances are zero','Needed so the closing balances can tie out.']];
-  if(mr!=null)checks.push([mr>=90?'ok':mr>=70?'wn':'bd',`${mr}% of entries matched automatically`,'The lower this is, the more cleaning your books need.']);
-  const score=Math.round(sumA(checks.map(c=>c[0]=='ok'?100:c[0]=='wn'?60:20))/checks.length);
-  // headlines
-  const hl=[],cOut=sumA(catOut.map(x=>x[1]));
-  if(catOut.length)hl.push(['💸',`<b>${esc(catOut[0][0])}</b> is your biggest spend: ${inr(catOut[0][1])}, ${Math.round(catOut[0][1]/(cOut||1)*100)}% of everything paid out.`]);
-  if(payers.length>1){const t=sumA(payers.map(x=>x[1])),s=payers[0][1]/t*100;hl.push([s>=35?'⚠️':'🤝',`<b>${esc(payers[0][0])}</b> brings in ${Math.round(s)}% of your receipts${s>=35?'. That is a lot riding on one customer.':'.'}`])}
-  if(lags.length)hl.push(['⏱️',`Cheques take about <b>${Math.round(med(lags))} day${Math.round(med(lags))==1?'':'s'}</b> to show in the bank (longest ${Math.max(...lags)} days). Entries inside that window are timing, not mistakes.`]);
-  if(fees.length)hl.push(['🏦',`The bank charged you <b>${inr(sumA(fees.map(e=>e.amount)))}</b> in ${fees.length} fee entr${fees.length>1?'ies':'y'}. Check each one is recorded in your cash book.`]);
-  if(recur.length)hl.push(['🔁',`<b>${recur.length}</b> regular monthly item${recur.length>1?'s':''} found (like ${esc(recur[0].name)}). They make your forecast more reliable.`]);
-  if(unusual.length)hl.push(['🔎',`<b>${unusual.length}</b> payment${unusual.length>1?'s':''} look unusually large for their category. Worth a second look.`]);
-  if(REC&&REC.stats&&REC.stats.attention)hl.push(['⚖️',`<b>${REC.stats.attention}</b> item${REC.stats.attention>1?'s':''} need attention in Reconcile.`]);
-  return{B,months,lbl,cbIn,cbOut,pbIn,pbOut,pbBal,catOut,catIn,payers,payees,wd,dm,lags,unusual,dups,fees,recur,checks,score,hl,cOut}}
-const MN2=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],PAL=['#5b5bf0','#f59e0b','#16a34a','#ef4444','#06b6d4','#a855f7','#98a2b3'];
-const hbars=(list,max,col,n=6)=>list.slice(0,n).map(([k,v],i)=>`<div class="hbar"><span class="nm" title="${esc(k)}">${esc(k)}</span><span class="tr"><i style="width:${Math.max(3,v/(max||1)*100)}%;background:${col||PAL[i%PAL.length]}"></i></span><span class="v">${inr(v)}</span></div>`).join('')||'<p class="note">Nothing to show yet.</p>';
-function donut(list,total){let off=0;const top=list.slice(0,5),rest=sumA(list.slice(5).map(x=>x[1])),all=rest>0?[...top,['Others',rest]]:top,C=2*Math.PI*46;
-  const seg=all.map(([k,v],i)=>{const len=v/(total||1)*C,s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="18" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('');
-  return`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 120 120" width="150" height="150">${seg}<text x="60" y="58" text-anchor="middle" font-size="9" fill="#6b7194">paid out</text><text x="60" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#171a3f">${compact(total)}</text></svg>
-  <div>${all.map(([k,v],i)=>`<div style="font-size:13px;margin:3px 0"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[i%PAL.length]};margin-right:6px"></i>${esc(k)} <b>${Math.round(v/(total||1)*100)}%</b></div>`).join('')}</div></div>`}
-function renderIns(){
-  const el=$('#t-insights');INS=buildIns();if(!INS){el.innerHTML=emptyCard();return}
-  const I=INS,sc=I.score,scc=sc>=80?'#16a34a':sc>=60?'#f59e0b':'#ef4444',C=2*Math.PI*52;
-  const book=(nm,b,ic)=>b.n?`<div class="kpi2"><small>${ic} ${nm}</small><b>${b.n} rows</b><span>${b.d0} → ${b.d1}<br>In ${inr(b.tin)} · Out ${inr(b.tout)}<br>Biggest: ${inr(b.big.amount)} (${esc(partyOf(b.big.particulars||b.big.description))})</span></div>`:`<div class="kpi2"><small>${ic} ${nm}</small><b>Not loaded</b><span>Upload it in Entries</span></div>`;
-  const maxWd=Math.max(...I.wd,1),maxDm=Math.max(...I.dm,1),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const lagB=[['Same day',l=>l<=0],['1 day',l=>l==1],['2 days',l=>l==2],['3-4',l=>l>=3&&l<=4],['5-7',l=>l>=5&&l<=7],['8-14',l=>l>=8&&l<=14],['15+',l=>l>=15]].map(([n,f])=>[n,I.lags.filter(f).length]),maxL=Math.max(...lagB.map(x=>x[1]),1);
-  el.innerHTML=`
-  <div class="card" style="margin-bottom:16px;background:linear-gradient(120deg,#eef0ff,#f7efff)"><div class="row" style="gap:18px;align-items:center">
-    <svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e1e4f5" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="${scc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${sc/100*C} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="28" font-weight="800" fill="#171a3f">${sc}</text></svg>
-    <div style="flex:1;min-width:240px"><h2 style="margin:0">What your books are telling you</h2><p class="note" style="margin:4px 0 8px">Data quality score ${sc}/100. Everything below is worked out from the files you uploaded.</p>
-    ${I.hl.map(([e,t])=>`<div class="hl"><span class="e">${e}</span><div>${t}</div></div>`).join('')}</div></div></div>
-  <div class="ins-top">${book('Cash book',I.B.cb,'📒')}${book('Passbook',I.B.pb,'🏦')}
-    <div class="kpi2"><small>⏱️ Typical clearing time</small><b>${I.lags.length?Math.round(med(I.lags))+' days':'n/a'}</b><span>${I.lags.length?`${I.lags.length} cheques matched by number`:'needs cheque numbers in both books'}</span></div>
-    <div class="kpi2"><small>🏦 Bank fees</small><b>${inr(sumA(I.fees.map(e=>e.amount)))}</b><span>${I.fees.length} entries in the passbook</span></div></div>
-  <div class="grid two">
-    <div class="card"><h3>📅 Cash book: money in vs out</h3>${legend([['#5b5bf0','Received'],['#f59e0b','Paid'],['#16a34a','Net']])}<canvas id="c-ins1"></canvas></div>
-    <div class="card"><h3>🏦 Bank balance over time</h3><p class="note" style="margin:0">Opening balance plus every deposit and withdrawal in the passbook.</p><canvas id="c-ins2"></canvas></div></div>
-  <div class="grid two" style="margin-top:16px">
-    <div class="card"><h3>🍩 Where the money goes</h3>${I.catOut.length?donut(I.catOut,I.cOut):'<p class="note">Upload a cash book with categories.</p>'}</div>
-    <div class="card"><h3>🧑‍💼 Who pays you (top customers)</h3>${hbars(I.payers,I.payers[0]&&I.payers[0][1],'#5b5bf0',6)}<h3 style="margin-top:16px">🏪 Who you pay most</h3>${hbars(I.payees,I.payees[0]&&I.payees[0][1],'#f59e0b',5)}</div></div>
-  <div class="grid two" style="margin-top:16px">
-    <div class="card"><h3>🗓️ When money leaves</h3><p class="note" style="margin:0 0 8px">Each square is a day of the month. Darker means more paid out on that day (salary and rent days stand out).</p>
-      <div class="heat">${I.dm.map((v,i)=>`<div title="Day ${i+1}: ${inr(v)}" style="background:rgba(91,91,240,${(.12+.88*v/maxDm).toFixed(2)})">${i+1}</div>`).join('')}</div>
-      <h3 style="margin-top:16px">By day of the week</h3>${hbars(I.wd.map((v,i)=>[dn[i],v]),maxWd,'#7c7cf8',7)}</div>
-    <div class="card"><h3>⏱️ How long the bank takes to clear</h3><p class="note" style="margin:0">Days between writing a cheque in your cash book and seeing it in the passbook.</p>
-      ${I.lags.length?`<div class="hist">${lagB.map(([n,c])=>`<div><i style="height:${Math.max(3,c/maxL*100)}px"></i><b style="color:var(--ink)">${c}</b><br>${n}</div>`).join('')}</div>`:'<p class="note" style="margin-top:12px">I need cheque / reference numbers in both books to measure this.</p>'}</div></div>
-  <div class="grid two" style="margin-top:16px">
-    <div class="card"><h3>🔁 Regular monthly items</h3>${I.recur.length?I.recur.map(r=>`<div class="hbar" style="grid-template-columns:1fr 90px"><span><b>${esc(r.name)}</b><br><small class="note">${r.n} times, about every ${Math.round(r.gap)} days, last ${r.last}</small></span><span class="v ${r.in?'pos':'neg'}">${r.in?'+':'-'}${inr(r.avg)}</span></div>`).join(''):'<p class="note">No monthly pattern found yet. Rent, salaries and loan payments show up here when they repeat.</p>'}</div>
-    <div class="card"><h3>🔎 Worth a second look</h3>${I.unusual.length?I.unusual.map(e=>`<div class="hl"><span class="e">💸</span><div><b>${inr(e.amount)}</b> on ${e.date}: ${esc(e.particulars)}<br><small class="note">Much larger than the usual ${esc(e.category||'')} payment</small></div></div>`).join(''):'<p class="note">No payment stands out as unusually large.</p>'}
-      ${I.dups?`<div class="hl"><span class="e">🧾</span><div><b>${I.dups}</b> possible duplicate row${I.dups>1?'s':''}: same date, amount and narration.</div></div>`:''}
-      ${I.fees.length?`<div class="hl"><span class="e">🏦</span><div>Bank fees to confirm are in your cash book:<br>${I.fees.slice(0,3).map(e=>`<small class="note">${e.date} · ${esc(e.description)} · ${inr(e.amount)}</small>`).join('<br>')}</div></div>`:''}</div></div>
-  <div class="grid two" style="margin-top:16px">
-    <div class="card"><h3>✅ Data health checklist</h3>${I.checks.map(([s,t,d])=>`<div class="chk"><span class="d ${s}">${s=='ok'?'✓':s=='wn'?'!':'✕'}</span><div><b>${t}</b><br><small class="note">${d}</small></div></div>`).join('')}</div>
-    <div class="card"><h3>✨ Plain-English summary</h3><p class="note" style="margin:0 0 10px">Ask the assistant to explain these numbers like a friendly accountant.</p><button class="primary" onclick="askInsAI()">Explain my books</button><div id="ins-ai" style="margin-top:12px;line-height:1.55"></div></div></div>`;
-  }
-function drawIns(){if(!INS)return;const I=INS,a=$('#c-ins1'),b=$('#c-ins2');
-  if(a)chart(a,I.lbl,[{color:'#5b5bf0',data:I.cbIn},{color:'#f59e0b',data:I.cbOut}],[{color:'#16a34a',data:I.cbIn.map((v,i)=>v-I.cbOut[i])}]);
-  if(b)chart(b,I.lbl.map((l,i)=>I.lbl.length>7&&i%2?'':l),[],[{color:'#5b5bf0',data:I.pbBal}])}
-const askInsAI=guard(async()=>{const box=$('#ins-ai');box.innerHTML='<span class="note">Thinking…</span>';
-  const r=await post('/api/chat',{message:'Explain my cash book and passbook in plain English: the 5 most important things, what looks risky, and what I should do next.'});
-  box.innerHTML=esc(r.answer).replace(/\n/g,'<br>')+(r.mode=='ai'?'':'<p class="note" style="margin-top:8px">Built-in answer. Add a DeepInfra key for a richer explanation.</p>')});
+const nrm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(CHEQUE|CHQ|CHK|NO)+/,'').replace(/^0+/,'');
+const partyOf=t=>{t=String(t||'');const m=t.match(/\s[-–]\s(.+)$/);let n=m?m[1]:t;n=n.replace(/^(neft|upi|imps|rtgs)[\s\/-]*(cr|dr)?[\s\/-]*/i,'').trim();return n.slice(0,28)||'Unknown'};
+const compact=n=>{const a=Math.abs(n),s=n<0?'-':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(1)+'Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(1)+'L':a>=1e3?s+'₹'+Math.round(a/1e3)+'K':s+'₹'+Math.round(a)};
+const PAL=['#2456d6','#0f766e','#b45309','#7c3aed','#be185d','#475569','#94a3b8'];
+function countUp(el,to,fmt){if(!el)return;const t0=performance.now(),D=800;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
+const effect=l=>l.sign=='+'?l.amount:l.sign=='-'?-l.amount:l.amount;
+function ring(list,centerBig,centerSub,size=150){const tot=sumA(list.map(x=>x[1]))||1,C=2*Math.PI*46;let off=0;
+  const seg=list.filter(x=>x[1]>0).map(([k,v,c])=>{const len=v/tot*C,s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(k)}: ${v}</title></circle>`;off+=len;return s}).join('');
+  return `<svg class="ch" viewBox="0 0 120 120" width="${size}" height="${size}"><circle cx="60" cy="60" r="46" fill="none" stroke="#eef2f7" stroke-width="14"/>${seg}<text x="60" y="61" text-anchor="middle" style="font-size:19px;font-weight:800;fill:#0f172a">${centerBig}</text><text x="60" y="76" text-anchor="middle" style="font-size:8.5px">${centerSub}</text></svg>`}
+const LINE_TYPES=[['pending_payment'],['pending_receipt'],['unrecorded_credit'],['unrecorded_debit','dishonour'],['mismatch'],['duplicate']];
+const LINE_SHORT=['Cheques issued, not yet presented','Cheques deposited, not yet cleared','Bank credits not in cash book','Bank debits not in cash book','Amount errors in cash book','Duplicate cash book entries'];
+const SEV={high:'High',medium:'Medium',low:'Info'};let FIL={tab:'all',q:'',sort:'sev',line:-1};
+const chev='<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 
-/* ---------- LAB (experiment playground) ---------- */
-const LAB={months:12,base:950000,growth:1.7,seed:11,flags:{dishonour:1,duplicate:1,transposition:1,bank_items:1,direct_deposit:1,stale:1,in_transit:1}};
-const FLAGINFO=[['dishonour','💥','A customer\'s cheque bounces'],['duplicate','👯','A bill is entered twice'],['transposition','🔢','Two digits swapped (54,300 vs 45,300)'],
-  ['bank_items','🏷️','Bank charges, interest & auto-debits missing from your books'],['direct_deposit','💰','A customer pays the bank directly'],['stale','🕰️','An old cheque is never cashed'],['in_transit','⏳','Cheques still in transit at month-end']];
-const q2=(k,v)=>{LAB[k]=v};
-function renderLab(){
-  const el=$('#t-lab'),s=S();
-  el.innerHTML=`<div class="hero" style="margin-bottom:16px"><div style="flex:1"><span class="pill">🧪 Lab</span><h2>Experiment freely</h2><p>Generate your own scenarios, change the matching rules, flip the ground truth, and watch the reconciliation react. Nothing is saved, so you can't break anything.</p></div></div>
-  <div class="grid two-eq"><div class="card"><h3>🎲 Scenario generator</h3>
-    <label class="note">Months of history: <b id="lb-m">${LAB.months}</b></label><input type="range" min="3" max="24" value="${LAB.months}" oninput="LAB.months=+this.value;$('#lb-m').textContent=this.value">
-    <label class="note">Monthly sales (₹)</label><input type="number" step="50000" min="100000" value="${LAB.base}" oninput="LAB.base=+this.value" style="width:100%">
-    <label class="note">Sales growth per month: <b id="lb-g">${LAB.growth}%</b></label><input type="range" min="-3" max="5" step="0.1" value="${LAB.growth}" oninput="LAB.growth=+this.value;$('#lb-g').textContent=this.value+'%'">
-    <div class="row" style="margin:10px 0"><span class="note">Random seed</span><input id="lb-seed" type="number" value="${LAB.seed}" oninput="LAB.seed=+this.value" style="width:110px"><button class="sm" onclick="LAB.seed=Math.floor(Math.random()*9999);$('#lb-seed').value=LAB.seed">🎲 Random</button></div>
-    <div class="note" style="margin:10px 0 4px"><b>Mistakes to plant</b> (these are what the agent has to find):</div>
-    ${FLAGINFO.map(([k,i,t])=>`<label style="display:flex;gap:8px;align-items:center;margin:5px 0;cursor:pointer"><input type="checkbox" ${LAB.flags[k]?'checked':''} onchange="LAB.flags['${k}']=this.checked?1:0"> <span>${i} ${t}</span></label>`).join('')}
-    <div class="row" style="margin-top:14px"><button class="primary" onclick="generate()">⚡ Generate & reconcile</button><button class="sm" onclick="setFlags(0)">No mistakes</button><button class="sm" onclick="setFlags(1)">All mistakes</button></div></div>
-   <div><div class="card"><h3>🔧 Matching rules (live)</h3><p class="note">Change these and the results update instantly.</p>
-      <label class="note">Dates may differ by up to</label><select onchange="setRules('window_days',this.value)">${[3,7,15,30,45].map(v=>`<option value="${v}" ${s.window_days==v?'selected':''}>${v} days${v==15?' (default)':''}</option>`).join('')}</select>
-      <label class="note" style="display:block;margin-top:10px">A cheque is stale after</label><select onchange="setRules('stale_days',this.value)">${[30,60,90,180,365].map(v=>`<option value="${v}" ${s.stale_days==v?'selected':''}>${v} days${v==90?' (default)':''}</option>`).join('')}</select>
-      <label class="note" style="display:block;margin-top:10px">Explanations</label><div class="seg2"><button class="${beg()?'on':''}" onclick="setRules('level','beginner')">🌱 Simple</button><button class="${beg()?'':'on'}" onclick="setRules('level','pro')">🎓 Accounting terms</button></div></div>
-    <div class="card" style="margin-top:16px"><h3>📋 Take the data with you</h3><p class="note">Copy the current entries as CSV, edit in Excel, then upload them back from the Entries tab.</p>
-      <div class="row"><button onclick="copyCsv('cashbook')">Copy cash book CSV</button><button onclick="copyCsv('passbook')">Copy passbook CSV</button></div></div>
-    <div class="card" style="margin-top:16px"><h3>💡 Things to try</h3><ol style="margin:0;padding-left:20px;line-height:1.8">
-      <li>Generate with <b>No mistakes</b>: the match rate should hit 100%.</li><li>Plant only <b>💥 bounced cheque</b> and see how profit changes.</li>
-      <li>Flip the <b>ground truth</b> in the top bar and compare the fixes.</li><li>Set dates to <b>3 days</b> and watch matches turn into problems.</li>
-      <li>Edit an amount in <b>Entries</b> and see a new mismatch appear.</li><li>Use <b>What if…</b> sliders in Forecast, or ask the chat.</li></ol></div></div></div>`}
-function setFlags(v){Object.keys(LAB.flags).forEach(k=>LAB.flags[k]=v);renderLab()}
-const generate=guard(async()=>{await post('/api/generate',{months:LAB.months,base:LAB.base,growth_pct:LAB.growth,seed:LAB.seed,flags:LAB.flags});lane='attention';await refresh();toast(`🧪 New scenario: ${ST.cashbook.length} cash book and ${ST.passbook.length} passbook entries`);show('recon')});
-const setRules=guard(async(k,v)=>{await post('/api/settings',{[k]:v});await refresh();toast('Updated – everything re-checked')});
-const csvCell=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
-async function copyCsv(k){const cols=k=='cashbook'?['date','particulars','ref','type','amount','category']:['date','description','ref','type','amount'];
-  const t=[cols.join(',')].concat((ST[k]||[]).map(r=>cols.map(c=>csvCell(r[c]??'')).join(','))).join('\n');
-  try{await navigator.clipboard.writeText(t);toast(`Copied ${ (ST[k]||[]).length} ${k} rows as CSV`)}catch(e){toast('Copy was blocked by the browser')}}
+/* ---------- build every window ---------- */
+let SAY='',MODE='rules';
+function buildAll(say,mode){SAY=say;MODE=mode;FIL={tab:'all',q:'',sort:'sev',line:-1};const R=REC,b=R.brs,att=R.stats.attention;
+  $('#pbadge').innerHTML=`<span class="badge ${b.tied?'ok':'no'}">${b.tied?'Reconciled':'Unexplained '+inr(Math.abs(b.unexplained),2)}</span>`;
+  if(att){$('#bd').textContent=att;$('#bd').style.display=''}
+  drawOverview();drawStatement();drawEntriesShell();drawInsights();drawAsk()}
 
-/* ---------- SETUP WIZARD ---------- */
-const W={step:0,goals:new Set(['reconcile','insights','forecast','chat']),business:'',type:'Retail / Trading',level:'beginner',truth:'passbook',win:15,stale:90,source:'demo',cb_open:'',pb_open:''};
-const STEPS=['Welcome','Your goals','About you','Ground truth','Fine-tune','Your data','Review'];
-function openWizard(step=0){const s=S();if(s.goals)W.goals=new Set(s.goals);W.business=ST.company&&ST.company!='Uploaded data'&&!/demo/.test(ST.company)?ST.company:W.business;
-  if(s.truth)W.truth=s.truth;if(s.level)W.level=s.level;if(s.window_days)W.win=s.window_days;if(s.stale_days)W.stale=s.stale_days;if(s.business)W.type=s.business;
-  W.source=(ST.cashbook||[]).length?'keep':'demo';W.step=step;$('#wiz').classList.add('on');drawWiz()}
-const opt=(on,icon,title,desc,click,extra='',cls2='')=>`<div class="opt ${on?'on':''} ${cls2}" onclick="${click}">${extra}<div class="ic">${icon}</div><div><b>${title}</b><span class="d">${desc}</span></div><div class="ck">${on?'✓':''}</div></div>`;
-function canNext(){if(W.step==1)return W.goals.size>0;if(W.step==5&&W.source=='upload')return (ST.cashbook||[]).length>0&&(ST.passbook||[]).length>0;return true}
-function drawWiz(){
-  const st=W.step,w=$('#wiz');let body='';
-  const prog=st>0?`<div class="prog">${STEPS.slice(1).map((n,i)=>`<div class="dot ${i<st?'done':''}"><i></i></div>`).join('')}<span class="lbl">Step ${st} of ${STEPS.length-1} · ${STEPS[st]}</span></div>`:'';
-  if(st==0)body=`<div class="welcome"><div style="font-size:54px">⚖️</div><h1>Let's reconcile your books</h1>
-    <div class="note" style="margin-top:-4px">Demo: bank reconciliation with an AI agent</div>
-    <div class="sub">Answer a few quick questions and I'll compare your <b>cash book</b> with your <b>bank passbook</b>, find the differences, and explain each one in plain English.</div>
-    <div class="pair"><div class="bx">📒 Cash book<small>what you wrote</small></div><div class="eq">⇄</div><div class="bx">🏦 Passbook<small>what the bank recorded</small></div></div>
-    <button class="primary big" onclick="W.step=1;drawWiz()">Let's start →</button><div class="note" style="margin-top:14px">Takes about a minute · nothing is saved outside this session</div></div>`;
-  if(st==1)body=`<h1>What would you like help with?</h1><div class="sub">Pick everything that applies. This only decides which screens you see, and you can change it later.</div><div class="opts c2">
-    ${[['reconcile','🔍','Match my cash book and passbook','Find differences and prepare the Bank Reconciliation Statement'],['insights','📈','Understand my profit and business health','Sales, spending, margin, break-even and plain-English insights'],['forecast','🔮','Forecast the next few months','Trend-based projection with what-if sliders'],['chat','💬','Ask questions in chat','Type a question and get an answer from your own numbers']]
-     .map(([id,i,t,d])=>opt(W.goals.has(id),i,t,d,`togGoal('${id}')`)).join('')}</div>`;
-  if(st==2)body=`<h1>Tell me a little about you</h1><div class="sub">So the screens speak your language.</div>
-    <div class="card bigcard"><label class="note"><b>Business or project name</b></label><input id="w-biz" style="width:100%;margin:6px 0 16px;font-size:16px" placeholder="e.g. Mithila Traders" value="${esc(W.business)}" oninput="W.business=this.value">
-    <label class="note"><b>Type of business</b></label><div class="chips" style="margin:8px 0 16px">${['Retail / Trading','Services','Manufacturing','Student / practice'].map(t=>`<button class="chip ${W.type==t?'on':''}" onclick="W.type='${t}';drawWiz()">${t}</button>`).join('')}</div></div>
-    <h3 style="margin:20px 0 10px">How comfortable are you with accounting?</h3><div class="opts c2">
-    ${opt(W.level=='beginner','🌱',"I'm new to this",'Explain every item in simple words and show helpful hints.',"W.level='beginner';drawWiz()")}
-    ${opt(W.level=='pro','🎓','I know accounting','Keep it brief. Use standard accounting terms.',"W.level='pro';drawWiz()")}</div>`;
-  if(st==3)body=`<h1>Which record do you trust more?</h1><div class="sub">This is your <b>ground truth</b>. When the cash book and passbook disagree, I'll treat this one as correct and tell you how to fix the other. You can switch any time from the top bar.</div>
-    <div class="opts c2">
-    ${opt(W.truth=='passbook','🏦','Passbook (bank statement)','The bank is right.',"W.truth='passbook';drawWiz()",'<span class="rec">MOST COMMON</span>','vertical')
-      .replace('</span></div><div class="ck">','</span><ul><li>Items only in the bank statement get added to your cash book</li><li>Wrong amounts in your cash book get corrected</li><li>Best for: checking your own bookkeeping</li></ul></div><div class="ck">')}
-    ${opt(W.truth=='cashbook','📒','Cash book (my records)','My records are right.',"W.truth='cashbook';drawWiz()",'','vertical')
-      .replace('</span></div><div class="ck">','</span><ul><li>Items only in the bank statement become questions for the bank</li><li>Wrong amounts are flagged for the bank to correct</li><li>Best for: auditing the bank or disputing charges</li></ul></div><div class="ck">')}</div>
-    <div class="flow"><div class="bx">${W.truth=='passbook'?'🏦 Passbook<br><small>trusted</small>':'📒 Cash book<br><small>trusted</small>'}</div><div class="ar">→ compares →</div><div class="bx">${W.truth=='passbook'?'📒 Cash book<br><small>gets the fixes</small>':'🏦 Passbook<br><small>gets the questions</small>'}</div></div>`;
-  if(st==4)body=`<h1>Fine-tune the matching <span class="note">(optional)</span></h1><div class="sub">The recommended settings work for most people. Just press Continue if you're unsure.</div><div class="fine">
-    <div><h3>📅 How close must dates be?</h3><p class="note">A cheque can clear a few days after you write it. Two entries with the same amount this many days apart still count as the same transaction.</p>
-      <div class="chips">${[[7,'7 days'],[15,'15 days'],[30,'30 days']].map(([v,l])=>`<button class="chip ${W.win==v?'on':''}" onclick="W.win=${v};drawWiz()">${l}${v==15?' ★':''}</button>`).join('')}</div></div>
-    <div><h3>🕰 When is a cheque "stale"?</h3><p class="note">Banks usually refuse cheques older than 3 months. Older unpaid cheques get flagged.</p>
-      <div class="chips">${[[90,'90 days'],[180,'6 months'],[365,'1 year']].map(([v,l])=>`<button class="chip ${W.stale==v?'on':''}" onclick="W.stale=${v};drawWiz()">${l}${v==90?' ★':''}</button>`).join('')}</div></div></div><div class="hint">★ = recommended</div>`;
-  if(st==5){const nc=(ST.cashbook||[]).length,np=(ST.passbook||[]).length;
-    body=`<h1>Now, your data</h1><div class="sub">Try it with sample data first, or bring your own.</div><div class="opts c3">
-    ${opt(W.source=='demo','✨','Try the demo','12 months of a small trading business with realistic mistakes planted.',"W.source='demo';drawWiz()",'<span class="rec">EASIEST</span>','vertical')}
-    ${opt(W.source=='upload','⬆️','Upload my files','Two CSV files: your cash book and your passbook.',"W.source='upload';drawWiz()",'','vertical')}
-    ${opt(W.source=='manual','✍️','Enter manually','Start empty and type entries one by one.',"W.source='manual';drawWiz()",'','vertical')}</div>
-    ${W.source=='upload'?`<div class="card" style="margin-top:16px"><div class="upl"><label class="btn">⬆ Choose cash book CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('cashbook',this)"></label>${nc?`<span class="ok">✔ ${nc} rows loaded</span>`:''}
-      <label class="btn">⬆ Choose passbook CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('passbook',this)"></label>${np?`<span class="ok">✔ ${np} rows loaded</span>`:''}</div>
-      <div class="upl"><span class="note">Opening balances (optional):</span><input type="number" placeholder="Cash book ₹" value="${W.cb_open}" oninput="W.cb_open=this.value" style="width:150px"><input type="number" placeholder="Passbook ₹" value="${W.pb_open}" oninput="W.pb_open=this.value" style="width:150px"></div>
-      <div class="upl"><button class="sm" onclick="copySample('cashbook')">📋 Copy sample cash book CSV</button><button class="sm" onclick="copySample('passbook')">📋 Copy sample passbook CSV</button></div>
-      ${!(nc&&np)?'<div class="hint">Upload both files to continue.</div>':''}
-      ${nc||np?`<div class="grid two-eq" style="margin-top:14px">${['cashbook','passbook'].filter(k=>(ST[k]||[]).length).map(k=>`<div><b class="note">${k=='cashbook'?'📒 Cash book':'🏦 Passbook'} · first 5 of ${ST[k].length} rows</b><div class="scroll" style="max-height:none;margin-top:6px"><table style="font-size:12px"><tbody>${ST[k].slice(0,5).map(r=>`<tr><td>${r.date}</td><td>${esc((r.particulars||r.description||'').slice(0,22))}</td><td class="r ${r.type=='receipt'||r.type=='deposit'?'pos':'neg'}">${inr(r.amount)}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div>`:''}</div>`:''}
-    ${W.source=='keep'?`<div class="hint">Keeping the ${nc} cash book and ${np} passbook entries you already have.</div>`:''}`}
-  if(st==6){const g=[...W.goals],T=TRUTH[W.truth];
-    body=`<h1>All set${W.business?`, ${esc(W.business)}`:''}! 🎉</h1><div class="sub">Here's what I'll do. Press the button and I'll run the reconciliation.</div>
-    <div class="sumrow"><span class="e">🎯</span><div><b>Your goals</b><small>${g.map(x=>({reconcile:'Reconcile',insights:'Profit & health',forecast:'Forecast',chat:'Chat'}[x])).join(' · ')}</small></div></div>
-    <div class="sumrow"><span class="e">${T.icon}</span><div><b>Ground truth: ${T.name}</b><small>${W.truth=='passbook'?'Differences are fixed in your cash book':'Differences become questions for the bank'}</small></div></div>
-    <div class="sumrow"><span class="e">🔧</span><div><b>Matching rules</b><small>Dates within ${W.win} days · cheques stale after ${W.stale} days</small></div></div>
-    <div class="sumrow"><span class="e">${W.level=='beginner'?'🌱':'🎓'}</span><div><b>${W.level=='beginner'?'Plain-English explanations on':'Compact accounting view'}</b><small>${esc(W.type)}</small></div></div>
-    <div class="sumrow"><span class="e">${{demo:'✨',upload:'⬆️',manual:'✍️',keep:'📂'}[W.source]}</span><div><b>Data: ${{demo:'demo dataset',upload:'your uploaded files',manual:'start empty',keep:'your existing entries'}[W.source]}</b><small>You can edit, add or delete entries any time</small></div></div>`}
-  const foot=st==0?'':`<div class="foot"><button onclick="W.step=${Math.max(0,st-1)};drawWiz()">← Back</button><span class="sp"></span>
-     ${S().onboarded?`<button onclick="closeWizard()">Cancel</button>`:''}
-     ${st<6?`<button class="primary big" ${canNext()?'':'disabled'} onclick="W.step=${st+1};drawWiz()">Continue →</button>`:`<button class="primary big" onclick="finishWizard()">🚀 Run reconciliation</button>`}</div>`;
-  w.innerHTML=`<div class="wz">${prog}<div class="stepbox">${body}</div>${foot}</div>`;w.scrollTop=0}
-function togGoal(id){W.goals.has(id)?W.goals.delete(id):W.goals.add(id);drawWiz()}
-function closeWizard(){$('#wiz').classList.remove('on')}
-const finishWizard=guard(async()=>{
-  await post('/api/settings',{onboarded:true,truth:W.truth,window_days:W.win,stale_days:W.stale,level:W.level,goals:[...W.goals],business:W.type,company:W.business||undefined,
-    ...(W.source=='upload'?{cb_open:W.cb_open||0,pb_open:W.pb_open||0}:{})});
-  if(W.source=='demo')await post('/api/demo');
-  await refresh();closeWizard();lane='attention';
-  if(W.source=='manual'){show('records');toast('Add your first entry with “＋ Add entry”.');return}
-  show('dash');startTour()});
+function drawOverview(){
+  const R=REC,b=R.brs,s=R.stats,tr=R.truth=='cashbook'?'cash book':'passbook',rows=b.lines.map((l,i)=>({...l,i})).filter(l=>Math.abs(l.amount)>=.005),mx=Math.max(1,...rows.map(l=>Math.abs(effect(l))));
+  const gap=b.unexplained,tim=s.timing;
+  const aiBox=MODE=='ai'?md(SAY):R.agent_summary.filter(x=>!/auto-fix|one click/i.test(x)).map(x=>`<p>• ${esc(x)}</p>`).join('');
+  const rl=[['Matched',s.matched,'#0f766e'],['Amount errors',s.mismatched,'#b42318'],['Bank items not in cash book',s.unrecorded,'#b45309'],['Duplicates',s.duplicates,'#7c3aed'],['In transit',s.pending,'#0369a1']];
+  $('#p-overview').innerHTML=`<div class="kpis">
+    <div class="kpi" style="--k:#2456d6"><small>Entries matched</small><b id="k1">0%</b><span>${s.matched} of ${s.cb_count} cash book entries</span></div>
+    <div class="kpi" style="--k:#b42318"><small>Need action</small><b id="k2">0</b><span>errors, duplicates, bank items</span></div>
+    <div class="kpi" style="--k:#0369a1"><small>Timing differences</small><b id="k3">0</b><span>cheques still in transit</span></div>
+    <div class="kpi" style="--k:${b.tied?'#047857':'#b45309'}"><small>Unexplained gap</small><b id="k4">₹0</b><span>${b.tied?'every rupee explained':'needs investigation'}</span></div></div>
+  <div class="g2">
+    <section class="card"><h2>AI explanation<span class="aitag">${MODE=='ai'?'WRITTEN BY AI':'BUILT-IN'}</span></h2><div class="say" style="margin-top:10px">${aiBox}</div></section>
+    <section class="card"><h2>How the entries were matched</h2><div class="ringrow" style="margin-top:12px">${ring(rl.map(x=>[x[0],x[1],x[2]]),s.match_rate+'%','matched')}<div class="legend2">${rl.map(x=>`<div><i style="background:${x[2]}"></i>${x[0]}<b>${x[1]}</b></div>`).join('')}</div></div></section></div>
+  <section class="card" style="margin-top:18px"><h2>What explains the difference</h2><p class="sub">From the ${esc(b.start_label.replace('Balance as per ',''))} balance of ${inr(b.start)} to the ${esc(b.end_label.replace('Balance as per ','').replace(' (computed)',''))} balance of ${inr(b.actual)}. Click a bar to see the entries.</p>
+    <div class="fx" style="margin-top:12px">${rows.length?rows.map(l=>{const e=effect(l),w=Math.abs(e)/mx*50;return `<div class="lb">${LINE_SHORT[l.i]}</div><div class="tr" data-i="${l.i}" title="${esc(LINE_SHORT[l.i])}: ${inr(e,2)}" onclick="pickLine(${l.i})"><i style="${e>=0?'left':'right'}:50%;width:0;background:${e>=0?'#10936a':'#cf4b3f'}" data-w="${w}"></i></div><div class="v ${e<0?'neg':'pos'}">${e>=0?'+':'−'}${inr(Math.abs(e))}</div>`}).join(''):'<div class="hint" style="grid-column:1/-1">No reconciling items. The two books agree.</div>'}</div>
+    <p class="hint" style="margin:10px 0 0">Bars to the right add to the balance, bars to the left reduce it.</p></section>`;
+  countUp($('#k1'),s.match_rate,v=>v.toFixed(1)+'%');countUp($('#k2'),s.attention,v=>Math.round(v));countUp($('#k3'),tim,v=>Math.round(v));countUp($('#k4'),Math.abs(gap),v=>inr(v))}
+const animFx=()=>$$('#p-overview .fx .tr i').forEach(i=>{i.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=i.dataset.w+'%'))});
 
-/* ---------- guided tour (spotlight) ---------- */
-let TS=[],ti=0;
-function buildTour(){const g=S().goals||[],T=TRUTH[S().truth],a=[];
-  a.push({t:'dash',sel:'#hero',x:`This is your reconciliation score. ${REC.stats.match_rate}% of your cash book entries already match the passbook, and the headline tells you what needs attention.`});
-  if(g.includes('reconcile')){
-    a.push({t:'recon',sel:'#lanes',x:'Everything is sorted into three boxes: ✅ matched, 🛠 needs your action, and ⏳ just waiting for the bank. Click a box to see what is inside.'});
-    a.push({t:'recon',sel:'#fixbtn',x:S().truth=='passbook'?'You chose the passbook as the ground truth, so one click fixes your cash book: missing bank items get recorded, wrong amounts corrected, duplicates removed.':'You chose the cash book as the ground truth, so one click raises questions for the bank instead of changing your records.'});
-    a.push({t:'recon',sel:'#brs',x:`The statement starts from your ${T.name} balance and walks, line by line, to the other balance. When both agree you see ✔ Ties out.`})}
-  a.push({t:'records',sel:'#rtable',x:'Every entry can be added, edited or deleted. The reconciliation re-checks instantly. Use ⬆ to upload your own CSV files.'});
-  if(g.includes('forecast'))a.push({t:'proj',sel:'#t-proj .card',x:'Drag the sliders to see how a change in sales or spending would change your profit over the next months.'});
-  if(g.includes('chat'))a.push({t:'chat',sel:'#t-chat .card',x:'Ask in plain English: “What should I fix first?” or “What if sales grow 10%?”. Answers come straight from your numbers.'});
-  a.push({t:'lab',sel:'#t-lab .card',x:'The Lab is your playground: generate new scenarios with the mistakes you choose, change the matching rules, and watch the results react.'});
-  return a}
-function endSpot(){$$('.spot').forEach(e=>e.classList.remove('spot'))}
-function startTour(){if(REC.empty&&MET.empty){toast('Load some data first (Setup)');return}TS=buildTour();ti=-1;tourStep(1)}
-function tourStep(d){ti+=d;if(ti<0)ti=0;if(ti>=TS.length){endTour();return}const s=TS[ti];endSpot();show(s.t);
-  $('#tour-n').textContent=`Guided tour · ${ti+1} of ${TS.length}`;$('#tour-t').textContent=s.x;$('#tour-next').textContent=ti==TS.length-1?'Finish ✓':'Next ▶';$('#tour').style.display='flex';
-  setTimeout(()=>{const e=$(s.sel);if(e){e.classList.add('spot');e.scrollIntoView({block:'center',behavior:'smooth'})}},120)}
-function endTour(){$('#tour').style.display='none';endSpot();show('dash')}
-window.addEventListener('resize',()=>{const on=$('nav a.on').dataset.t;if(on=='dash')drawDash();if(on=='proj')drawProj()});
-refreshG().then(()=>{if(!S().onboarded)openWizard(0);else{const h=location.hash.slice(1);if(h&&$('#t-'+h))show(h)}});
+function drawStatement(){
+  const R=REC,b=R.brs,gap=b.unexplained,tr=R.truth=='cashbook'?'cash book':'passbook',sg=l=>l.sign=='+'?'+ ':l.sign=='-'?'− ':'';
+  const rows=b.lines.map((l,i)=>({...l,i})).filter(l=>Math.abs(l.amount)>=.005);
+  $('#p-statement').innerHTML=`<section class="card"><div class="head"><div><h2>Bank Reconciliation Statement</h2><p class="sub">${esc(CTX.name||'Your books')} · as on ${esc(R.period_end||'')} · the ${tr} is treated as the correct record</p></div><span class="sp"></span><span class="badge ${b.tied?'ok':'no'}">${b.tied?'Reconciled':'Unexplained difference '+inr(Math.abs(gap),2)}</span></div>
+    <p class="hint" style="margin:0 0 6px">Select a line to see the entries behind it.</p>
+    <table class="brs">
+      <tr class="tot"><td>${esc(b.start_label)}</td><td class="n">${inr(b.start,2)}</td></tr>
+      ${rows.length?rows.map(l=>`<tr class="ln" data-i="${l.i}" tabindex="0" onclick="pickLine(${l.i})" onkeydown="if(event.key=='Enter')pickLine(${l.i})"><td>${esc(l.label)}<small>${l.n} item${l.n==1?'':'s'} · ${esc(l.why)} <span class="go">View entries →</span></small></td><td class="n ${l.sign=='±'&&l.amount<0?'neg':''}">${l.sign=='±'?(l.amount<0?'− ':'+ '):sg(l)}${inr(Math.abs(l.amount),2)}</td></tr>`).join(''):'<tr><td colspan="2" class="hint" style="padding:14px">No reconciling items. The two books agree.</td></tr>'}
+      <tr class="tot"><td>${esc(b.end_label)}</td><td class="n">${inr(b.computed,2)}</td></tr>
+      <tr class="fin"><td>${esc(b.end_label.replace(' (computed)',''))}, actual</td><td class="n">${inr(b.actual,2)}</td></tr>
+      <tr><td>Difference</td><td class="n ${b.tied?'pos':'neg'}">${b.tied?'₹0.00':inr(gap,2)}</td></tr></table></section>`}
+
+function itemHtml(f){const a=f.action&&f.action.label;return `<details class="it ${f.severity}"><summary><span class="tag ${f.severity}">${SEV[f.severity]||f.severity}</span><span class="ti"><b>${esc(f.title)}</b><small>${esc(f.detail)}</small></span><span class="am">${inr(f.amount)}</span>${chev}</summary>
+ <div class="body">${esc(f.detail)}${a?`<div class="fix">Suggested fix: ${esc(a)}</div>`:''}${f.why?`<div class="why">${esc(f.why)}</div>`:''}</div></details>`}
+function drawEntriesShell(){$('#p-entries').innerHTML=`<section class="card"><div class="head" style="margin-bottom:0"><div><h2>Entries behind the numbers</h2><p class="sub"><span id="cnt"></span> · open any row for the reason and the suggested fix</p></div></div>
+  <div class="bar2"><div class="seg" id="segs"></div><input class="search" id="q" type="search" placeholder="Search party, cheque no., amount" aria-label="Search entries"><select id="sort" aria-label="Sort"><option value="sev">Sort: importance</option><option value="amt">Sort: amount</option></select></div>
+  <div id="fchips" style="margin:6px 0"></div><div id="list"></div></section>`;
+  $('#q').oninput=e=>{FIL.q=e.target.value;drawItems()};$('#sort').onchange=e=>{FIL.sort=e.target.value;drawItems()};drawItems()}
+function drawItems(){let L=REC.findings.filter(f=>!f.queried);
+  const cnt={all:L.length,action:L.filter(f=>f.group=='attention').length,timing:L.filter(f=>f.group=='timing').length};
+  if(FIL.tab=='action')L=L.filter(f=>f.group=='attention');if(FIL.tab=='timing')L=L.filter(f=>f.group=='timing');
+  if(FIL.line>=0)L=L.filter(f=>LINE_TYPES[FIL.line].includes(f.type));
+  if(FIL.q){const q=FIL.q.toLowerCase();L=L.filter(f=>(f.title+' '+f.detail).toLowerCase().includes(q))}
+  const rk={high:0,medium:1,low:2};L=[...L].sort(FIL.sort=='amt'?(a,b)=>b.amount-a.amount:(a,b)=>rk[a.severity]-rk[b.severity]||b.amount-a.amount);
+  $('#segs').innerHTML=[['all','All'],['action','Needs action'],['timing','Timing only']].map(([k,t])=>`<button class="${FIL.tab==k?'on':''}" data-t="${k}">${t}<b>${cnt[k]}</b></button>`).join('');
+  $$('#segs button').forEach(b=>b.onclick=()=>{FIL.tab=b.dataset.t;drawItems()});
+  $('#fchips').innerHTML=FIL.line>=0?`<span class="fchip">${esc(LINE_SHORT[FIL.line])}<button aria-label="Clear filter" onclick="pickLine(-1)">×</button></span>`:'';
+  $('#list').innerHTML=L.length?L.map(itemHtml).join(''):'<div class="empty">No items match this view.</div>';$('#cnt').textContent=L.length+' item'+(L.length==1?'':'s')}
+function pickLine(i){FIL.line=FIL.line==i?-1:i;$$('.brs tr.ln').forEach(r=>r.classList.toggle('sel',+r.dataset.i==FIL.line));drawItems();if(i>=0){FIL.tab='all';drawItems();go('entries')}}
+
+/* ---------- insights ---------- */
+function barChart(labels,A,B){const W=620,H=230,pl=52,pb=30,pt=12,pr=10,n=labels.length,max=Math.max(1,...A,...B)*1.08,iw=W-pl-pr,ih=H-pb-pt,gw=iw/n,bw=Math.min(34,gw/2.6);
+  const yt=[0,.25,.5,.75,1].map(f=>{const y=pt+ih-f*ih;return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e8edf3"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${compact(max*f)}</text>`}).join('');
+  const bars=labels.map((l,i)=>{const x=pl+i*gw+gw/2,h1=A[i]/max*ih,h2=B[i]/max*ih;return `<rect x="${x-bw-2}" y="${pt+ih-h1}" width="${bw}" height="${h1}" rx="3" fill="#2456d6"><title>${l} · received ${inr(A[i])}</title></rect><rect x="${x+2}" y="${pt+ih-h2}" width="${bw}" height="${h2}" rx="3" fill="#b45309"><title>${l} · paid ${inr(B[i])}</title></rect><text x="${x}" y="${H-10}" text-anchor="middle">${l}</text>`}).join('');
+  return `<svg class="ch w" viewBox="0 0 ${W} ${H}" width="100%">${yt}${bars}</svg>`}
+function lineChart(pts){if(pts.length<2)return '<p class="hint">Not enough data.</p>';const W=620,H=230,pl=56,pb=28,pt=14,pr=12,ys=pts.map(p=>p[1]),mn=Math.min(...ys),mxv=Math.max(...ys),sp=(mxv-mn)||1,lo=mn-sp*.1,hi=mxv+sp*.1,x0=pts[0][0],x1=pts[pts.length-1][0],iw=W-pl-pr,ih=H-pb-pt;
+  const X=d=>pl+(d-x0)/((x1-x0)||1)*iw,Y=v=>pt+ih-(v-lo)/(hi-lo)*ih,path=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+  const yt=[0,.5,1].map(f=>{const v=lo+(hi-lo)*f,y=Y(v);return `<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e8edf3"/><text x="${pl-8}" y="${y+4}" text-anchor="end">${compact(v)}</text>`}).join('');
+  const fd=d=>new Date(d*864e5).toISOString().slice(5,10).split('-').reverse().join('/');
+  return `<svg class="ch w" viewBox="0 0 ${W} ${H}" width="100%">${yt}<path d="${path} L${X(x1)} ${pt+ih} L${X(x0)} ${pt+ih}Z" fill="#2456d61a"/><path d="${path}" fill="none" stroke="#2456d6" stroke-width="2.2" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="#2456d6"><title>${fd(p[0])} · ${inr(p[1])}</title></circle>`).join('')}<text x="${pl}" y="${H-8}">${fd(x0)}</text><text x="${W-pr}" y="${H-8}" text-anchor="end">${fd(x1)}</text></svg>`}
+const hbars=(list,col,n=6)=>{const mx=list[0]?list[0][1]:1;return list.slice(0,n).map(([k,v])=>`<div class="hb"><span class="nm" title="${esc(k)}">${esc(k)}</span><span class="tr"><i data-w="${Math.max(3,v/mx*100)}" style="width:0;background:${col}"></i></span><span class="v">${inr(v)}</span></div>`).join('')||'<p class="hint">Nothing to show.</p>'};
+function drawInsights(){
+  const cb=ST.cashbook||[],pb=ST.passbook||[],R=REC;
+  const dts=[...cb,...pb].map(e=>e.date).sort(),d0=dayNum(dts[0]),d1=dayNum(dts[dts.length-1]),monthly=(d1-d0)>75;
+  const key=e=>monthly?e.date.slice(0,7):Math.floor((dayNum(e.date)-d0)/7),keys=[...new Set(cb.concat(pb).map(key))].sort((a,b)=>a>b?1:-1);
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const lab=k=>monthly?MN[+k.slice(5)-1]+" '"+k.slice(2,4):(()=>{const a=new Date((d0+k*7)*864e5),b=new Date((d0+k*7+6)*864e5);return a.getUTCDate()+'–'+b.getUTCDate()+' '+MN[b.getUTCMonth()]})();
+  const per=(rows,inn)=>keys.map(k=>sumA(rows.filter(e=>key(e)==k&&isInE(e)==inn).map(e=>e.amount)));
+  const A=per(cb,true),B=per(cb,false);
+  const grp=(rows,f)=>{const m={};rows.forEach(e=>{const k=f(e);m[k]=(m[k]||0)+e.amount});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const outs=cb.filter(e=>!isInE(e)),ins=cb.filter(isInE);let cats=grp(outs,e=>e.category||'Uncategorised');
+  if(cats.length&&/^other/i.test(cats[0][0])&&cats[0][1]/sumA(outs.map(e=>e.amount))>.6)cats=grp(outs,e=>partyOf(e.particulars));
+  const tot=sumA(outs.map(e=>e.amount)),payers=grp(ins,e=>partyOf(e.particulars)),payees=grp(outs,e=>partyOf(e.particulars));
+  let bal=+ST.pb_open||0;const byDay={};[...pb].sort((a,b)=>a.date>b.date?1:-1).forEach(e=>{bal+=isInE(e)?e.amount:-e.amount;byDay[e.date]=bal});const pts=Object.entries(byDay).map(([d,v])=>[dayNum(d),v]);
+  const used=new Set(),lags=[];cb.forEach(c=>{const r=nrm(c.ref);if(!r)return;const p=pb.find(x=>!used.has(x.id)&&nrm(x.ref)==r&&isInE(x)==isInE(c)&&Math.abs(x.amount-c.amount)<.01);if(p){used.add(p.id);lags.push(dayNum(p.date)-dayNum(c.date))}});
+  const lagB=[['Same day',l=>l<=0],['1 day',l=>l==1],['2 days',l=>l==2],['3–4',l=>l>=3&&l<=4],['5–7',l=>l>=5&&l<=7],['8+',l=>l>=8]].map(([n,f])=>[n,lags.filter(f).length]),mL=Math.max(1,...lagB.map(x=>x[1]));
+  const fees=pb.filter(e=>!isInE(e)&&/charge|sms|fee|penal|gst|amc/i.test(e.description||'')),sc=cats.length?cats[0]:null;
+  const refPct=x=>x.length?x.filter(e=>String(e.ref||'').trim()).length/x.length*100:100,rp=Math.round(refPct([...cb,...pb]));
+  const hl=[];if(sc)hl.push(['₹',`<b>${esc(sc[0])}</b> is the biggest outflow: ${inr(sc[1])}, ${Math.round(sc[1]/(tot||1)*100)}% of everything paid out.`]);
+  if(payers.length>1){const t=sumA(payers.map(x=>x[1])),s=payers[0][1]/t*100;hl.push(['%',`<b>${esc(payers[0][0])}</b> brings in ${Math.round(s)}% of receipts${s>=35?'. A lot rests on one customer.':'.'}`])}
+  if(lags.length)hl.push(['⏱',`Cheques take about <b>${Math.round(med(lags))} day${Math.round(med(lags))==1?'':'s'}</b> to appear in the bank (longest ${Math.max(...lags)} days). Entries inside that window are timing, not mistakes.`]);
+  if(fees.length)hl.push(['!',`The bank charged <b>${inr(sumA(fees.map(e=>e.amount)))}</b> in ${fees.length} fee entr${fees.length>1?'ies':'y'}. Check each is in the cash book.`]);
+  hl.push(['✓',`<b>${R.stats.matched}</b> of ${R.stats.cb_count} cash book entries matched automatically, <b>${R.stats.attention}</b> need attention.`]);
+  const chk=[[rp>=80?'ok':rp>=50?'wn':'bd',`Reference numbers on ${rp}% of rows`,'Reference numbers are the strongest way to match entries.'],
+    [R.stats.duplicates?'wn':'ok',R.stats.duplicates?`${R.stats.duplicates} possible duplicate entr${R.stats.duplicates>1?'ies':'y'}`:'No duplicate entries','Same date, party, reference and amount twice.'],
+    [R.stats.match_rate>=90?'ok':R.stats.match_rate>=70?'wn':'bd',`${R.stats.match_rate}% of entries matched`,'The lower this is, the more cleaning the books need.'],
+    [R.brs.tied?'ok':'bd',R.brs.tied?'Statement ties out exactly':'Statement has an unexplained gap','Both balances must agree after the reconciling items.']];
+  const book=(nm,rows,col)=>rows.length?`<div class="kpi" style="--k:${col}"><small>${nm}</small><b>${rows.length} entries</b><span>In ${inr(sumA(rows.filter(isInE).map(e=>e.amount)))} · Out ${inr(sumA(rows.filter(e=>!isInE(e)).map(e=>e.amount)))}</span></div>`:'';
+  $('#p-insights').innerHTML=`<div class="kpis">${book('Cash book',cb,'#2456d6')}${book('Passbook',pb,'#0f766e')}
+    <div class="kpi" style="--k:#b45309"><small>Typical clearing time</small><b>${lags.length?Math.round(med(lags))+' days':'n/a'}</b><span>${lags.length} cheques matched by number</span></div>
+    <div class="kpi" style="--k:#7c3aed"><small>Bank fees</small><b>${inr(sumA(fees.map(e=>e.amount)))}</b><span>${fees.length} entries in the passbook</span></div></div>
+  <section class="card"><h2>What the books are telling you</h2><div style="margin-top:6px">${hl.map(([e,t])=>`<div class="hl2"><span class="e">${e}</span><div>${t}</div></div>`).join('')}</div></section>
+  <div class="g2"><section class="card"><h2>Money in vs out</h2><p class="sub">Cash book, by ${monthly?'month':'week'}. <span style="color:#2456d6;font-weight:700">■</span> received <span style="color:#b45309;font-weight:700">■</span> paid</p>${barChart(keys.map(lab),A,B)}</section>
+    <section class="card"><h2>Bank balance over time</h2><p class="sub">Opening balance plus every deposit and withdrawal in the passbook.</p>${lineChart(pts)}</section></div>
+  <div class="g2" style="margin-top:18px"><section class="card"><h2>Where the money goes</h2><div class="ringrow" style="margin-top:12px">${ring(cats.slice(0,5).concat(cats.length>5?[['Others',sumA(cats.slice(5).map(x=>x[1]))]]:[]).map((x,i)=>[x[0],x[1],PAL[i%PAL.length]]),compact(tot),'paid out')}<div class="legend2">${cats.slice(0,5).concat(cats.length>5?[['Others',sumA(cats.slice(5).map(x=>x[1]))]]:[]).map((x,i)=>`<div><i style="background:${PAL[i%PAL.length]}"></i>${esc(x[0])}<b>${Math.round(x[1]/(tot||1)*100)}%</b></div>`).join('')}</div></div></section>
+    <section class="card"><h2>Who pays you, who you pay</h2><p class="sub" style="margin-bottom:4px">Top customers</p>${hbars(payers,'#2456d6',5)}<p class="sub" style="margin:14px 0 4px">Top suppliers and payees</p>${hbars(payees,'#b45309',5)}</section></div>
+  <div class="g2" style="margin-top:18px"><section class="card"><h2>How long the bank takes to clear</h2><p class="sub">Days between writing a cheque in the cash book and seeing it in the passbook.</p>${lags.length?`<div class="hist">${lagB.map(([n,c])=>`<div><i style="height:${Math.max(3,c/mL*110)}px"></i><b style="color:var(--ink)">${c}</b><br>${n}</div>`).join('')}</div>`:'<p class="hint">Needs reference numbers in both books.</p>'}</section>
+    <section class="card"><h2>Data health</h2><div style="margin-top:6px">${chk.map(([s,t,d])=>`<div class="chk"><span class="d ${s}">${s=='ok'?'✓':s=='wn'?'!':'×'}</span><div><b>${t}</b><br><span class="hint">${d}</span></div></div>`).join('')}</div></section></div>`}
+
+/* ---------- ask AI ---------- */
+const SUGG=['Which items should I fix first?','Why do the two balances differ?','Explain the cheques in transit','What does a bounced cheque mean for me?'];
+function addMsg(who,html){const m=document.createElement('div');m.className='m '+who;m.innerHTML=html;$('#msgs').appendChild(m);$('#msgs').scrollTop=1e6;return m}
+function drawAsk(){$('#p-ask').innerHTML=`<div class="chat"><div class="msgs" id="msgs"></div><div class="sug">${SUGG.map(s=>`<button type="button" onclick="askQ(this.textContent)">${s}</button>`).join('')}</div>
+  <form class="cin" onsubmit="event.preventDefault();askQ($('#qin').value)"><input id="qin" placeholder="Ask anything about this reconciliation" autocomplete="off" aria-label="Your question"><button class="primary">Send</button></form></div>`;
+  addMsg('a','<p>I have read both books. Ask me about any difference, what to fix first, or what a line in the statement means.</p>')}
+async function askQ(q){q=String(q||'').trim();if(!q)return;$('#qin').value='';addMsg('u',esc(q));const t=addMsg('a','<span class="hint">Thinking…</span>');
+  try{const r=await post('/api/chat',{message:q});t.innerHTML=md(r.answer)+(r.mode=='ai'?'':'<p class="hint">Built-in answer. Connect the AI for richer explanations.</p>')}catch(e){t.innerHTML='<p class="neg">'+esc(e.message)+'</p>'}$('#msgs').scrollTop=1e6}
+
+(async()=>{try{ST=await api('/api/state')}catch(e){}
+  for(const id of ['aiPill','aiPill2']){const p=$('#'+id);p.className='chip '+(ST.ai?'on':'off');p.innerHTML='<span class="dot"></span>'+(ST.ai?'AI connected':(id=='aiPill'?'AI not connected · built-in reader':'AI off'))}
+  loadSets()})();
 </script>
 </body>
 </html>

@@ -41,16 +41,22 @@ async function route(req, res, url) {
   if (method === 'GET' && (m = p.match(/^\/demo\/(cashbook|passbook)\.csv$/)))
     return send(res, 200, engine.demoCsv(m[1]), 'text/csv; charset=utf-8', { 'Content-Disposition': `attachment; filename=demo_${m[1]}.csv` });
 
+  if (method === 'GET' && p === '/api/sets') {
+    const dir = path.join(__dirname, 'sample_data', 'sets');
+    let list = [];
+    try { list = JSON.parse(fs.readFileSync(path.join(dir, 'sets.json'), 'utf8')).map(s => ({ ...s, cashbook: fs.readFileSync(path.join(dir, s.id + '_cashbook.csv'), 'utf8'), passbook: fs.readFileSync(path.join(dir, s.id + '_passbook.csv'), 'utf8') })); } catch { /* no sample sets */ }
+    return send(res, 200, list);
+  }
   if (!p.startsWith('/api/')) return send(res, 404, { error: 'Not found' });
 
   // ---- AI routes
   if (p === '/api/ai/test') {
     const t = await ai.call('Reply with the single word: ready', 'ping', { maxTokens: 10 });
-    return send(res, 200, { ok: !!t, enabled: ai.enabled(), reply: (t || '').trim(), model: ai.state.model, error: ai.state.lastError });
+    return send(res, 200, { ok: !!t, enabled: ai.enabled(), provider: ai.providerName(), reply: (t || '').trim(), model: ai.state.model, error: ai.state.lastError });
   }
   const body = method === 'GET' || method === 'DELETE' ? {} : await readBody(req);
   if (p === '/api/ai/map' && method === 'POST') {
-    if (!ai.enabled()) return send(res, 200, { ok: false, reason: 'No DEEPINFRA_API_KEY found (check the .env file and restart)' });
+    if (!ai.enabled()) return send(res, 200, { ok: false, reason: 'No AI key found (set DEPLOY_API_KEY in .env and restart)' });
     ai.state.lastError = '';
     const map = await ai.mapColumns(body.kind || 'cashbook', body.rows || []);
     const reason = ai.state.lastError || (map ? '' : 'The AI answered, but not in a usable format');
@@ -92,7 +98,7 @@ function listen(port, tries = 10) {
   const host = process.env.HOST || '127.0.0.1';
   server.listen(port, host, () => {
     console.log(`\n  BRS Agent running ->  http://localhost:${port}` + (host === '127.0.0.1' ? '' : `   (listening on ${host}, reachable from other devices)`));
-    console.log(ai.enabled() ? '  AI: DeepInfra key found (test it at /api/ai/test)\n' : '  AI: off (add DEEPINFRA_API_KEY to .env to switch it on)\n');
+    console.log(ai.enabled() ? `  AI: ${ai.providerName()} key found (test it at /api/ai/test)\n` : '  AI: off (add DEPLOY_API_KEY to .env to switch it on)\n');
   });
 }
 if (require.main === module) listen(+process.env.PORT || 3000);

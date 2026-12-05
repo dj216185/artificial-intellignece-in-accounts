@@ -1,34 +1,61 @@
-/* DeepInfra (OpenAI-compatible) helpers: column mapping for CSV uploads, cash-book categorising, chat. */
-const URL_ = 'https://api.deepinfra.com/v1/openai/chat/completions';
-const FALLBACK_MODELS = ['meta-llama/Llama-3.3-70B-Instruct-Turbo', 'meta-llama/Meta-Llama-3.1-70B-Instruct', 'Qwen/Qwen2.5-72B-Instruct', 'meta-llama/Meta-Llama-3.1-8B-Instruct'];
-const state = { lastError: '', model: '' };
+/* AI helpers (Deploy / DeepInfra, OpenAI-compatible): column mapping for CSV uploads, cash-book categorising, chat. */
+/* AI provider: Deploy (DEPLOY_API_KEY) is preferred, DeepInfra (DEEPINFRA_API_KEY) is the fallback. Both speak the OpenAI chat format. */
+const state = { lastError: '', model: '', provider: '' };
 
-const enabled = () => !!process.env.DEEPINFRA_API_KEY;
+function provider() {
+  if (process.env.DEPLOY_API_KEY) {
+    return {
+      name: 'Deploy', key: process.env.DEPLOY_API_KEY,
+      url: process.env.DEPLOY_URL || 'https://api.deploy.com/api/v1/chat/completions',
+      models: [process.env.DEPLOY_MODEL, 'deepseek-ai/deepseek-v4.1-flash-1017', 'zai-org/glm-5.3-flash'],
+      stop: [401, 405, 429], // bad key, out of balance, rate limit: another model will not help
+      extra: m => ({ reasoning_effort: /deepseek/.test(m) ? 'none' : 'low' }), // keep answers fast and the content clean
+      headroom: 1500,
+    };
+  }
+  if (process.env.DEEPINFRA_API_KEY) {
+    return {
+      name: 'DeepInfra', key: process.env.DEEPINFRA_API_KEY,
+      url: process.env.DEEPINFRA_URL || 'https://api.deepinfra.com/v1/openai/chat/completions',
+      models: [process.env.DEEPINFRA_MODEL, 'meta-llama/Llama-3.3-70B-Instruct-Turbo', 'meta-llama/Meta-Llama-3.1-70B-Instruct', 'Qwen/Qwen2.5-72B-Instruct'],
+      stop: [401, 402, 403, 429], extra: () => ({}), headroom: 0,
+    };
+  }
+  return null;
+}
+
+const enabled = () => !!provider();
+const providerName = () => (provider() || {}).name || '';
 
 async function call(system, user, { json = false, maxTokens = 900, timeout = 40000 } = {}) {
-  const key = process.env.DEEPINFRA_API_KEY;
-  if (!key) { state.lastError = 'No DEEPINFRA_API_KEY found (check the .env file and restart)'; return null; }
-  const models = [...new Set([process.env.DEEPINFRA_MODEL, ...FALLBACK_MODELS].filter(Boolean))];
-  for (const model of models) {
-    for (const useJson of json ? [true, false] : [false]) {
-      const body = { model, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0, max_tokens: maxTokens };
-      if (useJson) body.response_format = { type: 'json_object' };
+  const P = provider();
+  if (!P) { state.lastError = 'No AI key found. Set DEPLOY_API_KEY (or DEEPINFRA_API_KEY) in .env or the host environment, then restart.'; return null; }
+  state.provider = P.name;
+  for (const model of [...new Set(P.models.filter(Boolean))]) {
+    const variants = json ? [{ json: true, extra: true }, { extra: true }, {}] : [{ extra: true }, {}];
+    for (const v of variants) {
+      const body = { model, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0, max_tokens: maxTokens + P.headroom };
+      if (v.extra) Object.assign(body, P.extra(model));
+      if (v.json) body.response_format = { type: 'json_object' };
       try {
-        const res = await fetch(process.env.DEEPINFRA_URL || URL_, {
-          method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        const res = await fetch(P.url, {
+          method: 'POST', headers: { Authorization: `Bearer ${P.key}`, 'Content-Type': 'application/json' },
           body: JSON.stringify(body), signal: AbortSignal.timeout(timeout),
         });
         if (!res.ok) {
-          state.lastError = `DeepInfra HTTP ${res.status} on ${model}: ${(await res.text()).slice(0, 200)}`;
+          state.lastError = `${P.name} HTTP ${res.status} on ${model}: ${(await res.text()).slice(0, 200)}`;
           console.log(state.lastError);
-          if ([401, 402, 403, 429].includes(res.status)) return null; // key / credit problem: another model will not help
-          continue;
+          if (P.stop.includes(res.status)) return null;
+          continue; // 400 etc: retry without the optional parameters, then try the next model
         }
         const data = await res.json();
+        let text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (typeof text !== 'string' || !text.trim()) { state.lastError = `${P.name} returned an empty answer on ${model}`; continue; }
+        text = text.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         state.lastError = ''; state.model = model;
-        return data.choices[0].message.content;
+        return text;
       } catch (e) {
-        state.lastError = `Could not reach DeepInfra: ${e.message}`;
+        state.lastError = `Could not reach ${P.name}: ${e.message}`;
         console.log(state.lastError);
         return null;
       }
@@ -96,4 +123,4 @@ async function chat(q, ctx) {
     `DATA:\n${JSON.stringify(ctx)}\n\nQUESTION: ${q}`, { maxTokens: 600 });
 }
 
-module.exports = { enabled, call, mapColumns, categorize, chat, state };
+module.exports = { enabled, providerName, call, mapColumns, categorize, chat, state };

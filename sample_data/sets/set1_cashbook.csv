@@ -1,0 +1,26 @@
+date,particulars,ref,type,amount,category,balance
+2026-11-01,Sales - Hotel Anand,UTR217683821073,receipt,44000.00,Sales,284000.00
+2026-11-02,Purchases - Metro Traders,100215,payment,32000.00,Purchases,252000.00
+2026-11-02,Sales - Gupta Caterers,UTR610148091072,receipt,23000.00,Sales,275000.00
+2026-11-03,Sales - Mohan Tea Stall,UTR145674626914,receipt,59500.00,Sales,334500.00
+2026-11-05,Purchases - Bharat Wholesale,100225,payment,53000.00,Purchases,281500.00
+2026-11-05,Rent - Landlord - Shop premises,100226,payment,25000.00,Rent,256500.00
+2026-11-06,Sales - Mohan Tea Stall,UTR164695800715,receipt,8500.00,Sales,265000.00
+2026-11-09,Purchases - Metro Traders,100223,payment,13500.00,Purchases,251500.00
+2026-11-10,Purchases - Metro Traders,100211,payment,12000.00,Purchases,239500.00
+2026-11-11,Purchases - Bharat Wholesale,100224,payment,34000.00,Purchases,205500.00
+2026-11-11,Sales - Ravi Sweets,UTR355632691552,receipt,45500.00,Sales,251000.00
+2026-11-12,Utilities - Electricity bill (JBVNL),UTR611358348436,payment,4050.00,Utilities,246950.00
+2026-11-12,Utilities - Electricity bill (JBVNL),UTR611358348436,payment,4050.00,Utilities,242900.00
+2026-11-13,Purchases - Metro Traders,100218,payment,12500.00,Purchases,230400.00
+2026-11-15,Sales - Mohan Tea Stall,CHQ410026,receipt,57500.00,Sales,287900.00
+2026-11-15,Sales - DPS Canteen,UTR193803011546,receipt,34000.00,Sales,321900.00
+2026-11-19,Sales - Gupta Caterers,UTR793533122182,receipt,19500.00,Sales,341400.00
+2026-11-20,Sales - Gupta Caterers,CHQ410037,receipt,14900.00,Sales,356300.00
+2026-11-20,Sales - Ravi Sweets,UTR815608392830,receipt,36500.00,Sales,392800.00
+2026-11-21,Purchases - Bharat Wholesale,100221,payment,57500.00,Purchases,335300.00
+2026-11-21,Sales - DPS Canteen,CHQ410046,receipt,39500.00,Sales,374800.00
+2026-11-22,Purchases - Bharat Wholesale,100212,payment,21500.00,Purchases,353300.00
+2026-11-23,Sales - DPS Canteen,UTR415735435386,receipt,28000.00,Sales,381300.00
+2026-11-28,Salaries - Staff,NEFT-SAL-1126,payment,48000.00,Salaries,333300.00
+2026-11-29,Purchases - Fresh Dairy Supplies,100228,payment,12400.00,Purchases,320900.00

@@ -1,13 +1,13 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert');
-process.env.DEEPINFRA_API_KEY = ''; // keep tests offline even if a real key is in .env
+process.env.DEEPINFRA_API_KEY = ''; process.env.DEPLOY_API_KEY = ''; // keep tests offline even if a real key is in .env
 const { server } = require('../server.js');
 let base;
 before(async () => { await new Promise(r => server.listen(0, '127.0.0.1', r)); base = `http://127.0.0.1:${server.address().port}`; });
 after(() => server.close());
 const j = async (p, o = {}) => { const r = await fetch(base + p, { ...o, headers: { 'content-type': 'application/json' }, body: o.body && JSON.stringify(o.body) }); return { s: r.status, j: await r.json().catch(() => ({})) }; };
 
-test('serves the UI', async () => { const r = await fetch(base + '/'); assert.equal(r.status, 200); assert.match(await r.text(), /BRS Agent/); });
+test('serves the UI', async () => { const r = await fetch(base + '/'); assert.equal(r.status, 200); assert.match(await r.text(), /Artificial Intelligence in Accounting/); });
 test('demo loads and reconciles with a tied BRS', async () => {
   await j('/api/reset', { method: 'POST' }); await j('/api/demo', { method: 'POST' });
   const st = (await j('/api/state')).j; assert.equal(st.cashbook.length, 157); assert.equal(st.passbook.length, 165); assert.equal(st.ai, false);

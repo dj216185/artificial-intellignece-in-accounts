@@ -239,8 +239,12 @@ function projection(h=6,ra=0,ea=0){
 /* ---- chat (rule based) ---- */
 function chat(q){
   const ql=q.toLowerCase(),m=metrics();
-  if(m.empty)return'No data yet. Click **Load demo data** (top right) or upload your cash book and passbook CSVs in the Records tab, then ask me anything.';
+  if(m.empty)return'No data yet. Upload your cash book and passbook CSVs (or pick a sample set) and then ask me anything.';
   const t=m.totals,rec=reconcile(),B=s=>`**${s}**`;
+  if(/reconcil|differ|fix|first|attention|transit|cheque|chq|bounc|dishonou?r|unrecorded|mismatch|duplicate|statement|balance|gap|why/.test(ql)&&!/profit|margin|forecast|sales grow|what if/.test(ql)){
+    const top=rec.findings.filter(f=>!f.queried).slice(0,5).map(f=>`- ${f.title}: ${inr(f.amount)}`).join('\n');
+    const unex=rec.brs.tied?'The statement ties out exactly.':`There is still an unexplained gap of ${inr(Math.abs(rec.brs.unexplained))}.`;
+    return summary(rec).filter(x=>!/auto-fix|one click/i.test(x)).map(x=>'- '+x).join('\n')+'\n\n'+B('Start with these:')+'\n'+top+'\n\n'+unex}
   const pcts=[...ql.matchAll(/(\d+(?:\.\d+)?)\s*%/g)];
   if(pcts.length&&/what if|if |suppose|assume|scenario/.test(ql)){
     let rc=0,ec=0,prev=0;

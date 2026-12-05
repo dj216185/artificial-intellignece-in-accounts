@@ -1,0 +1,42 @@
+[
+ {
+  "id": "set1",
+  "title": "Sharma Kirana & General Stores",
+  "blurb": "Retail shop \u00b7 standard layout",
+  "differences": 5,
+  "actions": 4,
+  "transit": 1
+ },
+ {
+  "id": "set2",
+  "title": "Mithila Medical Hall",
+  "blurb": "Pharmacy \u00b7 Receipt / Payment columns",
+  "differences": 5,
+  "actions": 3,
+  "transit": 2
+ },
+ {
+  "id": "set3",
+  "title": "Ranchi Auto Parts",
+  "blurb": "Auto spares \u00b7 Dr/Cr column, signed bank amounts",
+  "differences": 4,
+  "actions": 3,
+  "transit": 1
+ },
+ {
+  "id": "set4",
+  "title": "Doranda Stationers",
+  "blurb": "Stationery & books \u00b7 bank statement with header lines",
+  "differences": 5,
+  "actions": 4,
+  "transit": 1
+ },
+ {
+  "id": "set5",
+  "title": "Jharkhand Agro Traders",
+  "blurb": "Agri inputs \u00b7 semicolon file, Dr/Cr bank statement",
+  "differences": 5,
+  "actions": 3,
+  "transit": 2
+ }
+]

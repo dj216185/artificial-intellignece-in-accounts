@@ -1,0 +1,15 @@
+date,particulars,ref,type,amount,balance
+2026-11-01,Paid to Nike Dealer Patna,700102,payment,15000.00,135000.00
+2026-11-01,Paid to Nike Dealer Patna,700104,payment,22400.00,112600.00
+2026-11-01,Paid to Nike Dealer Patna,700105,payment,32800.00,79800.00
+2026-11-05,Paid to Sports World Kolkata,700106,payment,26100.00,53700.00
+2026-11-07,Received from Ranchi Public School (cash),,receipt,8500.00,62200.00
+2026-11-07,Received from Hotel Yuvraj,383548,receipt,20600.00,82800.00
+2026-11-10,Received from Ranchi Public School,UTR387031117,receipt,9600.00,92400.00
+2026-11-13,Received from Hotel Yuvraj,356381,receipt,14600.00,107000.00
+2026-11-13,Received from Hotel Yuvraj (cash),,receipt,15700.00,122700.00
+2026-11-18,Paid to Sports World Kolkata,700103,payment,21600.00,101100.00
+2026-11-19,Received from Ranchi Public School,UTR152099011,receipt,31600.00,132700.00
+2026-11-22,Received from Kumar Caterers,337817,receipt,14900.00,147600.00
+2026-11-23,Received from Ranchi Public School (cash),,receipt,20800.00,168400.00
+2026-11-24,Paid to Ranchi Packaging,700101,payment,25400.00,143000.00

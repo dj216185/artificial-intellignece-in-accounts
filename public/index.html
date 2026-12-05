@@ -437,8 +437,8 @@ function analyze(all,kind,ov){
   // type (Dr/Cr) column
   const tc=take(all_.findIndex(j=>!used.has(j)&&S[j].drcr>=.8&&S[j].fill>=.7));
   // reference column
-  const refLike=j=>Hm(j,/chq|cheque|ref|instrument|utr|txn id/i)||(S[j].int>=.9&&!S[j].dec&&S[j].uniq>.85&&S[j].len>=5&&S[j].len<=16&&S[j].modeLen>=.8&&!Hm(j,/amount|amt|balance|debit|credit|withdraw|deposit|receipt|payment/i));
-  let rc=all_.find(j=>!used.has(j)&&(refLike(j)||(S[j].token>=.6&&S[j].len<=22&&S[j].fill<.97&&Hm(j,/chq|cheque|ref|utr|instrument/i))));if(rc===undefined)rc=-1;take(rc);
+  const refLike=j=>Hm(j,/chq|cheque|ref|instrument|utr|txn id|voucher|vch|inst\.? ?no/i)||(S[j].int>=.9&&!S[j].dec&&S[j].uniq>.85&&S[j].len>=5&&S[j].len<=16&&S[j].modeLen>=.8&&!Hm(j,/amount|amt|balance|debit|credit|withdraw|deposit|receipt|payment/i));
+  let rc=all_.find(j=>!used.has(j)&&(refLike(j)||(S[j].token>=.6&&S[j].len<=22&&S[j].fill<.97&&Hm(j,/chq|cheque|ref|utr|instrument|voucher|vch/i))));if(rc===undefined)rc=-1;take(rc);
   // amount candidates and running balance
   let amt=all_.filter(j=>!used.has(j)&&S[j].num>=.7&&S[j].fill>=.05),bc=-1;
   {const cand=amt.filter(j=>S[j].fill>=.6),hb=cand.find(j=>Hm(j,/balance/i));if(hb!==undefined)bc=hb;else for(const j of cand){const o=amt.filter(x=>x!=j);if(o.length&&isBalance(j,o,sample)){bc=j;break}}}
@@ -465,7 +465,7 @@ function analyze(all,kind,ov){
   const tcands=all_.filter(j=>!used.has(j)&&S[j].num<.7&&S[j].drcr<.8&&S[j].fill>=.4),score=j=>(Hm(j,/particular|narration|description|detail|remark/i)?1000:0)+S[j].len;
   const tx=tcands.sort((a,b)=>score(b)-score(a))[0]??-1;take(tx);conf.text=tx<0?'low':Hm(tx,/particular|narration|description|detail|remark/i)?'high':'med';
   let cat=-1;if(kind=='cashbook'){cat=all_.find(j=>!used.has(j)&&(Hm(j,/categor|head|ledger/i)||(S[j].fill>=.7&&S[j].uniq<.15&&S[j].len<=20&&S[j].num<.5)));if(cat===undefined)cat=-1;take(cat);conf.cat=cat<0?'low':'high'}
-  conf.ref=rc<0?'low':Hm(rc,/chq|cheque|ref|utr|instrument/i)?'high':'med';
+  conf.ref=rc<0?'low':Hm(rc,/chq|cheque|ref|utr|instrument|voucher|vch/i)?'high':'med';
   // kind hint
   let hint=null;{const txs=sample.map(r=>String(r[tx]||'')).filter(Boolean),n=Math.max(1,txs.length);
     const pb=txs.filter(t=>/\b(neft|rtgs|imps|upi|nach|ecs|atm|clg|mmt|ift|int\.?\s?(pd|cr)|chq\s*(paid|dep)|cheque\s*(paid|dep)|sms|service charge)\b/i.test(t)).length/n;

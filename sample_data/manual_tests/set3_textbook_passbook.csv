@@ -1,0 +1,18 @@
+Shree Ram Book House · Pass Book · November 2026
+Date,Particulars,,Withdrawals (Dr) ₹,Deposits (Cr) ₹,Balance ₹
+1 Nov,Opening balance,,,,60000
+3 Nov,By Clearing: Sunita,,,7900,67900
+4 Nov,By Cash,,,6500,74400
+4 Nov,By NEFT Sunita,,,16400,90800
+4 Nov,To Chq 405 Electricity Board,,15600,,75200
+8 Nov,To Chq returned unpaid: Pooja,,6500,,68700
+8 Nov,To Chq 404 Electricity Board,,12000,,56700
+9 Nov,By Cash,,,7000,63700
+9 Nov,To Chq 406 Bharti Paper Mart,,17100,,46600
+12 Nov,By Clearing: Sunita,,,7000,53600
+12 Nov,To Chq 403 Electricity Board,,19200,,34400
+21 Nov,By Clearing: Rakesh,,,9500,43900
+21 Nov,By Clearing: Pooja,,,10100,54000
+25 Nov,To Chq 402 Gyan Prakashan,,9900,,44100
+30 Nov,By Interest allowed,,,720,44820
+30 Nov,To Bank charges,,200,,44620

@@ -262,10 +262,47 @@ body.pres #sfoot{display:flex}
 #sfoot .pb{flex:1;height:3px;background:#ffffff1f;border-radius:9px;overflow:hidden}#sfoot .pb i{display:block;height:100%;width:0;background:var(--gold)}
 #sfoot button{background:#ffffff14;border-color:#ffffff30;color:#fff;padding:6px 14px;font-size:13px}#sfoot button:hover{background:#ffffff26;color:#fff}
 #sfoot .auto.on{background:var(--gold);color:#081830;border-color:var(--gold)}
+
+/* ---- welcome / entry screen ---- */
+#welcome{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:40px 24px;color:#fff;overflow:auto;
+ background:radial-gradient(900px 520px at 85% -10%,#2a5bd766,transparent 60%),radial-gradient(800px 480px at 0% 110%,#c9a22740,transparent 60%),linear-gradient(160deg,#061328,#0b1f3a 45%,#14386a);transition:opacity .6s,transform .6s}
+#welcome::before,#welcome::after{content:"";flex:1 0 0}
+@media(max-width:600px){#welcome .how div{min-width:0;width:100%;max-width:300px}#welcome .badge0{font-size:10.5px;letter-spacing:.1em}}
+#welcome.out{opacity:0;transform:scale(1.03);pointer-events:none}
+#welcome .badge0{display:inline-flex;gap:8px;align-items:center;border:1px solid #e8d48a66;color:#e8d48a;border-radius:99px;padding:6px 16px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;animation:up .7s both}
+#welcome .namaste{font-size:clamp(18px,2vw,24px);color:#c3d0e4;margin:26px 0 6px;animation:up .7s .15s both}
+#welcome h1{font-size:clamp(34px,6vw,76px);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;max-width:1100px;animation:up .7s .3s both}
+#welcome h1 span{background:linear-gradient(90deg,#fff,#e8d48a);-webkit-background-clip:text;background-clip:text;color:transparent}
+#welcome .lead{color:#c3d0e4;font-size:clamp(15px,1.6vw,19px);max-width:720px;margin:0 0 30px;animation:up .7s .45s both}
+#welcome .how{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:0 0 34px;animation:up .7s .6s both}
+#welcome .how div{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:14px 18px;min-width:190px;text-align:left}
+#welcome .how b{display:block;color:#e8d48a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+#welcome .how span{font-size:15px}
+#welcome .enter{background:var(--gold);color:#081830;border:0;font-weight:800;font-size:17px;padding:15px 34px;border-radius:14px;box-shadow:0 16px 40px #c9a22755;animation:up .7s .75s both,pulse 2.4s 1.6s infinite}
+#welcome .enter:hover{background:#dcb43a;color:#081830}
+@keyframes pulse{0%,100%{box-shadow:0 16px 40px #c9a22755}50%{box-shadow:0 16px 60px #c9a227aa}}
+#welcome .team{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:34px;animation:up .7s .9s both;align-items:center;color:#8ea3c4;font-size:13px}
+#welcome .team b{border:1px solid #ffffff33;background:#ffffff10;border-radius:99px;padding:6px 15px;font-weight:600;color:#fff;font-size:14px}
+#welcome .hintk{margin-top:16px;color:#6f86a8;font-size:12.5px;animation:up .7s 1s both}
+#welcome .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@media print{#welcome{display:none!important}}
 @media print{.side,.mbar .noprint,.snav{display:none!important}.shell{display:block;border:0;box-shadow:none}.pane{display:none!important}body.ps #p-statement{display:block!important}body.ps #home{display:none}}
 </style>
 </head>
 <body class="home">
+<div id="welcome" role="dialog" aria-label="Welcome">
+  <div class="orb" style="width:180px;height:180px;left:6%;top:12%;background:radial-gradient(circle,#3b6cf055,transparent 70%)"></div>
+  <div class="orb" style="width:240px;height:240px;right:5%;bottom:10%;background:radial-gradient(circle,#c9a22744,transparent 70%);animation-delay:-4s"></div>
+  <span class="badge0">Ideathon · Exhibition organised by DPS Doranda, Ranchi</span>
+  <div class="namaste">Namaste, and welcome to our project</div>
+  <h1><span>Application of Artificial Intelligence in Accounting</span></h1>
+  <p class="lead">Meet our AI accountant. Give it a cash book and a bank pass book, and it reads them, thinks, matches every entry and prepares the Bank Reconciliation Statement in seconds.</p>
+  <div class="how"><div><b>Step 1</b><span>Upload both books<br>(Excel or CSV)</span></div><div><b>Step 2</b><span>The AI thinks, matches<br>and double-checks</span></div><div><b>Step 3</b><span>Get the BRS, journal<br>entries and insights</span></div></div>
+  <button class="enter" id="enterBtn" onclick="enterApp()">Enter the app →</button>
+  <div class="team"><span>Presented by</span><b>Aarav Sharma</b><b>Shaurya Vardhan</b><b>Anuj Kumar Tiwari</b><b>Aniket Bhala</b></div>
+  <div class="hintk">Press Enter to begin</div>
+</div>
 <header class="mast"><div class="in">
   <div class="kick">Ideathon · Exhibition organised by DPS Doranda, Ranchi</div>
   <h1>Application of Artificial Intelligence in Accounting</h1>
@@ -304,7 +341,7 @@ body.pres #sfoot{display:flex}
         <div class="sep"></div>
         <button data-p="activity"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>AI activity</button>
       </nav>
-      <div class="sfoot"><span class="chip off" id="aiPill2"><span class="dot"></span>AI</span><button onclick="newRec()">New reconciliation</button></div>
+      <div class="sfoot"><button onclick="newRec();showWelcome()">Welcome screen</button><span class="chip off" id="aiPill2"><span class="dot"></span>AI</span><button onclick="newRec()">New reconciliation</button></div>
     </aside>
     <section class="main">
       <div class="mbar"><div><div class="crumb" id="crumb">Reconciliation</div><h2 id="ptitle">Overview</h2></div><span class="sp"></span><span id="pbadge"></span><button class="noprint" id="presBtn" onclick="present()"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Present</button><button class="noprint" onclick="printStatement()"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Print statement</button></div>
@@ -1359,6 +1396,13 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key=='Escape')stopPresent();if((e.key=='p'||e.key=='P')&&DONE&&PI<0){present();return}
   if(PI>=0&&(e.key=='ArrowRight'||e.key==' ')){e.preventDefault();presStep(1)}if(PI>=0&&e.key=='ArrowLeft')presStep(-1);
   const order=['overview','matching','statement','corrections','entries','insights','ask','activity'];if(DONE&&/^[1-8]$/.test(e.key))go(order[+e.key-1])});
+
+
+/* ---------- welcome screen ---------- */
+function enterApp(){const w=$('#welcome');if(!w||w.classList.contains('out'))return;w.classList.add('out');document.body.style.overflow='';setTimeout(()=>w.style.display='none',650)}
+function showWelcome(){const w=$('#welcome');w.style.display='flex';requestAnimationFrame(()=>w.classList.remove('out'));document.body.style.overflow='hidden';setTimeout(()=>$('#enterBtn').focus(),300)}
+document.addEventListener('keydown',e=>{const w=$('#welcome');if(w&&w.style.display!='none'&&!w.classList.contains('out')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();enterApp()}},true);
+document.body.style.overflow='hidden';
 
 /* ---------- ask AI ---------- */
 const SUGG=['Which items should I fix first?','Why do the two balances differ?','Explain the cheques in transit','What does a bounced cheque mean for me?'];

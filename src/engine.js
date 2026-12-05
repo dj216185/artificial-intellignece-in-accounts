@@ -118,6 +118,10 @@ function reconcile(){
   const[cbBal,pbBal]=bank();
   const seen=new Set(),dup=new Set();
   cb.forEach(c=>{const k=JSON.stringify([c.date,c.type,r2(c.amount),c.ref,c.particulars]);if(seen.has(k)&&!usedC.has(c.id))dup.add(c.id);seen.add(k)});
+  const pn=t=>String(t||'').toLowerCase().replace(/\(.*?\)|\b(to|by|cheque|chq|ch)\b|[^a-z]/g,'');
+  cb.forEach(c=>{if(usedC.has(c.id)||dup.has(c.id)||nref(c.ref)||!pn(c.particulars))return;
+    const twin=cb.find(o=>o.id!=c.id&&usedC.has(o.id)&&o.type==c.type&&Math.abs(o.amount-c.amount)<.005&&pn(o.particulars)==pn(c.particulars)&&Math.abs(dday(o.date)-dday(c.date))<=10);
+    if(twin)dup.add(c.id)});
   const findings=[];let fid=0;
   const add=(sev,typ,title,detail,amount,action=null,cb_id=null,pb_id=null,why='')=>{
     const q=!!action&&action.kind=='flag_bank'&&queried.has(pb_id||cb_id);
@@ -131,13 +135,17 @@ function reconcile(){
     else cbS[c.id]=pbS[p.id]='matched'});
   cb.forEach(c=>{if(usedC.has(c.id))return;const age=Math.round(dday(periodEnd)-dday(c.date));
     if(dup.has(c.id)){cbS[c.id]='duplicate';if(c.type=='payment')dupOut+=c.amount;else dupIn+=c.amount;
-      add('high','duplicate',`Possible duplicate entry: ${c.particulars}`,'Same date, party, cheque no. and amount appear twice in the cash book; the bank shows it once.',c.amount,{kind:'delete_cb',cb_id:c.id,label:'Delete duplicate entry'},c.id,null,WHY.duplicate);return}
+      add('high','duplicate',`Possible duplicate entry: ${c.particulars}`,`${c.particulars} for ${inr(c.amount)} is entered twice in the cash book (${c.date} and once more nearby); the bank shows it only once.`,c.amount,{kind:'delete_cb',cb_id:c.id,label:'Delete duplicate entry'},c.id,null,WHY.duplicate);return}
     cbS[c.id]='timing';
     if(c.type=='payment'){pendOut+=c.amount;nPO.push(c);const st=age>STALE;
       add(st?'medium':'low','pending_payment',st?`Stale cheque (older than ${STALE} days)`:'Cheque issued, not yet presented',`${c.particulars} - cheque ${c.ref||'-'} dated ${c.date} (${age} days ago).`+(st?' Bank may refuse it - consider reissuing / reversing.':' Timing difference; no entry needed.'),c.amount,null,c.id,null,st?WHY.stale_payment:WHY.pending_payment)}
     else{pendIn+=c.amount;nPI.push(c);const st=age>15;
       add(st?'medium':'low','pending_receipt',st?'Deposit not credited by bank':'Cheque deposited, not yet cleared',`${c.particulars} - ${c.ref||'no ref'} dated ${c.date} (${age} days ago).`+(st?' Taking long - follow up with bank / customer.':' Timing difference; no entry needed.'),c.amount,null,c.id,null,st?WHY.stale_receipt:WHY.pending_receipt)}});
-  pb.forEach(p=>{if(usedP.has(p.id))return;const[cat,label]=classifyPb(p);pbS[p.id]='unrecorded';
+  const ours=cb.filter(c=>c.type=='payment'&&/^\d{3,}$/.test(nref(c.ref))).map(c=>+nref(c.ref)),lo=Math.min(...ours),hi=Math.max(...ours);let bankErr=0;const nBE=[];
+  pb.forEach(p=>{if(usedP.has(p.id))return;
+    if(p.type=='withdrawal'&&ours.length>=2&&/^\d{3,}$/.test(nref(p.ref))&&!/return|unpaid|dishono|bounce/i.test(p.description)&&!cb.some(c=>c.type=='receipt'&&nref(c.ref)==nref(p.ref))&&(+nref(p.ref)<lo-10||+nref(p.ref)>hi+10)){pbS[p.id]='bank_error';bankErr+=p.amount;nBE.push(p);
+      add('high','bank_error','Cheque wrongly debited by bank',`Bank statement ${p.date}: ${p.description}. Cheque ${nref(p.ref)} is not from your cheque book (you issued ${lo}-${hi}). The bank has debited it by mistake.`,p.amount,{kind:'flag_bank',key:p.id,label:'Ask the bank to reverse this debit'},null,p.id,'Banks sometimes post another customer\'s cheque to your account. Do not record it in the cash book: ask the bank to reverse it.');return}
+    const[cat,label]=classifyPb(p);pbS[p.id]='unrecorded';
     let act,tail='';
     if(truth=='passbook')act={kind:'record_pb',pb_id:p.id,category:cat,label:`Record in cash book as ${cat}`};
     else{act={kind:'flag_bank',key:p.id,label:'Raise a query with the bank'};tail=' Your cash book is the trusted record - verify this item with the bank.'}
@@ -147,17 +155,17 @@ function reconcile(){
   const rank={high:0,medium:1,low:2};findings.sort((a,b)=>rank[a.severity]-rank[b.severity]||b.amount-a.amount);
   const dupNet=dupOut-dupIn,nErr=pairs.filter(x=>x.kind=='mismatch').length;
   let startLabel,start,endLabel,actual,L,computed;
-  const W1='Cheques you wrote that the bank has not paid yet.',W2='Cheques you deposited that the bank has not credited yet.',W3='Money the bank added that you have not recorded.',W4='Money the bank took (fees, auto-payments, bounced cheques) that you have not recorded.',W5='Entries where the two records show different amounts.',W6='Entries written twice in the cash book.';
+  const W7='A cheque that is not yours was debited by the bank by mistake; the bank must reverse it.',W1='Cheques you wrote that the bank has not paid yet.',W2='Cheques you deposited that the bank has not credited yet.',W3='Money the bank added that you have not recorded.',W4='Money the bank took (fees, auto-payments, bounced cheques) that you have not recorded.',W5='Entries where the two records show different amounts.',W6='Entries written twice in the cash book.';
   if(truth=='cashbook'){startLabel='Balance as per cash book';start=cbBal;endLabel='Balance as per passbook (computed)';actual=pbBal;
     L=[['Add: Cheques issued but not yet presented',pendOut,'+',nPO.length,W1],['Less: Cheques deposited but not yet cleared',pendIn,'-',nPI.length,W2],
        ['Add: Credits in passbook not in cash book (interest, direct deposits)',unrIn,'+',nUI.length,W3],['Less: Debits in passbook not in cash book (charges, ECS, dishonour)',unrOut,'-',nUO.length,W4],
-       ['Add/(Less): Amount errors in cash book',errNet,'±',nErr,W5],['Add/(Less): Duplicate entries in cash book',dupNet,'±',dup.size,W6]];
-    computed=cbBal+pendOut-pendIn+unrIn-unrOut+errNet+dupNet}
+       ['Add/(Less): Amount errors in cash book',errNet,'±',nErr,W5],['Add/(Less): Duplicate entries in cash book',dupNet,'±',dup.size,W6],['Less: Cheque wrongly debited by bank (bank error)',bankErr,'-',nBE.length,W7]];
+    computed=cbBal+pendOut-pendIn+unrIn-unrOut+errNet+dupNet-bankErr}
   else{startLabel='Balance as per passbook';start=pbBal;endLabel='Balance as per cash book (computed)';actual=cbBal;
     L=[['Less: Cheques issued but not yet presented',pendOut,'-',nPO.length,W1],['Add: Cheques deposited but not yet cleared',pendIn,'+',nPI.length,W2],
        ['Less: Credits in passbook not in cash book (interest, direct deposits)',unrIn,'-',nUI.length,W3],['Add: Debits in passbook not in cash book (charges, ECS, dishonour)',unrOut,'+',nUO.length,W4],
-       ['Add/(Less): Amount errors in cash book',-errNet,'±',nErr,W5],['Add/(Less): Duplicate entries in cash book',-dupNet,'±',dup.size,W6]];
-    computed=pbBal-pendOut+pendIn-unrIn+unrOut-errNet-dupNet}
+       ['Add/(Less): Amount errors in cash book',-errNet,'±',nErr,W5],['Add/(Less): Duplicate entries in cash book',-dupNet,'±',dup.size,W6],['Add: Cheque wrongly debited by bank (bank error)',bankErr,'+',nBE.length,W7]];
+    computed=pbBal-pendOut+pendIn-unrIn+unrOut-errNet-dupNet+bankErr}
   const unexpl=r2(actual-computed),matched=pairs.filter(x=>x.kind!='mismatch').length;
   const stats={cb_count:cb.length,pb_count:pb.length,matched,mismatched:nErr,pending:nPI.length+nPO.length,unrecorded:nUI.length+nUO.length,duplicates:dup.size,
     match_rate:cb.length?Math.round(1000*matched/cb.length)/10:0,high:findings.filter(f=>f.severity=='high').length,fixable:findings.filter(f=>f.action).length,

@@ -196,7 +196,7 @@ svg.ch text{font:11px Inter,system-ui,sans-serif;fill:#64748b}svg.ch.w text{font
 .mt tr:hover td{background:#f5f8ff}.mt tr:hover td.mid{background:#eef3ff}
 .mt td.e{color:#cbd5e1;text-align:center}
 .lk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
-.lk.matched{background:var(--pos-bg);color:var(--pos)}.lk.mismatch{background:var(--neg-bg);color:var(--neg)}.lk.duplicate{background:#f1ebfe;color:#6d28d9}.lk.timing{background:var(--sky-bg);color:var(--sky)}.lk.unrecorded{background:var(--amb-bg);color:var(--amb)}
+.lk.matched{background:var(--pos-bg);color:var(--pos)}.lk.mismatch{background:var(--neg-bg);color:var(--neg)}.lk.duplicate{background:#f1ebfe;color:#6d28d9}.lk.timing{background:var(--sky-bg);color:var(--sky)}.lk.unrecorded{background:var(--amb-bg);color:var(--amb)}.lk.bank_error{background:var(--neg-bg);color:var(--neg)}
 .mtbox{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
 .mt tr.anim{animation:up .4s both}
 /* journal */
@@ -275,12 +275,12 @@ body.pres #sfoot{display:flex}
 <main class="wrap" id="wrap">
   <div id="home">
   <section class="card" id="up">
-    <div class="head"><div><h2>Bank reconciliation, prepared by AI</h2><p class="sub">Upload the cash book and the bank passbook as CSV files. The AI reads them, matches each entry and prepares the statement.</p></div><span class="sp"></span><span class="chip off" id="aiPill"><span class="dot"></span>checking AI</span></div>
+    <div class="head"><div><h2>Bank reconciliation, prepared by AI</h2><p class="sub">Upload the cash book and the bank passbook (Excel or CSV, textbook format works too). The AI reads them, matches each entry and prepares the statement.</p></div><span class="sp"></span><span class="chip off" id="aiPill"><span class="dot"></span>checking AI</span></div>
     <div class="drops">
-      <label class="drop" id="d-cashbook"><input type="file" accept=".csv,.tsv,.txt,text/csv" data-k="cashbook" aria-label="Upload cash book CSV">
+      <label class="drop" id="d-cashbook"><input type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv" data-k="cashbook" aria-label="Upload cash book CSV">
         <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg></div>
         <div><b>Cash book</b><small id="s-cashbook">Your own record. Drop a CSV here or click to browse.</small><div class="fn" id="f-cashbook"></div></div><button class="rm" id="rm-cashbook" style="display:none" type="button">Remove</button></label>
-      <label class="drop" id="d-passbook"><input type="file" accept=".csv,.tsv,.txt,text/csv" data-k="passbook" aria-label="Upload passbook CSV">
+      <label class="drop" id="d-passbook"><input type="file" accept=".csv,.tsv,.txt,.xlsx,text/csv" data-k="passbook" aria-label="Upload passbook CSV">
         <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div>
         <div><b>Bank passbook</b><small id="s-passbook">The bank's record. Drop a CSV here or click to browse.</small><div class="fn" id="f-passbook"></div></div><button class="rm" id="rm-passbook" style="display:none" type="button">Remove</button></label>
     </div>
@@ -363,7 +363,7 @@ const isDate=s=>{s=String(s||'').trim();return !!(s&&(pDate(s,true)||pDate(s,fal
 function pAmt(s){s=String(s??'').trim();if(!s)return NaN;const neg=/^\(.*\)$/.test(s)||/^[^\d]*-/.test(s);s=s.replace(/[^0-9.]/g,'');if(!s)return NaN;const v=parseFloat(s);return neg?-v:v}
 function extractRef(t){t=String(t||'');let m=t.match(/(?:chq|cheque|chk|check)[\s.:#-]*(?:no\.?|dep|paid|deposit|returned)?[\s.:#-]*(\d{5,8})\b/i);if(m)return m[1];
   m=t.match(/\b(UTR[\w-]*\d{6,}|[A-Z]{4}\d{9,}\w*|\d{12,16})\b/);if(m)return m[1];m=t.match(/\b(?:NEFT|RTGS|IMPS|UPI)[\s\/-]+([A-Z0-9]{8,})/i);return m?m[1]:''}
-const SUMMARY=/^\s*((to|by)\s+)?(total|closing balance|opening balance|balance\s*(b\/?[fd]|c\/?[fd])|brought forward|carried forward|grand total|statement summary)/i;
+const SUMMARY=/^\s*((to|by)\s+)?(balance as per|total|closing balance|opening balance|opening overdraft|balance\s*(b\/?[fd]|c\/?[fd])|brought forward|carried forward|grand total|statement summary)/i;
 
 function colStats(rows,j){const v=rows.map(r=>String(r[j]||'').trim()),ne=v.filter(Boolean),n=Math.max(1,ne.length),lens={};ne.forEach(x=>lens[x.length]=(lens[x.length]||0)+1);
   const ml=Math.max(0,...Object.values(lens));
@@ -470,12 +470,79 @@ function evalImp(){
 
 
 
+
+/* ---------- reading Excel (.xlsx) without any library ---------- */
+async function inflateRaw(bytes){const ds=new DecompressionStream('deflate-raw');const s=new Blob([bytes]).stream().pipeThrough(ds);return new Uint8Array(await new Response(s).arrayBuffer())}
+async function unzip(buf,want){const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--){if(dv.getUint32(i,true)==0x06054b50){e=i;break}}
+  if(e<0)throw new Error('This Excel file could not be opened.');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},dec=new TextDecoder();
+  for(let k=0;k<n;k++){const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=dec.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!want(name))continue;const ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),st=lo+30+ln+lx,raw=u.subarray(st,st+cs);out[name]=dec.decode(m==0?raw:await inflateRaw(raw))}return out}
+async function readXlsx(file){const f=await unzip(await file.arrayBuffer(),n=>/^xl\/(sharedStrings\.xml|workbook\.xml|_rels\/workbook\.xml\.rels|worksheets\/sheet\d+\.xml)$/.test(n));
+  const X=s=>new DOMParser().parseFromString(s,'application/xml');
+  const ss=f['xl/sharedStrings.xml']?[...X(f['xl/sharedStrings.xml']).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  let sheet=null;try{const wb=X(f['xl/workbook.xml']),rid=wb.getElementsByTagName('sheet')[0].getAttribute('r:id'),rel=[...X(f['xl/_rels/workbook.xml.rels']).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')==rid);sheet='xl/'+rel.getAttribute('Target').replace(/^\/?xl\//,'')}catch(e){}
+  if(!f[sheet])sheet=Object.keys(f).filter(k=>/worksheets\/sheet\d+\.xml$/.test(k)).sort()[0];if(!sheet)throw new Error('No worksheet found in this Excel file.');
+  const grid=[],col=r=>{let c=0;for(const ch of r.replace(/\d+$/,''))c=c*26+ch.charCodeAt(0)-64;return c-1};
+  [...X(f[sheet]).getElementsByTagName('row')].forEach(row=>{const ri=+row.getAttribute('r')-1,line=[];[...row.getElementsByTagName('c')].forEach(c=>{const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val='';
+      if(t=='s')val=ss[+v.textContent]??'';else if(t=='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(v)val=v.textContent;line[col(c.getAttribute('r'))]=val});
+    grid[ri]=Array.from(line,x=>x??'')});return Array.from(grid,r=>r||[]).filter(r=>r.some(c=>String(c).trim()))}
+async function readGrid(file){const head=new Uint8Array(await file.slice(0,4).arrayBuffer());
+  if(head[0]==0x50&&head[1]==0x4b)return{grid:await readXlsx(file),src:'Excel'};
+  if(/\.xls$/i.test(file.name))throw new Error('This is an old .xls file. Open it in Excel and save as .xlsx or .csv, then upload again.');
+  const text=(await file.text()).replace(/^﻿/,''),d=sniff(text);return{grid:parseDelim(text,d).filter(r=>r.some(c=>c.trim())),src:'CSV',delim:d}}
+
+/* ---------- textbook layouts: two-sided (T) cash book and pass book table ---------- */
+const MONS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const tnum=s=>{s=String(s??'').trim();if(!s)return NaN;let neg=/^\(.*\)$/.test(s);s=s.replace(/[₹,\s()]|rs\.?|inr/gi,'').replace(/(cr|dr)\.?$/i,'');if(!/^-?\d+(\.\d+)?$/.test(s))return NaN;const v=+s;return neg?-v:v};
+const tref=t=>{const m=String(t).match(/\b(?:ch(?:q|eque)?|chk)\.?\s*(?:no\.?)?\s*(\d{3,})/i);return m?m[1]:''};
+function tbParse(grid,kind){
+  const R=grid.map(r=>r.map(c=>String(c??'').trim())),all=R.map(r=>r.join(' ')).join(' ');
+  const year=+((all.match(/\b(19|20)\d{2}\b/)||[new Date().getFullYear()])[0]);
+  const tm=all.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/i),month0=tm?MONS.indexOf(tm[1].toLowerCase()):new Date().getMonth();
+  const isDate=c=>/^date$/i.test(c),hasPart=r=>r.some(c=>/particular|narration|details|description/i.test(c));
+  const cbH=R.findIndex(r=>r.filter(isDate).length>=2&&hasPart(r)),pbH=R.findIndex(r=>r.some(isDate)&&r.some(c=>/withdraw|debit|\bdr\b/i.test(c))&&r.some(c=>/deposit|credit|\bcr\b/i.test(c)));
+  const H=kind=='cashbook'?cbH:pbH;if(H<0)return null;
+  if(kind=='passbook'&&cbH<0&&!R.slice(H+1).some(r=>r.some(c=>/^(to|by)\s+\S|^opening (balance|overdraft)/i.test(c))))return null; // ordinary bank statement: leave it to the AI column mapping
+  const other=kind=='cashbook'?pbH:cbH,end=other>H?other:R.length;
+  const mk=(y,m,d)=>`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  function dt(c,S){c=String(c||'').trim();let m;
+    if(/^\d{5}(\.\d+)?$/.test(c)){const d=new Date(Date.UTC(1899,11,30)+Math.floor(+c)*864e5);S.m=d.getUTCMonth();return S.last=d.toISOString().slice(0,10)}
+    if(m=c.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)){S.m=+m[2]-1;return S.last=mk(+m[1],+m[2]-1,+m[3])}
+    if(m=c.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})$/)){const y=+m[3]<100?2000+ +m[3]:+m[3];S.m=+m[2]-1;return S.last=mk(y,+m[2]-1,+m[1])}
+    if(m=c.match(/^(\d{1,2})[\s\/.-]+([a-z]{3,})\.?[\s\/.,-]+(\d{2,4})$/i)){const k=MONS.indexOf(m[2].slice(0,3).toLowerCase()),y=+m[3]<100?2000+ +m[3]:+m[3];if(k>=0){S.m=k;return S.last=mk(y,k,+m[1])}}
+    if(m=c.match(/^([a-z]{3,})\.?\s*(\d{1,2})/i)||c.match(/^(\d{1,2})(?:st|nd|rd|th)?\s*([a-z]{3,})/i)){const mo=isNaN(+m[1])?m[1]:m[2],dd=isNaN(+m[1])?m[2]:m[1],k=MONS.indexOf(mo.slice(0,3).toLowerCase());if(k>=0){S.m=k;return S.last=mk(year,k,+dd)}}
+    if(m=c.match(/^(\d{1,2})$/))return S.last=mk(year,S.m,+m[1]);return S.last}
+  const h=R[H],res={rows:[],opening:null,closing:null};
+  if(kind=='cashbook'){
+    const ds=h.map((c,i)=>isDate(c)?i:-1).filter(i=>i>=0).slice(0,2),sides=ds.map((d,k)=>{const lim=ds[k+1]??h.length+5,p=h.findIndex((c,i)=>i>d&&i<lim&&/particular|narration|details/i.test(c));let a=h.findIndex((c,i)=>i>p&&i<lim&&/bank|amount|₹|rs\b|cash/i.test(c)&&!/l\.?\s*f/i.test(c));if(a<0)a=p+2;return{d,p,a,type:k==0?'receipt':'payment',m:month0,last:mk(year,month0,1)}});
+    let total=false;
+    for(let i=H+1;i<end;i++){const r=R[i];
+      const anyPart=sides.some(s=>r[s.p]),anyAmt=sides.some(s=>tnum(r[s.a])>0);
+      if(!anyPart&&anyAmt){total=true;continue}if(total)continue;
+      for(const s of sides){const part=r[s.p]||'',amt=tnum(r[s.a]);if(!part||!(amt>0))continue;const date=dt(r[s.d],s);
+        if(/balance\s*b\.?\s*\/?\s*[df]\b|opening/i.test(part)){res.opening=s.type=='receipt'?amt:-amt;continue}
+        if(/balance\s*c\.?\s*\/?\s*[df]\b|closing/i.test(part)){res.closing=s.type=='payment'?amt:-amt;continue}
+        res.rows.push({date,particulars:part.replace(/^(to|by)\s+/i,''),ref:tref(part),type:s.type,amount:amt})}}
+    res.layout='two-sided cash book (Dr receipts / Cr payments)'}
+  else{
+    const f=re=>h.findIndex(c=>re.test(c)),d=f(/^date$/i),p=f(/particular|narration|details|description/i),w=f(/withdraw|debit|\bdr\b/i),dp=f(/deposit|credit|\bcr\b/i),b=f(/balance/i),S={m:month0,last:mk(year,month0,1)};
+    for(let i=H+1;i<end;i++){const r=R[i],part=r[p]||'',wv=tnum(r[w]),dv=tnum(r[dp]),bv=b>=0?tnum(r[b]):NaN;
+      if(!r[d]&&!(wv>0)&&!(dv>0))continue;if(/^(grand\s+)?total|^balance as per|^closing/i.test(part)||(!r[d]&&!part))continue;const date=dt(r[d],S);
+      if(/opening|balance\s*b\.?\s*\/?\s*[df]/i.test(part)||(!(wv>0)&&!(dv>0)&&!isNaN(bv)&&!res.rows.length)){res.opening=/overdraft|\bod\b|dr\.?$/i.test(part+' '+r[b])&&bv>0?-bv:bv;continue}
+      if(!(wv>0)&&!(dv>0))continue;
+      res.rows.push({date,description:part.replace(/^(to|by)\s+/i,''),ref:tref(part),type:dv>0?'deposit':'withdrawal',amount:dv>0?dv:wv});if(!isNaN(bv))res.closing=bv}
+    res.layout='pass book table (Withdrawals / Deposits / Balance)'}
+  if(res.rows.length<2)return null;
+  const net=res.rows.reduce((s,x)=>s+((x.type=='receipt'||x.type=='deposit')?x.amount:-x.amount),0);res.computed=(res.opening||0)+net;
+  res.checks=res.closing==null?null:Math.abs(res.computed-res.closing)<.01;return res}
+const TBLAB={cashbook:'cash book',passbook:'passbook'};
+
 /* ---------- step indicator, upload boxes ---------- */
 function setStep(n){$$('#steps .s').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k==n);s.classList.toggle('done',k<n)})}
 const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
 function setFile(k,f){if(!f)return;FILES[k]=f;$('#d-'+k).classList.add('has');$('#f-'+k).textContent=f.name+' · '+kb(f.size);$('#s-'+k).style.display='none';$('#rm-'+k).style.display='';refreshGo()}
 function clearFile(k){FILES[k]=null;$('#d-'+k).classList.remove('has');$('#f-'+k).textContent='';$('#s-'+k).style.display='';$('#rm-'+k).style.display='none';$('#d-'+k+' input').value='';refreshGo()}
-function refreshGo(){const ok=FILES.cashbook&&FILES.passbook;$('#go').disabled=!ok||RUNNING;$('#hint').textContent=ok?'Ready. The AI will do the rest.':FILES.cashbook||FILES.passbook?'Add the other file to continue.':'Add both files to continue.'}
+function refreshGo(){const ok=FILES.cashbook||FILES.passbook;$('#go').disabled=!ok||RUNNING;$('#hint').textContent=FILES.cashbook&&FILES.passbook?'Ready. The AI will do the rest.':ok?'Add the other book, or go ahead if this one file has both.':'Add both files to continue.'}
 $$('.drop input').forEach(i=>i.onchange=()=>setFile(i.dataset.k,i.files[0]));
 $$('.drop .rm').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();clearFile(b.id.slice(3))});
 $$('.drop').forEach(d=>{['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over')}));
@@ -493,11 +560,22 @@ async function stage(id,state,detail,chips){const s=SG.find(x=>x.id==id);if(!s)r
   if(state=='ok'||state=='warn')await sleep(420)}
 
 async function ingest(kind){
-  const nm=kind=='cashbook'?'cash book':'passbook',file=FILES[kind];
+  const nm=kind=='cashbook'?'cash book':'passbook',file=FILES[kind]||FILES[kind=='cashbook'?'passbook':'cashbook'];
   await stage('read_'+kind,'run');
-  if(/\.xlsx?$/i.test(file.name))throw new Error(`The ${nm} is an Excel file. In Excel use File > Save As > CSV, then upload the .csv.`);
-  const text=(await file.text()).replace(/^﻿/,''),d=sniff(text),all=parseDelim(text,d).filter(r=>r.some(c=>c.trim()));
+  const G=await readGrid(file),all=G.grid.map(r=>r.map(c=>String(c??''))),d=G.delim||',';
   if(all.length<2)throw new Error(`The ${nm} file looks empty.`);
+  const tb=tbParse(all,kind);
+  if(!tb&&!FILES[kind])throw new Error(`No ${nm} found in ${file.name}. Add the ${nm} file too.`);
+  if(tb){
+    await stage('read_'+kind,'ok',`${file.name} (${G.src}): ${tb.rows.length} entries found`);
+    await stage('ai_'+kind,'run');
+    const msg=`Recognised a textbook ${tb.layout} · ${tb.rows.length} entries · opening balance ${tb.opening==null?'not shown':inr(tb.opening)}${tb.opening<0?' (overdraft)':''}`;
+    const r=await post('/api/import/'+kind,{rows:tb.rows});
+    await post('/api/settings',{[kind=='cashbook'?'cb_open':'pb_open']:tb.opening||0});
+    const chk=tb.checks===false?` · WARNING: the entries add up to ${inr(tb.computed)} but the book shows ${inr(tb.closing)}. Check the file.`:tb.checks?` · closing balance ${inr(tb.closing)} verified ✓`:'';
+    await stage('ai_'+kind,tb.checks===false?'warn':'ok',msg+chk);
+    return r}
+  if(G.src=='Excel'&&!all.some(r=>r.length>1))throw new Error(`Could not read the ${nm} sheet.`);
   IMP={kind,name:file.name,delim:d,all,useOpening:true,aiState:ST.ai?'busy':'off'};runAnalysis();
   await stage('read_'+kind,'ok',`${file.name}: ${all.length-1} lines, separator "${d==='\t'?'tab':d}"`);
   await stage('ai_'+kind,'run');
@@ -565,12 +643,13 @@ const partyOf=t=>{t=String(t||'');const m=t.match(/\s[-–]\s(.+)$/);let n=m?m[1
 const compact=n=>{const a=Math.abs(n),s=n<0?'-':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(1)+'Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(1)+'L':a>=1e3?s+'₹'+Math.round(a/1e3)+'K':s+'₹'+Math.round(a)};
 const PAL=['#2456d6','#0f766e','#b45309','#7c3aed','#be185d','#475569','#94a3b8'];
 function countUp(el,to,fmt){if(!el)return;const t0=performance.now(),D=800;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(f)})(t0)}
+const odm=(v,d=2)=>inr(Math.abs(v),d)+(v<-.004?' (overdraft)':'');
 const effect=l=>l.sign=='+'?l.amount:l.sign=='-'?-l.amount:l.amount;
 function ring(list,centerBig,centerSub,size=150){const tot=sumA(list.map(x=>x[1]))||1,C=2*Math.PI*46;let off=0;
   const seg=list.filter(x=>x[1]>0).map(([k,v,c])=>{const len=v/tot*C,s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"><title>${esc(k)}: ${v}</title></circle>`;off+=len;return s}).join('');
   return `<svg class="ch" viewBox="0 0 120 120" width="${size}" height="${size}"><circle cx="60" cy="60" r="46" fill="none" stroke="#eef2f7" stroke-width="14"/>${seg}<text x="60" y="61" text-anchor="middle" style="font-size:19px;font-weight:800;fill:#0f172a">${centerBig}</text><text x="60" y="76" text-anchor="middle" style="font-size:8.5px">${centerSub}</text></svg>`}
-const LINE_TYPES=[['pending_payment'],['pending_receipt'],['unrecorded_credit'],['unrecorded_debit','dishonour'],['mismatch'],['duplicate']];
-const LINE_SHORT=['Cheques issued, not yet presented','Cheques deposited, not yet cleared','Bank credits not in cash book','Bank debits not in cash book','Amount errors in cash book','Duplicate cash book entries'];
+const LINE_TYPES=[['pending_payment'],['pending_receipt'],['unrecorded_credit'],['unrecorded_debit','dishonour'],['mismatch'],['duplicate'],['bank_error']];
+const LINE_SHORT=['Cheques issued, not yet presented','Cheques deposited, not yet cleared','Bank credits not in cash book','Bank debits not in cash book','Amount errors in cash book','Duplicate cash book entries','Cheque wrongly debited by bank'];
 const SEV={high:'High',medium:'Medium',low:'Info'};let FIL={tab:'all',q:'',sort:'sev',line:-1};
 const chev='<svg class="i chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 
@@ -579,7 +658,7 @@ let SAY='',MODE='rules';
 function buildAll(say,mode){SAY=say;MODE=mode;FIL={tab:'all',q:'',sort:'sev',line:-1};const R=REC,b=R.brs,att=R.stats.attention;
   $('#pbadge').innerHTML=`<span class="badge ${b.tied?'ok':'no'}">${b.tied?'Reconciled':'Unexplained '+inr(Math.abs(b.unexplained),2)}</span>`;
   if(att){$('#bd').textContent=att;$('#bd').style.display=''}
-  drawOverview();drawMatching();drawStatement();drawCorrections();drawEntriesShell();drawInsights();drawAsk()}
+  drawOverview();drawMatching();drawStatement();drawCorrections();drawEntriesShell();drawInsights();drawAsk();addWarn()}
 
 function drawOverview(){
   const R=REC,b=R.brs,s=R.stats,tr=R.truth=='cashbook'?'cash book':'passbook',rows=b.lines.map((l,i)=>({...l,i})).filter(l=>Math.abs(l.amount)>=.005),mx=Math.max(1,...rows.map(l=>Math.abs(effect(l))));
@@ -607,10 +686,10 @@ function drawStatement(){
   $('#p-statement').innerHTML=`<section class="card"><div class="head"><div><h2>Bank Reconciliation Statement</h2><p class="sub">${esc(CTX.name||'Your books')} · as on ${esc(R.period_end||'')} · the ${tr} is treated as the correct record</p></div><span class="sp"></span><span class="badge ${b.tied?'ok':'no'}">${b.tied?'Reconciled':'Unexplained difference '+inr(Math.abs(gap),2)}</span></div>
     <p class="hint" style="margin:0 0 6px">Select a line to see the entries behind it.</p>
     <table class="brs">
-      <tr class="tot"><td>${esc(b.start_label)}</td><td class="n">${inr(b.start,2)}</td></tr>
+      <tr class="tot"><td>${esc(b.start_label)}</td><td class="n">${odm(b.start)}</td></tr>
       ${rows.length?rows.map(l=>`<tr class="ln" data-i="${l.i}" tabindex="0" onclick="pickLine(${l.i})" onkeydown="if(event.key=='Enter')pickLine(${l.i})"><td>${esc(l.label)}<small>${l.n} item${l.n==1?'':'s'} · ${esc(l.why)} <span class="go">View entries →</span></small></td><td class="n ${l.sign=='±'&&l.amount<0?'neg':''}">${l.sign=='±'?(l.amount<0?'− ':'+ '):sg(l)}${inr(Math.abs(l.amount),2)}</td></tr>`).join(''):'<tr><td colspan="2" class="hint" style="padding:14px">No reconciling items. The two books agree.</td></tr>'}
-      <tr class="tot"><td>${esc(b.end_label)}</td><td class="n">${inr(b.computed,2)}</td></tr>
-      <tr class="fin"><td>${esc(b.end_label.replace(' (computed)',''))}, actual</td><td class="n">${inr(b.actual,2)}</td></tr>
+      <tr class="tot"><td>${esc(b.end_label)}</td><td class="n">${odm(b.computed)}</td></tr>
+      <tr class="fin"><td>${esc(b.end_label.replace(' (computed)',''))}, actual</td><td class="n">${odm(b.actual)}</td></tr>
       <tr><td>Difference</td><td class="n ${b.tied?'pos':'neg'}">${b.tied?'₹0.00':inr(gap,2)}</td></tr></table></section>`}
 
 function itemHtml(f){const a=f.action&&f.action.label;return `<details class="it ${f.severity}"><summary><span class="tag ${f.severity}">${SEV[f.severity]||f.severity}</span><span class="ti"><b>${esc(f.title)}</b><small>${esc(f.detail)}</small></span><span class="am">${inr(f.amount)}</span>${chev}</summary>
@@ -681,15 +760,20 @@ function drawInsights(){
     <section class="card"><h2>Data health</h2><div style="margin-top:6px">${chk.map(([s,t,d])=>`<div class="chk"><span class="d ${s}">${s=='ok'?'✓':s=='wn'?'!':'×'}</span><div><b>${t}</b><br><span class="hint">${d}</span></div></div>`).join('')}</div></section></div>`}
 
 
+/* ---------- safety net: never present an untied result as correct ---------- */
+function addWarn(){const R=REC,bad=!R.brs.tied,low=R.stats.match_rate<40;if(!bad&&!low)return;
+  const w=`<div class="done-banner" style="background:var(--neg-bg);border-color:#f3b4ae;color:#8a1c12"><svg class="i" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Check these figures before using them.</b> ${bad?`The statement does not tie: a difference of ${inr(Math.abs(R.brs.unexplained),2)} is unexplained. `:''}${low?`Only ${R.stats.match_rate}% of entries could be matched. `:''}This usually means a file was not read correctly. Open <a href="#" onclick="go('activity');return false">AI activity</a> to see what was read from each file.</div></div>`;
+  ['p-overview','p-statement','p-corrections'].forEach(id=>$('#'+id).insertAdjacentHTML('afterbegin',w))}
+
 /* ---------- matching: side-by-side ---------- */
-const STL={matched:'Matched',mismatch:'Amount differs',duplicate:'Duplicate',timing:'In transit',unrecorded:'Not in cash book'};
+const STL={bank_error:'Bank error',matched:'Matched',mismatch:'Amount differs',duplicate:'Duplicate',timing:'In transit',unrecorded:'Not in cash book'};
 let MF='all';
 function drawMatching(){
   const R=REC,cbm=Object.fromEntries((ST.cashbook||[]).map(e=>[e.id,e])),pbm=Object.fromEntries((ST.passbook||[]).map(e=>[e.id,e]));
   const rows=[],usedC=new Set(),usedP=new Set();
   (R.links||[]).forEach(([c,p,k])=>{if(cbm[c]&&pbm[p]){rows.push({c:cbm[c],p:pbm[p],st:k=='mismatch'?'mismatch':'matched',how:k});usedC.add(c);usedP.add(p)}});
   (ST.cashbook||[]).forEach(e=>{if(!usedC.has(e.id))rows.push({c:e,p:null,st:R.cb_status[e.id]||'timing'})});
-  (ST.passbook||[]).forEach(e=>{if(!usedP.has(e.id))rows.push({c:null,p:e,st:'unrecorded'})});
+  (ST.passbook||[]).forEach(e=>{if(!usedP.has(e.id))rows.push({c:null,p:e,st:R.pb_status[e.id]=='bank_error'?'bank_error':'unrecorded'})});
   rows.sort((a,b)=>((a.c||a.p).date>(b.c||b.p).date?1:(a.c||a.p).date<(b.c||b.p).date?-1:0));
   const cnt={};rows.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);const diff=rows.filter(r=>r.st!='matched').length;
   const vis=MF=='diff'?rows.filter(r=>r.st!='matched'):rows;
@@ -725,20 +809,20 @@ function drawCorrections(){
   const credits=S(['unrecorded_credit']),debits=S(['unrecorded_debit','dishonour']);
   let err=0;F.filter(f=>f.type=='mismatch').forEach(f=>{const c=cbm[f.cb_id],p=pbm[f.pb_id];if(c&&p)err+=c.type=='receipt'?p.amount-c.amount:c.amount-p.amount});
   let dup=0;F.filter(f=>f.type=='duplicate').forEach(f=>{const c=cbm[f.cb_id];if(c)dup+=c.type=='payment'?c.amount:-c.amount});
-  const amended=cb+credits-debits+err+dup,pOut=S(['pending_payment']),pIn=S(['pending_receipt']),toPb=amended+pOut-pIn,tie=Math.abs(toPb-pb)<.01;
+  const amended=cb+credits-debits+err+dup,pOut=S(['pending_payment']),pIn=S(['pending_receipt']),bErr=S(['bank_error']),toPb=amended+pOut-pIn-bErr,tie=Math.abs(toPb-pb)<.01;
   const L=(lab,v,sign)=>Math.abs(v)<.005?'':`<tr><td>${lab}</td><td class="n">${sign}${inr(Math.abs(v),2)}</td></tr>`;
-  const banner=APPLIED?`<div class="done-banner"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>${APPLIED.n} corrections posted to the cash book. Match rate ${APPLIED.from}% → ${APPLIED.to}%. Only timing differences remain.<span class="sp"></span><button onclick="undoApply()">Undo</button></div>`:'';
+  const banner=APPLIED?`<div class="done-banner"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>${APPLIED.n} corrections posted to the cash book. Match rate ${APPLIED.from}% → ${APPLIED.to}%. Only timing differences${REC.findings.some(f=>f.type=='bank_error')?' and the bank error':''} remain.<span class="sp"></span><button onclick="undoApply()">Undo</button></div>`:'';
   $('#p-corrections').innerHTML=banner+(J.length?`<div class="apply"><div><b>${J.length} correction${J.length>1?'s':''} ready</b><br><span>The AI prepared the journal entries below. Post them and the cash book will agree with the bank.</span></div><span class="sp"></span><button class="primary lg" onclick="applyAll()">Apply all corrections</button></div>`:(APPLIED?'':'<div class="done-banner">No corrections needed. The cash book already agrees with the bank, apart from timing differences.</div>'))+`
   <div class="g2">
    <section class="card"><h2>Step 1 · Amended cash book</h2><p class="sub">Correct the cash book first, for items the bank knows about and you do not.</p>
-    <table class="brs" style="margin-top:10px"><tr class="tot"><td>Balance as per cash book (before correction)</td><td class="n">${inr(cb,2)}</td></tr>
+    <table class="brs" style="margin-top:10px"><tr class="tot"><td>Balance as per cash book (before correction)</td><td class="n">${odm(cb)}</td></tr>
     ${L('Add: Credits by bank not recorded (interest, direct deposits)',credits,'+ ')}${L('Less: Debits by bank not recorded (charges, ECS, dishonour)',debits,'− ')}${L('Add/(Less): Errors in amounts',err,err<0?'− ':'+ ')}${L('Add/(Less): Duplicate entries reversed',dup,dup<0?'− ':'+ ')}
-    <tr class="fin"><td>Amended cash book balance</td><td class="n">${inr(amended,2)}</td></tr></table></section>
+    <tr class="fin"><td>Amended cash book balance</td><td class="n">${odm(amended)}</td></tr></table></section>
    <section class="card"><h2>Step 2 · BRS from the amended balance</h2><p class="sub">What is left are only timing differences.</p>
-    <table class="brs" style="margin-top:10px"><tr class="tot"><td>Amended cash book balance</td><td class="n">${inr(amended,2)}</td></tr>
-    ${L('Add: Cheques issued but not yet presented',pOut,'+ ')}${L('Less: Cheques deposited but not yet cleared',pIn,'− ')}
-    <tr class="fin"><td>Balance as per passbook</td><td class="n">${inr(toPb,2)}</td></tr>
-    <tr><td>Passbook, actual</td><td class="n ${tie?'pos':'neg'}">${inr(pb,2)} ${tie?'✓':''}</td></tr></table></section></div>
+    <table class="brs" style="margin-top:10px"><tr class="tot"><td>Amended cash book balance</td><td class="n">${odm(amended)}</td></tr>
+    ${L('Add: Cheques issued but not yet presented',pOut,'+ ')}${L('Less: Cheques deposited but not yet cleared',pIn,'− ')}${L('Less: Cheque wrongly debited by bank (bank error)',bErr,'− ')}
+    <tr class="fin"><td>Balance as per passbook</td><td class="n">${odm(toPb)}</td></tr>
+    <tr><td>Passbook, actual</td><td class="n ${tie?'pos':'neg'}">${odm(pb)} ${tie?'✓':'✗'}</td></tr></table></section></div>
   <section class="card" style="margin-top:18px"><h2>Journal entries prepared by the AI</h2><p class="sub">Rectification entries in the standard format.</p>
    ${J.length?`<table class="jr" style="margin-top:10px"><thead><tr><th style="width:96px">Date</th><th>Particulars</th><th style="text-align:right">Dr ₹</th><th style="text-align:right">Cr ₹</th></tr></thead><tbody>
    ${J.map(j=>`<tr class="first"><td>${j.date.split('-').reverse().join('/')}</td><td>${esc(j.dr)} <span class="hint">… Dr</span></td><td class="n">${inr(j.amt,2)}</td><td></td></tr><tr><td></td><td class="to">To ${esc(j.cr)}</td><td></td><td class="n">${inr(j.amt,2)}</td></tr><tr><td></td><td class="nar" colspan="3">(${esc(j.nar)})</td></tr>`).join('')}
@@ -751,7 +835,7 @@ async function undoApply(){if(!SNAP)return;await post('/api/import/cashbook',{ro
 async function rebuild(){REC=await api('/api/reconcile');const live=await api('/api/state');ST={...ST,cashbook:live.cashbook,passbook:live.passbook};
   const att=REC.stats.attention;$('#bd').textContent=att;$('#bd').style.display=att?'':'none';
   $('#pbadge').innerHTML=`<span class="badge ${REC.brs.tied?'ok':'no'}">${REC.brs.tied?'Reconciled':'Unexplained '+inr(Math.abs(REC.brs.unexplained),2)}</span>`;
-  drawOverview();drawMatching();drawStatement();drawCorrections();drawEntriesShell();drawInsights()}
+  drawOverview();drawMatching();drawStatement();drawCorrections();drawEntriesShell();drawInsights();addWarn()}
 
 /* ---------- present mode (for the exhibition stand) ---------- */
 const TEAM=['Aarav Sharma','Shaurya Vardhan','Anuj Kumar Tiwari','Aniket Bhala'];

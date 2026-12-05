@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BRS Agent – Bank Reconciliation Made Simple</title>
+<title>Application of Artificial Intelligence in Accounting | DPS Doranda, Ranchi</title>
 <style>
 :root{--bg:#f5f6ff;--card:#fff;--ink:#1b1f3b;--mute:#6b7194;--line:#e6e8f5;--brand:#5b5bf0;--brand2:#7c5cff;--soft:#eef0ff;
 --good:#16a34a;--goodbg:#e8f8ee;--warn:#d97706;--warnbg:#fff4de;--bad:#e11d48;--badbg:#ffe9ee;--info:#2563eb;--infobg:#e7f0ff;
@@ -187,12 +187,24 @@ dialog label{display:block;font-size:12px;color:var(--mute);margin:11px 0 3px;fo
 .chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:13.5px}.chk .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
 .chk .ok{background:var(--goodbg);color:var(--good)}.chk .wn{background:var(--warnbg);color:var(--warn)}.chk .bd{background:var(--badbg);color:var(--bad)}
 .hist{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}.hist div{flex:1;text-align:center;font-size:11px;color:var(--mute)}.hist i{display:block;border-radius:8px 8px 0 0;background:linear-gradient(#7c7cf8,#5b5bf0);margin-bottom:4px}
+
+.event{background:linear-gradient(120deg,#0f1233,#23206b 55%,#3b2a8f);color:#fff;text-align:center;padding:16px 20px 14px;border-bottom:1px solid #ffffff22}
+.event .kick{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#b9bcff;font-weight:700}
+.event h1{margin:4px 0 8px;font-size:clamp(20px,3.4vw,34px);line-height:1.15;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#d9d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.event .meta{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:#d7d9ff}
+.event .meta b{color:#fff}.event .nm{color:#fff;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:99px;padding:3px 12px}
+@media print{.event{-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
 
 <div id="wiz"></div>
 
+<div class="event" id="event">
+  <div class="kick">Exhibition organised by DPS Doranda, Ranchi</div>
+  <h1>Application of Artificial Intelligence in Accounting</h1>
+  <div class="meta"><span>Team</span><span class="nm">Aarav Sharma</span><span class="nm">Shaurya Vardhan</span><span class="nm">Anuj Kumar</span></div>
+</div>
 <div class="top">
   <div class="logo"><i>⚖</i><div>BRS Agent<div class="co" id="co"></div></div></div>
   <div class="sp"></div>
@@ -760,6 +772,7 @@ function drawWiz(){
   const st=W.step,w=$('#wiz');let body='';
   const prog=st>0?`<div class="prog">${STEPS.slice(1).map((n,i)=>`<div class="dot ${i<st?'done':''}"><i></i></div>`).join('')}<span class="lbl">Step ${st} of ${STEPS.length-1} · ${STEPS[st]}</span></div>`:'';
   if(st==0)body=`<div class="welcome"><div style="font-size:54px">⚖️</div><h1>Let's reconcile your books</h1>
+    <div class="note" style="margin-top:-4px">Demo: bank reconciliation with an AI agent</div>
     <div class="sub">Answer a few quick questions and I'll compare your <b>cash book</b> with your <b>bank passbook</b>, find the differences, and explain each one in plain English.</div>
     <div class="pair"><div class="bx">📒 Cash book<small>what you wrote</small></div><div class="eq">⇄</div><div class="bx">🏦 Passbook<small>what the bank recorded</small></div></div>
     <button class="primary big" onclick="W.step=1;drawWiz()">Let's start →</button><div class="note" style="margin-top:14px">Takes about a minute · nothing is saved outside this session</div></div>`;

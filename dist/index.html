@@ -751,10 +751,12 @@ const ready=fetch('/api/ai/status').then(r=>r.ok?r.json():{}).then(j=>{AI=!!j.ai
 window.api=async function(url,opt={}){await ready;const p=new URL(url,'http://x').pathname,m=(opt.method||'GET').toUpperCase();let body={};try{body=JSON.parse(opt.body||'{}')}catch(e){}
   if(p=='/api/state'){const s=await base(url,opt);s.ai=AI;s.llm=AI;return s}
   if(AI&&p=='/api/ai/map'){return post('/api/ai/map',body)}
+  if(AI&&p=='/api/ai/review'){return post('/api/ai/review',body)}
   if(AI&&p=='/api/chat'&&m=='POST'){try{const ctx=await base('/api/_context'),r=await post('/api/ai/chat',{message:body.message,ctx});if(r.answer)return{answer:r.answer,mode:'ai'}}catch(e){}return base(url,opt)}
   if(AI&&p=='/api/import/cashbook'&&Array.isArray(body.rows)){try{const need=(await base('/api/_needcat',{method:'POST',body:JSON.stringify({rows:body.rows})})).items;
       if(need.length){const g=(await post('/api/ai/categorize',{items:need})).map||{};let n=0;body.rows.forEach(r=>{if(g[r.particulars]&&need.includes(r.particulars)){r.category=g[r.particulars];n++}});
         const out=await base(url,{...opt,body:JSON.stringify(body)});out.ai_categorized=n;return out}}catch(e){}return base(url,{...opt,body:JSON.stringify(body)})}
+  if(p=='/api/ai/review')return{ok:false,reason:'AI not connected'};
   if(p=='/api/ai/map')return{ok:false,reason:'AI is not set up on this deployment (add DEPLOY_API_KEY)'};
   return base(url,opt)}})();
 </script>
@@ -951,20 +953,25 @@ function tbParse(grid,kind){
       for(const s of sides){const part=r[s.p]||'',amt=tnum(r[s.a]);if(!part||!(amt>0))continue;const date=dt(r[s.d],s);
         if(/balance\s*b\.?\s*\/?\s*[df]\b|opening/i.test(part)){res.opening=s.type=='receipt'?amt:-amt;continue}
         if(/balance\s*c\.?\s*\/?\s*[df]\b|closing/i.test(part)){res.closing=s.type=='payment'?amt:-amt;continue}
-        res.rows.push({date,particulars:part.replace(/^(to|by)\s+/i,''),ref:tref(part),type:s.type,amount:amt})}}
+        res.rows.push({date,particulars:part.replace(/^(to|by)\s+/i,''),ref:tref(part),type:s.type,amount:amt,_raw:part})}}
     res.layout='two-sided cash book (Dr receipts / Cr payments)'}
   else{
     const f=re=>h.findIndex(c=>re.test(c)),d=f(/^date$/i),p=f(/particular|narration|details|description/i),w=f(/withdraw|debit|\bdr\b/i),dp=f(/deposit|credit|\bcr\b/i),b=f(/balance/i),S={m:month0,last:mk(year,month0,1)};
     for(let i=H+1;i<end;i++){const r=R[i],part=r[p]||'',wv=tnum(r[w]),dv=tnum(r[dp]),bv=b>=0?tnum(r[b]):NaN;
       if(!r[d]&&!(wv>0)&&!(dv>0))continue;if(/^(grand\s+)?total|^balance as per|^closing/i.test(part)||(!r[d]&&!part))continue;const date=dt(r[d],S);
-      if(/opening|balance\s*b\.?\s*\/?\s*[df]/i.test(part)||(!(wv>0)&&!(dv>0)&&!isNaN(bv)&&!res.rows.length)){res.opening=/overdraft|\bod\b|dr\.?$/i.test(part+' '+r[b])&&bv>0?-bv:bv;continue}
+      if(/opening|balance\s*b\.?\s*\/?\s*[df]/i.test(part)||(!(wv>0)&&!(dv>0)&&!isNaN(bv)&&!res.rows.length)){res.opening=isNaN(bv)?null:/overdraft|\bod\b|dr\.?$/i.test(part+' '+r[b])&&bv>0?-bv:bv;continue}
       if(!(wv>0)&&!(dv>0))continue;
-      res.rows.push({date,description:part.replace(/^(to|by)\s+/i,''),ref:tref(part),type:dv>0?'deposit':'withdrawal',amount:dv>0?dv:wv});if(!isNaN(bv))res.closing=bv}
+      res.rows.push({date,description:part.replace(/^(to|by)\s+/i,''),ref:tref(part),type:dv>0?'deposit':'withdrawal',amount:dv>0?dv:wv,_raw:part});if(!isNaN(bv))res.closing=bv}
     res.layout='pass book table (Withdrawals / Deposits / Balance)'}
   if(res.rows.length<2)return null;
   const net=res.rows.reduce((s,x)=>s+((x.type=='receipt'||x.type=='deposit')?x.amount:-x.amount),0);res.computed=(res.opening||0)+net;
   res.checks=res.closing==null?null:Math.abs(res.computed-res.closing)<.01;return res}
 const TBLAB={cashbook:'cash book',passbook:'passbook'};
+let READ={};
+function bizName(grid){const lines=grid.slice(0,6).map(r=>r.filter(Boolean).join(' '));
+  for(const l of lines){let m=l.match(/account\s*(?:holder|name)\s*:?\s*([^·|,]+)/i);if(m)return m[1].trim()}
+  for(const l of lines){const m=l.match(/^(?:pair|question|q)\s*\w+\s*[:.-]\s*(.+?)(\s*\(.*)?$/i);if(m)return m[1].trim()}
+  return ''}
 
 /* ---------- step indicator, upload boxes ---------- */
 function setStep(n){$$('#steps .s').forEach(s=>{const k=+s.dataset.s;s.classList.toggle('on',k==n);s.classList.toggle('done',k<n)})}
@@ -999,6 +1006,9 @@ async function ingest(kind){
     await stage('read_'+kind,'ok',`${file.name} (${G.src}): ${tb.rows.length} entries found`);
     await stage('ai_'+kind,'run');
     const msg=`Recognised a textbook ${tb.layout} · ${tb.rows.length} entries · opening balance ${tb.opening==null?'not shown':inr(tb.opening)}${tb.opening<0?' (overdraft)':''}`;
+    const toby={ok:0,bad:0},inT=kind=='cashbook'?'receipt':'deposit',inPre=kind=='cashbook'?/^to\s/i:/^by\s/i,outPre=kind=='cashbook'?/^by\s/i:/^to\s/i;
+    tb.rows.forEach(x=>{const t=x._raw||'';if(inPre.test(t))(x.type==inT?toby.ok++:toby.bad++);else if(outPre.test(t))(x.type!=inT?toby.ok++:toby.bad++)});
+    READ[kind]={toby,file:file.name,src:G.src,layout:tb.layout,entries:tb.rows.length,opening:tb.opening,closing_shown:tb.closing,entries_add_up:tb.checks,name:bizName(all),sameFile:!FILES[kind]||FILES.cashbook===FILES.passbook,question:all.some(r=>r.some(c=>/balance as per (cash|pass)/i.test(c)))&&tb.rows.length<3};
     const r=await post('/api/import/'+kind,{rows:tb.rows});
     await post('/api/settings',{[kind=='cashbook'?'cb_open':'pb_open']:tb.opening||0});
     const chk=tb.checks===false?` · WARNING: the entries add up to ${inr(tb.computed)} but the book shows ${inr(tb.closing)}. Check the file.`:tb.checks?` · closing balance ${inr(tb.closing)} verified ✓`:'';
@@ -1016,6 +1026,7 @@ async function ingest(kind){
   const m=I.map,H=I.headers||[],nmOf=j=>H[j]||('Column '+(j+1));
   const chips=[['Date',m.date],['Description',m.text],['Reference',m.ref],['Money in',m.inCol],['Money out',m.outCol],['Amount',m.amount],['Type',m.type],['Balance',m.bal]].filter(c=>c[1]>=0).map(c=>[c[0],nmOf(c[1])]);
   const msg=I.aiState=='done'?`AI recognised the columns · ${I.ok.length} entries understood`:I.aiState=='fail'?`AI unavailable (${I.aiWhy||'no reason given'}); built-in reader used · ${I.ok.length} entries understood`:`Built-in reader used (no AI key on this server) · ${I.ok.length} entries understood`;
+  READ[kind]={file:file.name,src:G.src,layout:'columns recognised'+(I.aiState=='done'?' by AI':''),entries:I.ok.length,opening:I.opening,closing_shown:null,entries_add_up:null,name:bizName(all),question:all.some(r=>r.some(c=>/balance as per (cash|pass)/i.test(c)))&&I.ok.length<8};
   const r=await post('/api/import/'+kind,{rows:I.ok.map(x=>x.rec)});
   if(I.opening!==null)await post('/api/settings',{[kind=='cashbook'?'cb_open':'pb_open']:I.opening});
   await stage('ai_'+kind,I.aiState=='done'?(extra.length?'warn':'ok'):'warn',msg+(extra.length?' · '+extra.join(' · '):''),chips);
@@ -1046,21 +1057,24 @@ async function run(){
   if(RUNNING)return;RUNNING=true;DONE=false;APPLIED=null;SNAP=null;MF='all';stopPresent();refreshGo();$('#home').style.display='none';$('#app').style.display='grid';document.body.classList.remove('home');lock(true);T0=Date.now();$('#log').innerHTML='';$('#bd').style.display='none';
   $('#pbadge').innerHTML='<span class="chip off"><span class="dot"></span>AI working</span>';$('#sco').textContent=CTX.name||'Your books';$('#crumb').textContent=(CTX.name||'Your books')+' · reconciliation';
   $('#wt').textContent='AI working in background';$('#ws').textContent='Reading, recognising and matching your books.';go('activity');
-  SG=[{id:'read_cashbook',label:'Reading the cash book'},{id:'ai_cashbook',label:'Recognising cash book columns',ai:true},{id:'read_passbook',label:'Reading the passbook'},{id:'ai_passbook',label:'Recognising passbook columns',ai:true},{id:'cat',label:'Categorising unclear cash book entries',ai:true},{id:'match',label:'Matching every entry between the two books',ai:true},{id:'explain',label:'Writing the explanation',ai:true}];
-  SG.forEach(s=>s.state='wait');drawStages();log('Session started. AI is '+(ST.ai?'connected.':'not connected, built-in reader will be used.'),'hd');
+  SG=[{id:'read_cashbook',label:'Reading the cash book'},{id:'ai_cashbook',label:'Recognising cash book columns',ai:true},{id:'read_passbook',label:'Reading the passbook'},{id:'ai_passbook',label:'Recognising passbook columns',ai:true},{id:'cat',label:'Categorising unclear cash book entries',ai:true},{id:'think',label:'Thinking: do both books make sense?',ai:true},{id:'match',label:'Matching every entry between the two books',ai:true},{id:'verify',label:'Double-checking the result',ai:true},{id:'explain',label:'Writing the explanation',ai:true}];
+  SG.forEach(s=>s.state='wait');drawStages();READ={};log('Session started. AI is '+(ST.ai?'connected.':'not connected, built-in reader will be used.'),'hd');
   try{
     ST=await api('/api/state');await post('/api/reset');
     const a=await ingest('cashbook'),cat=a.ai_categorized||0;await ingest('passbook');
     await stage('cat','run');await stage('cat',ST.ai?'ok':'warn',ST.ai?(cat?`AI placed ${cat} entries into the right category`:'All entries were already clear'):'Built-in categories used (no AI key on this server)');
+    await think();
     await stage('match','run');REC=await api('/api/reconcile');if(REC.empty)throw new Error('There is nothing to reconcile.');
-    const s=REC.stats;await stage('match','ok',`${s.matched} of ${s.cb_count} cash book entries matched · ${s.attention} need attention · ${s.timing} timing differences`);
+    await stage('match','ok',`${REC.stats.matched} of ${REC.stats.cb_count} cash book entries paired`);
+    await verify();
+    const s=REC.stats;await stage('verify',REC.brs.tied&&s.match_rate>=50?'ok':'warn',REC.brs.tied&&s.match_rate>=50?`Statement ties to the rupee · ${s.attention} need attention · ${s.timing} timing differences`:REC.brs.tied?`Ties, but only ${s.match_rate}% of entries pair up. Shown with a warning.`:`Statement does not tie (${inr(Math.abs(REC.brs.unexplained),2)} unexplained). Shown with a warning.`);
     await stage('explain','run');let say='',mode='rules';
     try{const r=await post('/api/chat',{message:'Explain this bank reconciliation to a school student in 5 short bullet points: why the two balances differ, which items matter most, and what to fix first. Use the exact figures.'});say=r.answer||'';mode=r.mode}catch(e){}
     await stage('explain',mode=='ai'?'ok':'warn',mode=='ai'?'Explanation written by the AI from your figures':'AI not connected, so the built-in explanation is shown');
     const live=await api('/api/state');ST={...ST,cashbook:live.cashbook,passbook:live.passbook,cb_open:live.cb_open,pb_open:live.pb_open};
     log('Done. Preparing your windows: Overview, Statement, Entries, Insights, Ask AI.','hd');$('#wt').textContent='AI finished';$('#ws').textContent='Your reconciliation is ready. Use the menu on the left to explore it.';$('#pg').style.width='100%';
     T1=Date.now();buildAll(say,mode);DONE=true;lock(false);await sleep(500);go('overview')
-  }catch(e){const r_=SG.find(x=>x.state=='run');if(r_){r_.state='fail';r_.detail=e.message;drawStages()}log('× '+e.message,'er');$('#wt').textContent='Something went wrong';$('#ws').textContent=e.message;toast(e.message,6000);$('#pbadge').innerHTML='<span class="badge no">Stopped</span>'}
+  }catch(e){const r_=SG.find(x=>x.state=='run');if(r_){r_.state='fail';r_.detail=e.message;drawStages()}if(!e.shown)log('× '+e.message,'er');$('#wt').textContent='Something went wrong';$('#ws').textContent=e.message;toast(e.message,6000);$('#pbadge').innerHTML='<span class="badge no">Stopped</span>'}
   RUNNING=false;refreshGo()}
 
 /* ---------- helpers ---------- */
@@ -1188,6 +1202,55 @@ function drawInsights(){
   <div class="g2" style="margin-top:18px"><section class="card"><h2>How long the bank takes to clear</h2><p class="sub">Days between writing a cheque in the cash book and seeing it in the passbook.</p>${lags.length?`<div class="hist">${lagB.map(([n,c])=>`<div><i style="height:${Math.max(3,c/mL*110)}px"></i><b style="color:var(--ink)">${c}</b><br>${n}</div>`).join('')}</div>`:'<p class="hint">Needs reference numbers in both books.</p>'}</section>
     <section class="card"><h2>Data health</h2><div style="margin-top:6px">${chk.map(([s,t,d])=>`<div class="chk"><span class="d ${s}">${s=='ok'?'✓':s=='wn'?'!':'×'}</span><div><b>${t}</b><br><span class="hint">${d}</span></div></div>`).join('')}</div></section></div>`}
 
+
+
+/* ---------- thinking before matching, double-checking after ---------- */
+const think_=(t,c='')=>log('  · '+t,c);
+async function think(){
+  await stage('think','run');const C=READ.cashbook||{},P=READ.passbook||{},st=await api('/api/state'),issues=[],warns=[];
+  const range=a=>a.length?[a.reduce((x,y)=>x<y?x:y),a.reduce((x,y)=>x>y?x:y)]:null,cr=range(st.cashbook.map(e=>e.date)),pr=range(st.passbook.map(e=>e.date));
+  think_(`Cash book: ${C.entries} entries, ${C.layout||'?'}${C.opening!=null?`, opening ${odm(C.opening,0)}`:''}.`);
+  think_(`Pass book: ${P.entries} entries, ${P.layout||'?'}${P.opening!=null?`, opening ${odm(P.opening,0)}`:''}.`);
+  if(C.question||P.question)issues.push('One file looks like a question or answer sheet ("Balance as per …"), not a book with entries.');
+  if(C.entries_add_up===false)warns.push('The cash book entries do not add up to the closing balance written in it.');else if(C.entries_add_up)think_('Cash book entries add up to its closing balance ✓','ok');
+  if(P.entries_add_up===false)warns.push('The pass book entries do not add up to its last balance.');else if(P.entries_add_up)think_('Pass book entries add up to its last balance ✓','ok');
+  const nm=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+  if(C.name&&P.name){if(nm(C.name)==nm(P.name)||nm(C.name).includes(nm(P.name))||nm(P.name).includes(nm(C.name)))think_(`Both books belong to ${C.name} ✓`,'ok');else issues.push(`The cash book is for "${C.name}" but the pass book is for "${P.name}". These are different businesses.`)}
+  if(cr&&pr){if(cr[1]<pr[0]||pr[1]<cr[0])issues.push(`The books cover different periods (cash book ${cr[0]} to ${cr[1]}, pass book ${pr[0]} to ${pr[1]}).`);else think_(`Both books cover the same period (${pr[0]} to ${pr[1]}) ✓`,'ok')}
+  if(C.opening==null)warns.push('No opening balance found in the cash book.');if(P.opening==null)warns.push('No opening balance found in the pass book.');
+  if(C.opening!=null&&P.opening!=null){if(Math.abs(C.opening-P.opening)<.01)think_('Opening balances agree, so every difference belongs to this month ✓','ok');else warns.push(`Opening balances differ (${odm(C.opening,0)} vs ${odm(P.opening,0)}); some differences may come from last month.`)}
+  [['cashbook','receipt'],['passbook','deposit']].forEach(([kind,inT])=>{const R_=READ[kind];if(!R_||!R_.toby)return;const{ok,bad}=R_.toby;if(ok+bad<3)return;
+    if(bad>ok)warns.push(`In the ${kind=='cashbook'?'cash book':'pass book'}, ${bad} of ${ok+bad} entries break the To/By rule (${kind=='cashbook'?'"To" = receipt, "By" = payment':'"By" = deposit, "To" = withdrawal'}). The columns may be swapped.`);
+    else think_(`${kind=='cashbook'?'Cash book':'Pass book'} follows the To/By rule (${ok} of ${ok+bad} entries) ✓`,'ok')});
+  if(st.cashbook.length&&st.passbook.length){const r=st.cashbook.length/st.passbook.length;if(r>4||r<.25)warns.push('One book has far more entries than the other.')}
+  let ai=null;
+  if(ST.ai){think_('Asking the AI to review both books…');
+    try{const sample=(a,k)=>a.slice(0,8).map(e=>`${e.date} ${e.type} ${e[k]} ${e.amount}`);
+      const r=await post('/api/ai/review',{summary:{cash_book:{...C,period:cr,sample:sample(st.cashbook,'particulars')},pass_book:{...P,period:pr,sample:sample(st.passbook,'description')},program_checks:{issues,warnings:warns}}});
+      if(r&&r.ok){ai=r;r.thoughts.forEach(t=>log('  AI: '+t));r.issues.forEach(t=>warns.includes(t)||issues.includes(t)||warns.push(t))}else think_('AI review not available: '+((r&&r.reason)||'no answer'),'wn')}catch(e){think_('AI review not available','wn')}}
+  warns.forEach(w=>think_('! '+w,'wn'));issues.slice(1).forEach(w=>think_('× '+w,'er'));
+  if(issues.length||(ai&&ai.verdict=='stop')){const why=issues[0]||(ai.issues[0]||'The AI found that these books cannot be reconciled.');await stage('think','fail',why);const er=new Error(why+' Upload the matching cash book and pass book.');er.shown=true;throw er}
+  await stage('think',warns.length?'warn':'ok',warns.length?`Books read, with ${warns.length} point${warns.length>1?'s':''} to watch (see log)`:`Both books read correctly and belong together${ai?' (confirmed by AI)':''}`)}
+
+async function verify(){
+  await stage('verify','run');const good=r=>r.brs.tied&&r.stats.match_rate>=50,score=r=>(good(r)?2000:0)+r.stats.match_rate-(r.brs.tied?0:Math.min(500,Math.abs(r.brs.unexplained)/1000));
+  if(good(REC)){think_(`Balance as per pass book, computed from the cash book, equals the actual balance, and ${REC.stats.match_rate}% of entries pair up ✓`,'ok');return}
+  think_(REC.brs.tied?`The statement ties, but only ${REC.stats.match_rate}% of entries pair up. That is suspicious. Trying other readings of the files…`:`First reading leaves ${inr(Math.abs(REC.brs.unexplained),2)} unexplained. Trying other readings of the files…`,'wn');
+  const st=await api('/api/state'),flipC={receipt:'payment',payment:'receipt'},flipP={deposit:'withdrawal',withdrawal:'deposit'};
+  const strip=(a)=>a.map(({id,...r})=>r);
+  const base={cb:strip(st.cashbook),pb:strip(st.passbook),co:st.cb_open,po:st.pb_open},best={rec:REC,label:'original',v:base};
+  const fc=v=>v.cb.map(r=>({...r,type:flipC[r.type]})),fp=v=>v.pb.map(r=>({...r,type:flipP[r.type]}));
+  const tries=[['deposits and withdrawals swapped in the pass book',v=>({...v,pb:fp(v)})],
+    ['receipts and payments swapped in the cash book',v=>({...v,cb:fc(v)})],
+    ['receipts and payments swapped in the cash book (opening balance on the other side)',v=>({...v,cb:fc(v),co:-v.co})],
+    ['deposits and withdrawals swapped in the pass book (opening overdraft)',v=>({...v,pb:fp(v),po:-v.po})],
+    ...((READ.passbook||{}).opening==null?[['the pass book opening balance taken from the cash book',v=>({...v,po:v.co})]]:[]),
+    ...((READ.cashbook||{}).opening==null?[['the cash book opening balance taken from the pass book',v=>({...v,co:v.po})]]:[])];
+  const load=async v=>{await post('/api/import/cashbook',{rows:v.cb});await post('/api/import/passbook',{rows:v.pb});await post('/api/settings',{cb_open:v.co,pb_open:v.po});return api('/api/reconcile')};
+  for(const[label,f] of tries){const v=f(base),r=await load(v);think_(`Reading with ${label}: ${r.stats.match_rate}% paired, ${r.brs.tied?'ties ✓':inr(Math.abs(r.brs.unexplained),2)+' unexplained'}`,good(r)?'ok':'');
+    if(score(r)>score(best.rec)+5){Object.assign(best,{rec:r,label,v});if(good(r))break}}
+  if(best.label=='original'){REC=await load(base);think_('No other reading works better. Keeping the first reading and showing a warning.','wn')}
+  else{REC=await load(best.v);think_(`Using the reading with ${best.label}: ${REC.stats.match_rate}% of entries now pair up.`,'ok')}}
 
 /* ---------- safety net: never present an untied result as correct ---------- */
 function addWarn(){const R=REC,bad=!R.brs.tied,low=R.stats.match_rate<40;if(!bad&&!low)return;

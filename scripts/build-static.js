@@ -15,10 +15,12 @@ const ready=fetch('/api/ai/status').then(r=>r.ok?r.json():{}).then(j=>{AI=!!j.ai
 window.api=async function(url,opt={}){await ready;const p=new URL(url,'http://x').pathname,m=(opt.method||'GET').toUpperCase();let body={};try{body=JSON.parse(opt.body||'{}')}catch(e){}
   if(p=='/api/state'){const s=await base(url,opt);s.ai=AI;s.llm=AI;return s}
   if(AI&&p=='/api/ai/map'){return post('/api/ai/map',body)}
+  if(AI&&p=='/api/ai/review'){return post('/api/ai/review',body)}
   if(AI&&p=='/api/chat'&&m=='POST'){try{const ctx=await base('/api/_context'),r=await post('/api/ai/chat',{message:body.message,ctx});if(r.answer)return{answer:r.answer,mode:'ai'}}catch(e){}return base(url,opt)}
   if(AI&&p=='/api/import/cashbook'&&Array.isArray(body.rows)){try{const need=(await base('/api/_needcat',{method:'POST',body:JSON.stringify({rows:body.rows})})).items;
       if(need.length){const g=(await post('/api/ai/categorize',{items:need})).map||{};let n=0;body.rows.forEach(r=>{if(g[r.particulars]&&need.includes(r.particulars)){r.category=g[r.particulars];n++}});
         const out=await base(url,{...opt,body:JSON.stringify(body)});out.ai_categorized=n;return out}}catch(e){}return base(url,{...opt,body:JSON.stringify(body)})}
+  if(p=='/api/ai/review')return{ok:false,reason:'AI not connected'};
   if(p=='/api/ai/map')return{ok:false,reason:'AI is not set up on this deployment (add DEPLOY_API_KEY)'};
   return base(url,opt)}})();
 </script>

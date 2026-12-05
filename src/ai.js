@@ -123,4 +123,17 @@ async function chat(q, ctx) {
     `DATA:\n${JSON.stringify(ctx)}\n\nQUESTION: ${q}`, { maxTokens: 600 });
 }
 
-module.exports = { enabled, providerName, call, mapColumns, categorize, chat, state };
+const REVIEW_SYSTEM = `You are a careful Indian accountant checking two books BEFORE a bank reconciliation is prepared.
+You get a JSON summary of what a program read from the cash book (bank column) and the bank pass book: business names found in the files, layout, number of entries, opening and closing balances, whether the entries add up to the closing balance, date range, cheque numbers, totals and a sample of entries.
+Think step by step about whether the program read the books correctly and whether a reconciliation makes sense. Check: are both books for the same business and period? do the entries add up? are receipts and payments (deposits and withdrawals) on the right side? does anything look like a question paper or answer sheet instead of a book? is the opening balance sensible (an overdraft is a negative balance)?
+Reply ONLY with JSON: {"verdict":"ok"|"warn"|"stop","thoughts":["short sentence", ...max 5],"issues":["short sentence", ...]}.
+Use "stop" only when a reconciliation would be meaningless (for example two different businesses). Use simple English a school student understands.`;
+
+async function reviewBooks(summary) {
+  const j = await callJson(REVIEW_SYSTEM, JSON.stringify(summary).slice(0, 12000), { maxTokens: 600 });
+  if (!j || !j.verdict) return null;
+  const arr = x => (Array.isArray(x) ? x : []).map(String).filter(Boolean).slice(0, 6);
+  return { verdict: ['ok', 'warn', 'stop'].includes(j.verdict) ? j.verdict : 'warn', thoughts: arr(j.thoughts), issues: arr(j.issues) };
+}
+
+module.exports = { enabled, providerName, call, mapColumns, categorize, chat, reviewBooks, state };

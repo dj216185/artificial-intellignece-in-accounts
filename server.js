@@ -55,6 +55,12 @@ async function route(req, res, url) {
     return send(res, 200, { ok: !!t, enabled: ai.enabled(), provider: ai.providerName(), reply: (t || '').trim(), model: ai.state.model, error: ai.state.lastError });
   }
   const body = method === 'GET' || method === 'DELETE' ? {} : await readBody(req);
+  if (p === '/api/ai/review' && method === 'POST') {
+    if (!ai.enabled()) return send(res, 200, { ok: false, reason: 'AI not connected' });
+    ai.state.lastError = '';
+    const r = await ai.reviewBooks(body.summary || {});
+    return send(res, 200, r ? { ok: true, ...r } : { ok: false, reason: ai.state.lastError || 'No usable answer' });
+  }
   if (p === '/api/ai/map' && method === 'POST') {
     if (!ai.enabled()) return send(res, 200, { ok: false, reason: 'No AI key found (set DEPLOY_API_KEY in .env and restart)' });
     ai.state.lastError = '';

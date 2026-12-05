@@ -3,5 +3,10 @@
   "buildCommand": "node scripts/build-static.js --vercel",
   "outputDirectory": "dist",
   "installCommand": "pnpm install",
-  "functions": { "api/**/*.js": { "maxDuration": 60 } }
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60
+    }
+  },
+  "framework": null
 }

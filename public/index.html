@@ -177,6 +177,16 @@ dialog label{display:block;font-size:12px;color:var(--mute);margin:11px 0 3px;fo
 .mapgrid label{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:3px}.mapgrid select{width:100%}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pill2{background:var(--soft);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
 .pill2.ok{background:var(--goodbg);color:var(--good)}.pill2.warn{background:var(--warnbg);color:var(--warn)}.pill2.bad{background:var(--badbg);color:var(--bad)}
+
+.ins-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi2 small{color:var(--mute);font-weight:700;font-size:12px}.kpi2 b{display:block;font-size:22px;margin-top:2px}.kpi2 span{font-size:12px;color:var(--mute)}
+.hbar{display:grid;grid-template-columns:120px 1fr 86px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.hbar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.hbar .tr{background:var(--soft);border-radius:99px;height:12px;overflow:hidden}.hbar .tr i{display:block;height:100%;border-radius:99px}.hbar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.heat{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}.heat div{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:10px;color:#fff;font-weight:700}
+.hl{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:var(--soft);margin:8px 0;align-items:flex-start}.hl .e{font-size:20px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:13.5px}.chk .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.chk .ok{background:var(--goodbg);color:var(--good)}.chk .wn{background:var(--warnbg);color:var(--warn)}.chk .bd{background:var(--badbg);color:var(--bad)}
+.hist{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}.hist div{flex:1;text-align:center;font-size:11px;color:var(--mute)}.hist i{display:block;border-radius:8px 8px 0 0;background:linear-gradient(#7c7cf8,#5b5bf0);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -193,7 +203,7 @@ dialog label{display:block;font-size:12px;color:var(--mute);margin:11px 0 3px;fo
   <button onclick="startOver()">↺ Start over</button>
 </div>
 <nav id="nav">
-  <a data-t="dash" class="on">🏠 Overview</a><a data-t="recon">⚖️ Reconcile</a><a data-t="records">📒 Entries</a>
+  <a data-t="dash" class="on">🏠 Overview</a><a data-t="recon">⚖️ Reconcile</a><a data-t="records">📒 Entries</a><a data-t="insights">🔍 Insights</a>
   <a data-t="proj">🔮 Forecast</a><a data-t="chat">💬 Ask AI</a><a data-t="lab">🧪 Lab</a>
 </nav>
 <main>
@@ -220,6 +230,7 @@ dialog label{display:block;font-size:12px;color:var(--mute);margin:11px 0 3px;fo
     </div>
     <div class="scroll"><table id="rtable"></table></div>
   </section>
+  <section class="tab" id="t-insights"></section>
   <section class="tab" id="t-proj"></section>
   <section class="tab" id="t-lab"></section>
   <section class="tab" id="t-chat">
@@ -255,7 +266,7 @@ const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){toast('⚠ '+e.me
 
 /* ---------- tabs & chrome ---------- */
 function show(t){$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));$$('.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));
-  if(t=='dash')drawDash();if(t=='proj')drawProj()}
+  if(t=='dash')drawDash();if(t=='proj')drawProj();if(t=='insights')drawIns()}
 $$('nav a').forEach(a=>a.onclick=()=>{endSpot();show(a.dataset.t)});
 function chrome(){
   $('#co').textContent=ST.company||S().business||'Not set up yet';
@@ -266,8 +277,8 @@ function chrome(){
   $('#mode').textContent=ST.ai?'AI mode (DeepInfra)':ST.llm?'Claude mode':'offline mode'}
 async function refresh(){
   [ST,REC,MET,PRJ]=await Promise.all([api('/api/state'),api('/api/reconcile'),api('/api/metrics'),api(`/api/projection?months=${adj.h}&rev=${adj.rev}&exp=${adj.exp}`)]);
-  chrome();renderDash();renderRecon();renderRecords();renderProj();renderLab();
-  const on=$('nav a.on').dataset.t;if(on=='dash')drawDash();if(on=='proj')drawProj()}
+  chrome();renderDash();renderRecon();renderRecords();renderIns();renderProj();renderLab();
+  const on=$('nav a.on').dataset.t;if(on=='dash')drawDash();if(on=='proj')drawProj();if(on=='insights')drawIns()}
 const refreshG=guard(refresh);
 const setTruth=guard(async t=>{await post('/api/settings',{truth:t});await refresh();
   toast(t=='passbook'?'🏦 Passbook is now the ground truth: fixes go to your cash book':'📒 Cash book is now the ground truth: differences become questions for the bank')});
@@ -592,8 +603,116 @@ function drawImp(){
    <div class="row" style="justify-content:flex-end;margin-top:12px"><button onclick="$('#imp').close()">Cancel</button><button class="primary big" ${ok?'':'disabled'} onclick="confirmImport()">Import ${ok} rows</button></div>`}
 const confirmImport=guard(async()=>{const I=IMP,r=await post(`/api/import/${I.kind}`,{rows:I.ok.map(x=>x.rec)});
   if(I.useOpening&&I.opening!==null)await post('/api/settings',{[I.kind=='cashbook'?'cb_open':'pb_open']:I.opening});
-  $('#imp').close();await refresh();setKind(I.kind);if($('#wiz').classList.contains('on'))drawWiz();
+  $('#imp').close();await refresh();setKind(I.kind);if($('#wiz').classList.contains('on'))drawWiz();else show('insights');
   toast(`✅ Imported ${r.imported} ${I.kind=='cashbook'?'cash book':'passbook'} rows`+(r.ai_categorized?`, AI categorised ${r.ai_categorized}`:'')+(I.opening!==null&&I.useOpening?' and set the opening balance':''))});
+
+/* ---------- INSIGHTS (what is in the uploaded books) ---------- */
+let INS=null;
+const sumA=a=>a.reduce((s,x)=>s+x,0),isInE=e=>e.type=='receipt'||e.type=='deposit';
+const nrm=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(CHEQUE|CHQ|CHK|NO)+/,'').replace(/^0+/,'');
+const partyOf=t=>{t=String(t||'');const m=t.match(/\s[-–]\s(.+)$/);let n=m?m[1]:t;n=n.replace(/^(neft|upi|imps|rtgs)[\s\/-]*(cr|dr)?[\s\/-]*/i,'').trim();return n.slice(0,30)||'Unknown'};
+const dayNum=s=>Date.parse(s+'T00:00:00Z')/864e5;
+const med=a=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+function buildIns(){
+  const cb=ST.cashbook||[],pb=ST.passbook||[];if(!cb.length&&!pb.length)return null;
+  const book=rows=>{const i=rows.filter(isInE),o=rows.filter(e=>!isInE(e)),ds=rows.map(e=>e.date).sort();
+    return{n:rows.length,tin:sumA(i.map(e=>e.amount)),tout:sumA(o.map(e=>e.amount)),nin:i.length,nout:o.length,d0:ds[0],d1:ds[ds.length-1],big:[...rows].sort((a,b)=>b.amount-a.amount)[0]}};
+  const B={cb:book(cb),pb:book(pb)};
+  // months
+  const mk=s=>s.slice(0,7),months=[...new Set([...cb,...pb].map(e=>mk(e.date)))].sort();
+  const per=(rows,inn)=>months.map(m=>sumA(rows.filter(e=>mk(e.date)==m&&isInE(e)==inn).map(e=>e.amount)));
+  const cbIn=per(cb,true),cbOut=per(cb,false),pbIn=per(pb,true),pbOut=per(pb,false);
+  let bal=+ST.pb_open||0;const pbBal=months.map((m,i)=>(bal+=pbIn[i]-pbOut[i]));
+  const yrs=new Set(months.map(m=>m.slice(0,4))).size>1,lbl=months.map(m=>MN2[+m.slice(5)-1]+(yrs?" '"+m.slice(2,4):''));
+  // where money goes / comes from
+  const grp=(rows,keyf)=>{const m={};rows.forEach(e=>{const k=keyf(e);m[k]=(m[k]||0)+e.amount});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const catOut=grp(cb.filter(e=>!isInE(e)),e=>e.category||'Uncategorised'),catIn=grp(cb.filter(isInE),e=>e.category||'Uncategorised');
+  const payers=grp(cb.filter(isInE),e=>partyOf(e.particulars)),payees=grp(cb.filter(e=>!isInE(e)),e=>partyOf(e.particulars));
+  // rhythm
+  const wd=[0,0,0,0,0,0,0],dm=Array(31).fill(0);cb.filter(e=>!isInE(e)).forEach(e=>{const d=new Date(e.date+'T00:00:00Z');wd[d.getUTCDay()]+=e.amount;dm[d.getUTCDate()-1]+=e.amount});
+  // clearing lag (same ref + direction + amount)
+  const used=new Set(),lags=[];
+  cb.forEach(c=>{const r=nrm(c.ref);if(!r)return;const p=pb.find(x=>!used.has(x.id)&&nrm(x.ref)==r&&isInE(x)==isInE(c)&&Math.abs(x.amount-c.amount)<.01);if(p){used.add(p.id);lags.push(dayNum(p.date)-dayNum(c.date))}});
+  // unusual
+  const byCat={};cb.filter(e=>!isInE(e)).forEach(e=>(byCat[e.category||'x']=byCat[e.category||'x']||[]).push(e.amount));
+  const unusual=cb.filter(e=>{const a=byCat[e.category||'x'];return !isInE(e)&&a&&a.length>=4&&e.amount>=3*med(a)&&e.amount>=20000}).sort((a,b)=>b.amount-a.amount).slice(0,5);
+  const dupKey=e=>[e.date,e.amount,e.type,String(e.particulars||e.description).toLowerCase()].join('|'),seen={};let dups=0;
+  [...cb,...pb].forEach(e=>{const k=(e.particulars!==undefined?'c':'p')+dupKey(e);if(seen[k])dups++;seen[k]=1});
+  const fees=pb.filter(e=>!isInE(e)&&/charge|sms|fee|penal|min.*bal|gst|folio|amc/i.test(e.description||''));
+  // recurring
+  const rg={};cb.forEach(e=>{const k=(isInE(e)?'in|':'out|')+String(e.particulars||'').toLowerCase().replace(/[0-9]+/g,'').replace(/\s+/g,' ').trim().slice(0,28);(rg[k]=rg[k]||[]).push(e)});
+  const recur=Object.entries(rg).map(([k,a])=>{const ms=new Set(a.map(e=>mk(e.date))),am=a.map(e=>e.amount),avg=sumA(am)/am.length;
+    const sd=Math.sqrt(sumA(am.map(x=>(x-avg)**2))/am.length),ds=a.map(e=>e.date).sort(),gaps=ds.slice(1).map((d,i)=>dayNum(d)-dayNum(ds[i]));
+    return{name:a[0].particulars,in:k.startsWith('in'),n:a.length,months:ms.size,avg,cv:avg?sd/avg:1,last:ds[ds.length-1],gap:med(gaps)}}).filter(r=>r.n>=3&&r.months>=3&&r.cv<.12&&r.gap>=20&&r.gap<=40).sort((a,b)=>b.avg-a.avg).slice(0,6);
+  // data health
+  const refPct=x=>x.length?x.filter(e=>String(e.ref||'').trim()).length/x.length*100:100,catPct=cb.length?cb.filter(e=>e.category&&!/^other /i.test(e.category)).length/cb.length*100:100;
+  const ov=(B.cb.d0&&B.pb.d0)?Math.max(0,Math.min(dayNum(B.cb.d1),dayNum(B.pb.d1))-Math.max(dayNum(B.cb.d0),dayNum(B.pb.d0))):0,span=Math.max(1,Math.max(dayNum(B.cb.d1||B.pb.d1),dayNum(B.pb.d1||B.cb.d1))-Math.min(dayNum(B.cb.d0||B.pb.d0),dayNum(B.pb.d0||B.cb.d0))),ovPct=ov/span*100;
+  const mr=REC&&REC.stats?REC.stats.match_rate:null;
+  const checks=[
+    [refPct([...cb,...pb])>=80?'ok':refPct([...cb,...pb])>=50?'wn':'bd',`Cheque / reference numbers present on ${Math.round(refPct([...cb,...pb]))}% of rows`,'Reference numbers are the strongest way to match entries.'],
+    [catPct>=85?'ok':catPct>=60?'wn':'bd',`${Math.round(catPct)}% of cash book rows have a clear category`,'Categories drive the profit and spending charts.'],
+    [!cb.length||!pb.length?'bd':ovPct>=80?'ok':ovPct>=40?'wn':'bd',cb.length&&pb.length?`The two books cover the same dates for ${Math.round(ovPct)}% of the period`:'Only one book is loaded',cb.length&&pb.length?'Reconciliation works best when both cover the same months.':'Upload the other book to reconcile.'],
+    [dups==0?'ok':'wn',dups?`${dups} possible duplicate row${dups>1?'s':''}`:'No duplicate rows found','Same date, amount and narration twice in one book.'],
+    [(+ST.cb_open||+ST.pb_open)?'ok':'wn',(+ST.cb_open||+ST.pb_open)?'Opening balances are set':'Opening balances are zero','Needed so the closing balances can tie out.']];
+  if(mr!=null)checks.push([mr>=90?'ok':mr>=70?'wn':'bd',`${mr}% of entries matched automatically`,'The lower this is, the more cleaning your books need.']);
+  const score=Math.round(sumA(checks.map(c=>c[0]=='ok'?100:c[0]=='wn'?60:20))/checks.length);
+  // headlines
+  const hl=[],cOut=sumA(catOut.map(x=>x[1]));
+  if(catOut.length)hl.push(['💸',`<b>${esc(catOut[0][0])}</b> is your biggest spend: ${inr(catOut[0][1])}, ${Math.round(catOut[0][1]/(cOut||1)*100)}% of everything paid out.`]);
+  if(payers.length>1){const t=sumA(payers.map(x=>x[1])),s=payers[0][1]/t*100;hl.push([s>=35?'⚠️':'🤝',`<b>${esc(payers[0][0])}</b> brings in ${Math.round(s)}% of your receipts${s>=35?'. That is a lot riding on one customer.':'.'}`])}
+  if(lags.length)hl.push(['⏱️',`Cheques take about <b>${Math.round(med(lags))} day${Math.round(med(lags))==1?'':'s'}</b> to show in the bank (longest ${Math.max(...lags)} days). Entries inside that window are timing, not mistakes.`]);
+  if(fees.length)hl.push(['🏦',`The bank charged you <b>${inr(sumA(fees.map(e=>e.amount)))}</b> in ${fees.length} fee entr${fees.length>1?'ies':'y'}. Check each one is recorded in your cash book.`]);
+  if(recur.length)hl.push(['🔁',`<b>${recur.length}</b> regular monthly item${recur.length>1?'s':''} found (like ${esc(recur[0].name)}). They make your forecast more reliable.`]);
+  if(unusual.length)hl.push(['🔎',`<b>${unusual.length}</b> payment${unusual.length>1?'s':''} look unusually large for their category. Worth a second look.`]);
+  if(REC&&REC.stats&&REC.stats.attention)hl.push(['⚖️',`<b>${REC.stats.attention}</b> item${REC.stats.attention>1?'s':''} need attention in Reconcile.`]);
+  return{B,months,lbl,cbIn,cbOut,pbIn,pbOut,pbBal,catOut,catIn,payers,payees,wd,dm,lags,unusual,dups,fees,recur,checks,score,hl,cOut}}
+const MN2=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],PAL=['#5b5bf0','#f59e0b','#16a34a','#ef4444','#06b6d4','#a855f7','#98a2b3'];
+const hbars=(list,max,col,n=6)=>list.slice(0,n).map(([k,v],i)=>`<div class="hbar"><span class="nm" title="${esc(k)}">${esc(k)}</span><span class="tr"><i style="width:${Math.max(3,v/(max||1)*100)}%;background:${col||PAL[i%PAL.length]}"></i></span><span class="v">${inr(v)}</span></div>`).join('')||'<p class="note">Nothing to show yet.</p>';
+function donut(list,total){let off=0;const top=list.slice(0,5),rest=sumA(list.slice(5).map(x=>x[1])),all=rest>0?[...top,['Others',rest]]:top,C=2*Math.PI*46;
+  const seg=all.map(([k,v],i)=>{const len=v/(total||1)*C,s=`<circle cx="60" cy="60" r="46" fill="none" stroke="${PAL[i%PAL.length]}" stroke-width="18" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len;return s}).join('');
+  return`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 120 120" width="150" height="150">${seg}<text x="60" y="58" text-anchor="middle" font-size="9" fill="#6b7194">paid out</text><text x="60" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#171a3f">${compact(total)}</text></svg>
+  <div>${all.map(([k,v],i)=>`<div style="font-size:13px;margin:3px 0"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${PAL[i%PAL.length]};margin-right:6px"></i>${esc(k)} <b>${Math.round(v/(total||1)*100)}%</b></div>`).join('')}</div></div>`}
+function renderIns(){
+  const el=$('#t-insights');INS=buildIns();if(!INS){el.innerHTML=emptyCard();return}
+  const I=INS,sc=I.score,scc=sc>=80?'#16a34a':sc>=60?'#f59e0b':'#ef4444',C=2*Math.PI*52;
+  const book=(nm,b,ic)=>b.n?`<div class="kpi2"><small>${ic} ${nm}</small><b>${b.n} rows</b><span>${b.d0} → ${b.d1}<br>In ${inr(b.tin)} · Out ${inr(b.tout)}<br>Biggest: ${inr(b.big.amount)} (${esc(partyOf(b.big.particulars||b.big.description))})</span></div>`:`<div class="kpi2"><small>${ic} ${nm}</small><b>Not loaded</b><span>Upload it in Entries</span></div>`;
+  const maxWd=Math.max(...I.wd,1),maxDm=Math.max(...I.dm,1),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const lagB=[['Same day',l=>l<=0],['1 day',l=>l==1],['2 days',l=>l==2],['3-4',l=>l>=3&&l<=4],['5-7',l=>l>=5&&l<=7],['8-14',l=>l>=8&&l<=14],['15+',l=>l>=15]].map(([n,f])=>[n,I.lags.filter(f).length]),maxL=Math.max(...lagB.map(x=>x[1]),1);
+  el.innerHTML=`
+  <div class="card" style="margin-bottom:16px;background:linear-gradient(120deg,#eef0ff,#f7efff)"><div class="row" style="gap:18px;align-items:center">
+    <svg viewBox="0 0 120 120" width="120" height="120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e1e4f5" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="${scc}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${sc/100*C} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="28" font-weight="800" fill="#171a3f">${sc}</text></svg>
+    <div style="flex:1;min-width:240px"><h2 style="margin:0">What your books are telling you</h2><p class="note" style="margin:4px 0 8px">Data quality score ${sc}/100. Everything below is worked out from the files you uploaded.</p>
+    ${I.hl.map(([e,t])=>`<div class="hl"><span class="e">${e}</span><div>${t}</div></div>`).join('')}</div></div></div>
+  <div class="ins-top">${book('Cash book',I.B.cb,'📒')}${book('Passbook',I.B.pb,'🏦')}
+    <div class="kpi2"><small>⏱️ Typical clearing time</small><b>${I.lags.length?Math.round(med(I.lags))+' days':'n/a'}</b><span>${I.lags.length?`${I.lags.length} cheques matched by number`:'needs cheque numbers in both books'}</span></div>
+    <div class="kpi2"><small>🏦 Bank fees</small><b>${inr(sumA(I.fees.map(e=>e.amount)))}</b><span>${I.fees.length} entries in the passbook</span></div></div>
+  <div class="grid two">
+    <div class="card"><h3>📅 Cash book: money in vs out</h3>${legend([['#5b5bf0','Received'],['#f59e0b','Paid'],['#16a34a','Net']])}<canvas id="c-ins1"></canvas></div>
+    <div class="card"><h3>🏦 Bank balance over time</h3><p class="note" style="margin:0">Opening balance plus every deposit and withdrawal in the passbook.</p><canvas id="c-ins2"></canvas></div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>🍩 Where the money goes</h3>${I.catOut.length?donut(I.catOut,I.cOut):'<p class="note">Upload a cash book with categories.</p>'}</div>
+    <div class="card"><h3>🧑‍💼 Who pays you (top customers)</h3>${hbars(I.payers,I.payers[0]&&I.payers[0][1],'#5b5bf0',6)}<h3 style="margin-top:16px">🏪 Who you pay most</h3>${hbars(I.payees,I.payees[0]&&I.payees[0][1],'#f59e0b',5)}</div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>🗓️ When money leaves</h3><p class="note" style="margin:0 0 8px">Each square is a day of the month. Darker means more paid out on that day (salary and rent days stand out).</p>
+      <div class="heat">${I.dm.map((v,i)=>`<div title="Day ${i+1}: ${inr(v)}" style="background:rgba(91,91,240,${(.12+.88*v/maxDm).toFixed(2)})">${i+1}</div>`).join('')}</div>
+      <h3 style="margin-top:16px">By day of the week</h3>${hbars(I.wd.map((v,i)=>[dn[i],v]),maxWd,'#7c7cf8',7)}</div>
+    <div class="card"><h3>⏱️ How long the bank takes to clear</h3><p class="note" style="margin:0">Days between writing a cheque in your cash book and seeing it in the passbook.</p>
+      ${I.lags.length?`<div class="hist">${lagB.map(([n,c])=>`<div><i style="height:${Math.max(3,c/maxL*100)}px"></i><b style="color:var(--ink)">${c}</b><br>${n}</div>`).join('')}</div>`:'<p class="note" style="margin-top:12px">I need cheque / reference numbers in both books to measure this.</p>'}</div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>🔁 Regular monthly items</h3>${I.recur.length?I.recur.map(r=>`<div class="hbar" style="grid-template-columns:1fr 90px"><span><b>${esc(r.name)}</b><br><small class="note">${r.n} times, about every ${Math.round(r.gap)} days, last ${r.last}</small></span><span class="v ${r.in?'pos':'neg'}">${r.in?'+':'-'}${inr(r.avg)}</span></div>`).join(''):'<p class="note">No monthly pattern found yet. Rent, salaries and loan payments show up here when they repeat.</p>'}</div>
+    <div class="card"><h3>🔎 Worth a second look</h3>${I.unusual.length?I.unusual.map(e=>`<div class="hl"><span class="e">💸</span><div><b>${inr(e.amount)}</b> on ${e.date}: ${esc(e.particulars)}<br><small class="note">Much larger than the usual ${esc(e.category||'')} payment</small></div></div>`).join(''):'<p class="note">No payment stands out as unusually large.</p>'}
+      ${I.dups?`<div class="hl"><span class="e">🧾</span><div><b>${I.dups}</b> possible duplicate row${I.dups>1?'s':''}: same date, amount and narration.</div></div>`:''}
+      ${I.fees.length?`<div class="hl"><span class="e">🏦</span><div>Bank fees to confirm are in your cash book:<br>${I.fees.slice(0,3).map(e=>`<small class="note">${e.date} · ${esc(e.description)} · ${inr(e.amount)}</small>`).join('<br>')}</div></div>`:''}</div></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h3>✅ Data health checklist</h3>${I.checks.map(([s,t,d])=>`<div class="chk"><span class="d ${s}">${s=='ok'?'✓':s=='wn'?'!':'✕'}</span><div><b>${t}</b><br><small class="note">${d}</small></div></div>`).join('')}</div>
+    <div class="card"><h3>✨ Plain-English summary</h3><p class="note" style="margin:0 0 10px">Ask the assistant to explain these numbers like a friendly accountant.</p><button class="primary" onclick="askInsAI()">Explain my books</button><div id="ins-ai" style="margin-top:12px;line-height:1.55"></div></div></div>`;
+  }
+function drawIns(){if(!INS)return;const I=INS,a=$('#c-ins1'),b=$('#c-ins2');
+  if(a)chart(a,I.lbl,[{color:'#5b5bf0',data:I.cbIn},{color:'#f59e0b',data:I.cbOut}],[{color:'#16a34a',data:I.cbIn.map((v,i)=>v-I.cbOut[i])}]);
+  if(b)chart(b,I.lbl.map((l,i)=>I.lbl.length>7&&i%2?'':l),[],[{color:'#5b5bf0',data:I.pbBal}])}
+const askInsAI=guard(async()=>{const box=$('#ins-ai');box.innerHTML='<span class="note">Thinking…</span>';
+  const r=await post('/api/chat',{message:'Explain my cash book and passbook in plain English: the 5 most important things, what looks risky, and what I should do next.'});
+  box.innerHTML=esc(r.answer).replace(/\n/g,'<br>')+(r.mode=='ai'?'':'<p class="note" style="margin-top:8px">Built-in answer. Add a DeepInfra key for a richer explanation.</p>')});
 
 /* ---------- LAB (experiment playground) ---------- */
 const LAB={months:12,base:950000,growth:1.7,seed:11,flags:{dishonour:1,duplicate:1,transposition:1,bank_items:1,direct_deposit:1,stale:1,in_transit:1}};

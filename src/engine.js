@@ -165,7 +165,7 @@ function reconcile(){
   const rec={empty:!cb.length&&!pb.length,truth,period_end:periodEnd,cb_balance:cbBal,pb_balance:pbBal,
     brs:{start_label:startLabel,start,end_label:endLabel,actual,computed:r2(computed),lines:L.map(([label,a,sign,n,why])=>({label,amount:r2(a),sign,n,why})),
       unexplained:unexpl,tied:Math.abs(unexpl)<.01,corrected_cb:r2(cbBal+unrIn-unrOut+errNet+dupNet)},
-    stats,findings,cb_status:cbS,pb_status:pbS};
+    stats,findings,cb_status:cbS,pb_status:pbS,links:pairs.map(x=>[x.cb.id,x.pb.id,x.kind])};
   rec.agent_summary=summary(rec);return rec}
 function summary(rec){
   if(rec.empty)return['No data loaded yet.'];const s=rec.stats,out=[],tr=rec.truth=='cashbook'?'cash book':'passbook';

@@ -184,6 +184,38 @@ svg.ch text{font:11px Inter,system-ui,sans-serif;fill:#64748b}svg.ch.w text{font
 .m{max-width:82%;padding:10px 14px;border-radius:14px;line-height:1.6}.m.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}.m.a{align-self:flex-start;background:#f1f5f9;border-bottom-left-radius:4px}.m p{margin:0 0 6px}.m p:last-child{margin:0}
 .sug{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}.sug button{font-size:13px;padding:6px 12px;border-radius:99px;color:var(--acc);border-color:#c8d6fb;background:var(--acc-bg)}
 .cin{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line)}.cin input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+
+/* matching */
+.mt{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;table-layout:fixed}.mt col.cd{width:52px}.mt col.ca{width:96px}.mt col.cm{width:132px}
+.mt th{position:sticky;top:0;background:#f8fafc;text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:9px 10px;border-bottom:1px solid var(--line);z-index:1}
+.mt td{padding:8px 10px;border-bottom:1px solid #eef2f6;vertical-align:middle}
+.mt td.a{text-align:right;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt td.d{color:var(--mute);white-space:nowrap;font-size:12.5px}
+.mt td.p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt td.mid{text-align:center;background:#fbfcfe;border-left:1px solid #eef2f6;border-right:1px solid #eef2f6}
+.mt tr:hover td{background:#f5f8ff}.mt tr:hover td.mid{background:#eef3ff}
+.mt td.e{color:#cbd5e1;text-align:center}
+.lk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.lk.matched{background:var(--pos-bg);color:var(--pos)}.lk.mismatch{background:var(--neg-bg);color:var(--neg)}.lk.duplicate{background:#f1ebfe;color:#6d28d9}.lk.timing{background:var(--sky-bg);color:var(--sky)}.lk.unrecorded{background:var(--amb-bg);color:var(--amb)}
+.mtbox{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.mt tr.anim{animation:up .4s both}
+/* journal */
+table.jr{width:100%;border-collapse:collapse;font-size:14px}
+.jr th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:8px 10px;border-bottom:1.5px solid #cbd5e1}
+.jr td{padding:5px 10px;vertical-align:top}.jr td.n{text-align:right;font-variant-numeric:tabular-nums;width:110px;white-space:nowrap}
+.jr tr.first td{padding-top:12px;border-top:1px solid #eef2f6}.jr .to{padding-left:34px}.jr .nar{color:var(--mute);font-style:italic;font-size:13px;padding-left:34px}
+.jr tr.first:first-child td{border-top:0}
+.apply{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#0b1f3a,#12335c);color:#fff;border-radius:14px;padding:16px 20px;margin-bottom:18px}
+.apply b{font-size:16px}.apply span{color:#b8c6dc;font-size:13.5px}
+.apply button.primary{background:var(--gold);border-color:var(--gold);color:#0b1f3a;font-weight:800}.apply button.primary:hover{background:#dcb43a}
+.apply button.ghost{background:#ffffff14;border-color:#ffffff30;color:#fff}
+.done-banner{background:var(--pos-bg);border:1px solid #9fd3bb;color:#065f46;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:600;display:flex;gap:10px;align-items:center}
+/* present mode */
+#cap{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0b1f3aee;color:#fff;border-radius:14px;padding:14px 20px 12px;max-width:640px;width:calc(100% - 40px);z-index:20;display:none;box-shadow:0 18px 50px #0b1f3a66;border-top:3px solid var(--gold)}
+#cap b{display:block;font-size:16px;margin-bottom:2px}#cap span{color:#c9d6ea;font-size:14px}
+#cap .pbar{height:3px;background:#ffffff22;border-radius:9px;margin-top:10px;overflow:hidden}#cap .pbar i{display:block;height:100%;background:var(--gold);width:0}
+#cap .row2{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}#cap button{background:#ffffff14;border-color:#ffffff30;color:#fff;padding:5px 12px;font-size:13px}
+.kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid #ffffff40;border-radius:4px;padding:0 4px;margin-left:auto;color:#8ea3c4}
 @media print{.side,.mbar .noprint,.snav{display:none!important}.shell{display:block;border:0;box-shadow:none}.pane{display:none!important}body.ps #p-statement{display:block!important}body.ps #home{display:none}}
 </style>
 </head>
@@ -216,7 +248,9 @@ svg.ch text{font:11px Inter,system-ui,sans-serif;fill:#64748b}svg.ch.w text{font
       <div class="sbrand"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg></i><div><b>BRS Agent</b><small id="sco">Reconciliation</small></div></div>
       <nav class="snav" id="snav">
         <button data-p="overview"><svg class="i" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/></svg>Overview</button>
+        <button data-p="matching"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h7M4 12h7M4 17h7M13 7h7M13 12h7M13 17h7"/></svg>Matching</button>
         <button data-p="statement"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/></svg>Statement</button>
+        <button data-p="corrections"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Corrections</button>
         <button data-p="entries"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Entries<span class="bd" id="bd" style="display:none"></span></button>
         <button data-p="insights"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
         <button data-p="ask"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask AI</button>
@@ -226,14 +260,16 @@ svg.ch text{font:11px Inter,system-ui,sans-serif;fill:#64748b}svg.ch.w text{font
       <div class="sfoot"><span class="chip off" id="aiPill2"><span class="dot"></span>AI</span><button onclick="newRec()">New reconciliation</button></div>
     </aside>
     <section class="main">
-      <div class="mbar"><div><div class="crumb" id="crumb">Reconciliation</div><h2 id="ptitle">Overview</h2></div><span class="sp"></span><span id="pbadge"></span><button class="noprint" onclick="printStatement()"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Print statement</button></div>
+      <div class="mbar"><div><div class="crumb" id="crumb">Reconciliation</div><h2 id="ptitle">Overview</h2></div><span class="sp"></span><span id="pbadge"></span><button class="noprint" id="presBtn" onclick="present()"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Present</button><button class="noprint" onclick="printStatement()"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Print statement</button></div>
       <div class="pane" id="p-activity">
         <div class="head"><div><h2 id="wt">AI working in background</h2><p class="sub" id="ws">Reading, recognising and matching your books.</p></div></div>
         <div class="bar"><i id="pg"></i></div>
         <div class="work"><div class="tl" id="stages"></div><div class="log" id="log" aria-live="polite"></div></div>
       </div>
       <div class="pane" id="p-overview"></div>
+      <div class="pane" id="p-matching"></div>
       <div class="pane" id="p-statement"></div>
+      <div class="pane" id="p-corrections"></div>
       <div class="pane" id="p-entries"></div>
       <div class="pane" id="p-insights"></div>
       <div class="pane" id="p-ask"></div>
@@ -242,6 +278,7 @@ svg.ch text{font:11px Inter,system-ui,sans-serif;fill:#64748b}svg.ch.w text{font
   <div class="foot">Files are read in this browser session only and are not stored.</div>
 </main>
 <div id="toast"></div>
+<div id="cap" role="status"><b id="capT"></b><span id="capS"></span><div class="pbar"><i id="capP"></i></div><div class="row2"><button onclick="presStep(-1)">Back</button><button onclick="presStep(1)">Next</button><button onclick="stopPresent()">Stop</button></div></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -440,17 +477,17 @@ function runSet(id){const s=(window.SETS||[]).find(x=>x.id==id);if(!s||RUNNING)r
   setFile('cashbook',new File([s.cashbook],id+'_cashbook.csv',{type:'text/csv'}));setFile('passbook',new File([s.passbook],id+'_passbook.csv',{type:'text/csv'}));CTX={name:s.title};run()}
 
 /* ---------- app shell ---------- */
-const TITLES={overview:'Overview',statement:'Bank Reconciliation Statement',entries:'Entries behind the numbers',insights:'Insights',ask:'Ask AI',activity:'AI activity'};
+const TITLES={matching:'How the AI paired the entries',corrections:'Corrections and journal entries',overview:'Overview',statement:'Bank Reconciliation Statement',entries:'Entries behind the numbers',insights:'Insights',ask:'Ask AI',activity:'AI activity'};
 function go(p){$$('#snav button[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p==p));$$('.pane').forEach(e=>e.classList.toggle('on',e.id=='p-'+p));$('#ptitle').textContent=TITLES[p];
   if(p=='insights'&&DONE)requestAnimationFrame(()=>$$('#p-insights [data-w]').forEach(i=>i.style.width=i.dataset.w+'%'));if(p=='overview'&&DONE)requestAnimationFrame(animFx);window.scrollTo({top:$('#wrap').offsetTop-8,behavior:'smooth'})}
 $$('#snav button[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
 function lock(on){$$('#snav button[data-p]').forEach(b=>{if(b.dataset.p!='activity')b.disabled=on})}
-function newRec(){DONE=false;RUNNING=false;clearFile('cashbook');clearFile('passbook');CTX={name:''};$('#app').style.display='none';$('#home').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+function newRec(){stopPresent();DONE=false;RUNNING=false;clearFile('cashbook');clearFile('passbook');CTX={name:''};$('#app').style.display='none';$('#home').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
 function printStatement(){if(!DONE){toast('Prepare a reconciliation first.');return}go('statement');document.body.classList.add('ps');setTimeout(()=>window.print(),200)}
 window.addEventListener('afterprint',()=>document.body.classList.remove('ps'));
 
 async function run(){
-  if(RUNNING)return;RUNNING=true;DONE=false;refreshGo();$('#home').style.display='none';$('#app').style.display='grid';lock(true);T0=Date.now();$('#log').innerHTML='';$('#bd').style.display='none';
+  if(RUNNING)return;RUNNING=true;DONE=false;APPLIED=null;SNAP=null;MF='all';stopPresent();refreshGo();$('#home').style.display='none';$('#app').style.display='grid';lock(true);T0=Date.now();$('#log').innerHTML='';$('#bd').style.display='none';
   $('#pbadge').innerHTML='<span class="chip off"><span class="dot"></span>AI working</span>';$('#sco').textContent=CTX.name||'Your books';$('#crumb').textContent=(CTX.name||'Your books')+' · reconciliation';
   $('#wt').textContent='AI working in background';$('#ws').textContent='Reading, recognising and matching your books.';go('activity');
   SG=[{id:'read_cashbook',label:'Reading the cash book'},{id:'ai_cashbook',label:'Recognising cash book columns',ai:true},{id:'read_passbook',label:'Reading the passbook'},{id:'ai_passbook',label:'Recognising passbook columns',ai:true},{id:'cat',label:'Categorising unclear cash book entries',ai:true},{id:'match',label:'Matching every entry between the two books',ai:true},{id:'explain',label:'Writing the explanation',ai:true}];
@@ -493,14 +530,15 @@ let SAY='',MODE='rules';
 function buildAll(say,mode){SAY=say;MODE=mode;FIL={tab:'all',q:'',sort:'sev',line:-1};const R=REC,b=R.brs,att=R.stats.attention;
   $('#pbadge').innerHTML=`<span class="badge ${b.tied?'ok':'no'}">${b.tied?'Reconciled':'Unexplained '+inr(Math.abs(b.unexplained),2)}</span>`;
   if(att){$('#bd').textContent=att;$('#bd').style.display=''}
-  drawOverview();drawStatement();drawEntriesShell();drawInsights();drawAsk()}
+  drawOverview();drawMatching();drawStatement();drawCorrections();drawEntriesShell();drawInsights();drawAsk()}
 
 function drawOverview(){
   const R=REC,b=R.brs,s=R.stats,tr=R.truth=='cashbook'?'cash book':'passbook',rows=b.lines.map((l,i)=>({...l,i})).filter(l=>Math.abs(l.amount)>=.005),mx=Math.max(1,...rows.map(l=>Math.abs(effect(l))));
   const gap=b.unexplained,tim=s.timing;
   const aiBox=MODE=='ai'?md(SAY):R.agent_summary.filter(x=>!/auto-fix|one click/i.test(x)).map(x=>`<p>• ${esc(x)}</p>`).join('');
   const rl=[['Matched',s.matched,'#0f766e'],['Amount errors',s.mismatched,'#b42318'],['Bank items not in cash book',s.unrecorded,'#b45309'],['Duplicates',s.duplicates,'#7c3aed'],['In transit',s.pending,'#0369a1']];
-  $('#p-overview').innerHTML=`<div class="kpis">
+  const cta=APPLIED?`<div class="done-banner">${APPLIED.n} corrections posted. Match rate ${APPLIED.from}% → ${APPLIED.to}%.</div>`:(s.fixable?`<div class="apply"><div><b>The AI has ${s.fixable} correction${s.fixable>1?'s':''} ready</b><br><span>Journal entries are prepared. Review them, then post with one click.</span></div><span class="sp"></span><button class="ghost" onclick="go('matching')">See matching</button><button class="primary" onclick="go('corrections')">Review corrections</button></div>`:'');
+  $('#p-overview').innerHTML=cta+`<div class="kpis">
     <div class="kpi" style="--k:#2456d6"><small>Entries matched</small><b id="k1">0%</b><span>${s.matched} of ${s.cb_count} cash book entries</span></div>
     <div class="kpi" style="--k:#b42318"><small>Need action</small><b id="k2">0</b><span>errors, duplicates, bank items</span></div>
     <div class="kpi" style="--k:#0369a1"><small>Timing differences</small><b id="k3">0</b><span>cheques still in transit</span></div>
@@ -592,6 +630,95 @@ function drawInsights(){
     <section class="card"><h2>Who pays you, who you pay</h2><p class="sub" style="margin-bottom:4px">Top customers</p>${hbars(payers,'#2456d6',5)}<p class="sub" style="margin:14px 0 4px">Top suppliers and payees</p>${hbars(payees,'#b45309',5)}</section></div>
   <div class="g2" style="margin-top:18px"><section class="card"><h2>How long the bank takes to clear</h2><p class="sub">Days between writing a cheque in the cash book and seeing it in the passbook.</p>${lags.length?`<div class="hist">${lagB.map(([n,c])=>`<div><i style="height:${Math.max(3,c/mL*110)}px"></i><b style="color:var(--ink)">${c}</b><br>${n}</div>`).join('')}</div>`:'<p class="hint">Needs reference numbers in both books.</p>'}</section>
     <section class="card"><h2>Data health</h2><div style="margin-top:6px">${chk.map(([s,t,d])=>`<div class="chk"><span class="d ${s}">${s=='ok'?'✓':s=='wn'?'!':'×'}</span><div><b>${t}</b><br><span class="hint">${d}</span></div></div>`).join('')}</div></section></div>`}
+
+
+/* ---------- matching: side-by-side ---------- */
+const STL={matched:'Matched',mismatch:'Amount differs',duplicate:'Duplicate',timing:'In transit',unrecorded:'Not in cash book'};
+let MF='all';
+function drawMatching(){
+  const R=REC,cbm=Object.fromEntries((ST.cashbook||[]).map(e=>[e.id,e])),pbm=Object.fromEntries((ST.passbook||[]).map(e=>[e.id,e]));
+  const rows=[],usedC=new Set(),usedP=new Set();
+  (R.links||[]).forEach(([c,p,k])=>{if(cbm[c]&&pbm[p]){rows.push({c:cbm[c],p:pbm[p],st:k=='mismatch'?'mismatch':'matched',how:k});usedC.add(c);usedP.add(p)}});
+  (ST.cashbook||[]).forEach(e=>{if(!usedC.has(e.id))rows.push({c:e,p:null,st:R.cb_status[e.id]||'timing'})});
+  (ST.passbook||[]).forEach(e=>{if(!usedP.has(e.id))rows.push({c:null,p:e,st:'unrecorded'})});
+  rows.sort((a,b)=>((a.c||a.p).date>(b.c||b.p).date?1:(a.c||a.p).date<(b.c||b.p).date?-1:0));
+  const cnt={};rows.forEach(r=>cnt[r.st]=(cnt[r.st]||0)+1);const diff=rows.filter(r=>r.st!='matched').length;
+  const vis=MF=='diff'?rows.filter(r=>r.st!='matched'):rows;
+  const HOW={exact:'same ref + amount',date:'same amount, near date',mismatch:'same ref, amount differs'};
+  const side=(e,cb)=>e?`<td class="d">${e.date.slice(8,10)}/${e.date.slice(5,7)}</td><td class="p" title="${esc(cb?e.particulars:e.description)}">${esc(cb?e.particulars:e.description)}</td><td class="a ${isInE(e)?'pos':''}">${isInE(e)?'+':'−'}${inr(e.amount)}</td>`:'<td class="e" colspan="3">—</td>';
+  $('#p-matching').innerHTML=`<section class="card"><div class="head" style="margin-bottom:6px"><div><h2>Cash book and passbook, side by side</h2><p class="sub">Every entry the AI paired, and every entry it could not pair. Hover a row to see why.</p></div><span class="sp"></span>
+    <div class="seg" id="mseg"><button data-m="all" class="${MF=='all'?'on':''}">All<b>${rows.length}</b></button><button data-m="diff" class="${MF=='diff'?'on':''}">Differences only<b>${diff}</b></button></div></div>
+    <div class="legend2" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px">${Object.keys(STL).filter(k=>cnt[k]).map(k=>`<span class="lk ${k}">${STL[k]} · ${cnt[k]}</span>`).join('')}</div>
+    <div class="mtbox"><table class="mt"><colgroup><col class="cd"><col><col class="ca"><col class="cm"><col class="cd"><col><col class="ca"></colgroup><thead><tr><th colspan="3">Cash book (your record)</th><th style="text-align:center">AI decision</th><th colspan="3">Passbook (bank's record)</th></tr></thead><tbody>
+    ${vis.map((r,i)=>`<tr class="anim" style="animation-delay:${Math.min(i,30)*18}ms" title="${r.how?esc(HOW[r.how]||''):esc(STL[r.st])}">${side(r.c,true)}<td class="mid"><span class="lk ${r.st}">${r.st=='matched'?'✓ ':r.st=='mismatch'?'≠ ':''}${STL[r.st]}</span></td>${side(r.p,false)}</tr>`).join('')}
+    </tbody></table></div></section>`;
+  $$('#mseg button').forEach(b=>b.onclick=()=>{MF=b.dataset.m;drawMatching()})}
+
+/* ---------- corrections: journal entries, amended cash book, apply ---------- */
+let SNAP=null,APPLIED=null;
+const acct=(cat,desc)=>{const d=String(desc||'').toLowerCase();if(/emi|loan/.test(d))return 'Loan A/c';if(/lic|insurance|premium/.test(d))return 'Insurance Premium A/c';if(/electric/.test(d))return 'Electricity A/c';
+  return({'Bank Charges':'Bank Charges A/c','Interest Income':'Interest A/c','Other Expense':'Sundry Expenses A/c','Other Income':'Sundry Income A/c','Insurance':'Insurance Premium A/c'})[cat]||cat+' A/c'};
+function journal(){const cbm=Object.fromEntries((ST.cashbook||[]).map(e=>[e.id,e])),pbm=Object.fromEntries((ST.passbook||[]).map(e=>[e.id,e])),J=[];
+  REC.findings.filter(f=>f.action&&f.action.kind!='flag_bank').forEach(f=>{const p=pbm[f.pb_id],c=cbm[f.cb_id];let dr,cr,amt=f.amount,nar;
+    if(f.type=='dishonour'){const who=partyOf(p.description).replace(/^chq returned unpaid\s*\S*\s*/i,'')||'Customer';dr=who+' A/c';cr='Bank A/c';nar=`Being cheque of ${who} returned dishonoured by the bank`}
+    else if(f.type=='unrecorded_debit'){dr=acct(f.action.category,p.description);cr='Bank A/c';nar=`Being ${p.description.toLowerCase()} debited by the bank, not recorded earlier`}
+    else if(f.type=='unrecorded_credit'){const cat=f.action.category;cr=cat=='Sales'?(partyOf(p.description).replace(/\s*\(direct deposit\)/i,'')+' A/c'):acct(cat,p.description);dr='Bank A/c';nar=cat=='Sales'?'Being amount deposited directly into the bank by the customer':`Being ${p.description.toLowerCase()} credited by the bank`}
+    else if(f.type=='mismatch'&&c&&p){const who=partyOf(c.particulars)+' A/c',more=p.amount>c.amount;amt=Math.abs(p.amount-c.amount);
+      if(c.type=='receipt'){dr=more?'Bank A/c':who;cr=more?who:'Bank A/c'}else{dr=more?who:'Bank A/c';cr=more?'Bank A/c':who}
+      nar=`Being error in recording ${inr(p.amount)} as ${inr(c.amount)} (ref ${c.ref||'-'}) now rectified`}
+    else if(f.type=='duplicate'&&c){const who=partyOf(c.particulars)+' A/c';if(c.type=='payment'){dr='Bank A/c';cr=who}else{dr=who;cr='Bank A/c'}nar='Being entry recorded twice in the cash book, now reversed'}
+    else return;
+    J.push({date:(p||c).date,dr,cr,amt,nar,f})});return J}
+function drawCorrections(){
+  const R=REC,J=journal(),cb=R.cb_balance,pb=R.pb_balance,F=R.findings;
+  const S=t=>sumA(F.filter(f=>t.includes(f.type)).map(f=>f.amount));
+  const cbm=Object.fromEntries((ST.cashbook||[]).map(e=>[e.id,e])),pbm=Object.fromEntries((ST.passbook||[]).map(e=>[e.id,e]));
+  const credits=S(['unrecorded_credit']),debits=S(['unrecorded_debit','dishonour']);
+  let err=0;F.filter(f=>f.type=='mismatch').forEach(f=>{const c=cbm[f.cb_id],p=pbm[f.pb_id];if(c&&p)err+=c.type=='receipt'?p.amount-c.amount:c.amount-p.amount});
+  let dup=0;F.filter(f=>f.type=='duplicate').forEach(f=>{const c=cbm[f.cb_id];if(c)dup+=c.type=='payment'?c.amount:-c.amount});
+  const amended=cb+credits-debits+err+dup,pOut=S(['pending_payment']),pIn=S(['pending_receipt']),toPb=amended+pOut-pIn,tie=Math.abs(toPb-pb)<.01;
+  const L=(lab,v,sign)=>Math.abs(v)<.005?'':`<tr><td>${lab}</td><td class="n">${sign}${inr(Math.abs(v),2)}</td></tr>`;
+  const banner=APPLIED?`<div class="done-banner"><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>${APPLIED.n} corrections posted to the cash book. Match rate ${APPLIED.from}% → ${APPLIED.to}%. Only timing differences remain.<span class="sp"></span><button onclick="undoApply()">Undo</button></div>`:'';
+  $('#p-corrections').innerHTML=banner+(J.length?`<div class="apply"><div><b>${J.length} correction${J.length>1?'s':''} ready</b><br><span>The AI prepared the journal entries below. Post them and the cash book will agree with the bank.</span></div><span class="sp"></span><button class="primary lg" onclick="applyAll()">Apply all corrections</button></div>`:(APPLIED?'':'<div class="done-banner">No corrections needed. The cash book already agrees with the bank, apart from timing differences.</div>'))+`
+  <div class="g2">
+   <section class="card"><h2>Step 1 · Amended cash book</h2><p class="sub">Correct the cash book first, for items the bank knows about and you do not.</p>
+    <table class="brs" style="margin-top:10px"><tr class="tot"><td>Balance as per cash book (before correction)</td><td class="n">${inr(cb,2)}</td></tr>
+    ${L('Add: Credits by bank not recorded (interest, direct deposits)',credits,'+ ')}${L('Less: Debits by bank not recorded (charges, ECS, dishonour)',debits,'− ')}${L('Add/(Less): Errors in amounts',err,err<0?'− ':'+ ')}${L('Add/(Less): Duplicate entries reversed',dup,dup<0?'− ':'+ ')}
+    <tr class="fin"><td>Amended cash book balance</td><td class="n">${inr(amended,2)}</td></tr></table></section>
+   <section class="card"><h2>Step 2 · BRS from the amended balance</h2><p class="sub">What is left are only timing differences.</p>
+    <table class="brs" style="margin-top:10px"><tr class="tot"><td>Amended cash book balance</td><td class="n">${inr(amended,2)}</td></tr>
+    ${L('Add: Cheques issued but not yet presented',pOut,'+ ')}${L('Less: Cheques deposited but not yet cleared',pIn,'− ')}
+    <tr class="fin"><td>Balance as per passbook</td><td class="n">${inr(toPb,2)}</td></tr>
+    <tr><td>Passbook, actual</td><td class="n ${tie?'pos':'neg'}">${inr(pb,2)} ${tie?'✓':''}</td></tr></table></section></div>
+  <section class="card" style="margin-top:18px"><h2>Journal entries prepared by the AI</h2><p class="sub">Rectification entries in the standard format.</p>
+   ${J.length?`<table class="jr" style="margin-top:10px"><thead><tr><th style="width:96px">Date</th><th>Particulars</th><th style="text-align:right">Dr ₹</th><th style="text-align:right">Cr ₹</th></tr></thead><tbody>
+   ${J.map(j=>`<tr class="first"><td>${j.date.split('-').reverse().join('/')}</td><td>${esc(j.dr)} <span class="hint">… Dr</span></td><td class="n">${inr(j.amt,2)}</td><td></td></tr><tr><td></td><td class="to">To ${esc(j.cr)}</td><td></td><td class="n">${inr(j.amt,2)}</td></tr><tr><td></td><td class="nar" colspan="3">(${esc(j.nar)})</td></tr>`).join('')}
+   </tbody></table>`:'<p class="hint" style="margin-top:8px">'+(APPLIED?'All corrections have been posted.':'Nothing to record.')+'</p>'}</section>`}
+async function applyAll(){const acts=REC.findings.filter(f=>f.action&&f.action.kind!='flag_bank').map(f=>f.action);if(!acts.length)return;
+  const before=REC.stats.match_rate;SNAP=(await api('/api/state')).cashbook;
+  await post('/api/apply',{actions:acts});await rebuild();
+  APPLIED={n:acts.length,from:before,to:REC.stats.match_rate};drawCorrections();drawOverview();toast(`${acts.length} corrections posted · match rate ${before}% → ${REC.stats.match_rate}%`)}
+async function undoApply(){if(!SNAP)return;await post('/api/import/cashbook',{rows:SNAP.map(({id,...r})=>r)});SNAP=null;APPLIED=null;await rebuild();toast('Corrections undone')}
+async function rebuild(){REC=await api('/api/reconcile');const live=await api('/api/state');ST={...ST,cashbook:live.cashbook,passbook:live.passbook};
+  const att=REC.stats.attention;$('#bd').textContent=att;$('#bd').style.display=att?'':'none';
+  $('#pbadge').innerHTML=`<span class="badge ${REC.brs.tied?'ok':'no'}">${REC.brs.tied?'Reconciled':'Unexplained '+inr(Math.abs(REC.brs.unexplained),2)}</span>`;
+  drawOverview();drawMatching();drawStatement();drawCorrections();drawEntriesShell();drawInsights()}
+
+/* ---------- present mode (for the exhibition stand) ---------- */
+const TOUR=[['overview','The AI read both books','Summary of the reconciliation: how many entries matched, what needs action and what is only timing.'],
+ ['matching','Every entry, side by side','Green rows were paired automatically by reference, amount and date. The rest are the differences.'],
+ ['statement','The Bank Reconciliation Statement','Prepared in the textbook format. Click any line to see the entries behind it.'],
+ ['corrections','Journal entries, written by the AI','Rectification entries and the amended cash book. One click posts them.'],
+ ['entries','Each difference, explained','Every item comes with the reason and the suggested fix.'],
+ ['insights','What the books are telling us','Cash flow, top customers, bank clearing time and data health.']];
+let PI=-1,PT=null;
+function present(){if(!DONE){toast('Prepare a reconciliation first.');return}PI=-1;$('#cap').style.display='block';presStep(1)}
+function presStep(d){clearTimeout(PT);PI+=d;if(PI<0)PI=0;if(PI>=TOUR.length){stopPresent();return}const[p,t,s]=TOUR[PI];go(p);$('#capT').textContent=`${PI+1}/${TOUR.length} · ${t}`;$('#capS').textContent=s;
+  const bar=$('#capP');bar.style.transition='none';bar.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='width 7s linear';bar.style.width='100%'}));PT=setTimeout(()=>presStep(1),7000)}
+function stopPresent(){clearTimeout(PT);PI=-1;$('#cap').style.display='none'}
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key=='Escape')stopPresent();
+  if(PI>=0&&(e.key=='ArrowRight'||e.key==' ')){e.preventDefault();presStep(1)}if(PI>=0&&e.key=='ArrowLeft')presStep(-1);
+  const order=['overview','matching','statement','corrections','entries','insights','ask','activity'];if(DONE&&/^[1-8]$/.test(e.key))go(order[+e.key-1])});
 
 /* ---------- ask AI ---------- */
 const SUGG=['Which items should I fix first?','Why do the two balances differ?','Explain the cheques in transit','What does a bounced cheque mean for me?'];

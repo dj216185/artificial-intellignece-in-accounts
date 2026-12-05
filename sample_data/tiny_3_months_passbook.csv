@@ -1,0 +1,47 @@
+date,description,ref,type,amount
+2026-01-01,NEFT DR - Bank loan,ECS-LI-012026,withdrawal,8500
+2026-01-04,NEFT/UPI CR - Ravi Kumar & Sons,UTR3174801331,deposit,88269.08
+2026-01-05,CHQ DEP CHQ455120 - Gupta Electricals,CHQ455120,deposit,78000
+2026-01-08,CHQ PAID 100203 - Landlord,100203,withdrawal,60000
+2026-01-10,ECS DR - LIC insurance premium,,withdrawal,12500
+2026-01-11,CHQ PAID 100201 - Kisan Agro Supplies,100201,withdrawal,92650.94
+2026-01-12,CHQ RETURNED UNPAID - Insufficient funds CHQ455120,RTN455120,withdrawal,78000
+2026-01-12,Cheque return charges incl GST,,withdrawal,750
+2026-01-13,CHQ DEP CHQ469392 - Gupta Electricals,CHQ469392,deposit,53609.1
+2026-01-15,CHQ PAID 100204 - MSEDCL,100204,withdrawal,13985.84
+2026-01-19,CHQ DEP CHQ462780 - Anand Traders,CHQ462780,deposit,77593.76
+2026-01-19,CHQ PAID 100205 - Ad agency,100205,withdrawal,34284.65
+2026-01-23,CHQ PAID 100202 - Bharat Wholesale,100202,withdrawal,75805.32
+2026-01-23,CHQ PAID 190002 - Sharma Agencies,190002,withdrawal,45300
+2026-01-25,CHQ PAID 100206 - Freight carrier,100206,withdrawal,14704.58
+2026-01-28,CHQ DEP CHQ412620 - Anand Traders,CHQ412620,deposit,51903.15
+2026-01-28,NEFT DR - Staff payroll,NEFT-SAL-012026,withdrawal,150000
+2026-02-01,NEFT DR - Bank loan,ECS-LI-022026,withdrawal,8500
+2026-02-03,NEFT/UPI CR - Jha Enterprises,UTR9866416646,deposit,74045.21
+2026-02-08,CHQ PAID 100209 - Landlord,100209,withdrawal,60000
+2026-02-10,CHQ PAID 100207 - Sunrise Suppliers,100207,withdrawal,102116.33
+2026-02-11,NEFT/UPI CR - Anand Traders,UTR7206815817,deposit,71159.01
+2026-02-11,CHQ PAID 190003 - MSEDCL,190003,withdrawal,16820
+2026-02-14,NEFT CR - Ravi Kumar & Sons,UTR9988776655,deposit,42500
+2026-02-15,CHQ PAID 100210 - MSEDCL,100210,withdrawal,16143.6
+2026-02-19,CHQ DEP CHQ488815 - Patel Distributors,CHQ488815,deposit,81406.2
+2026-02-19,CHQ PAID 100211 - Ad agency,100211,withdrawal,28195.82
+2026-02-23,CHQ PAID 100208 - Sunrise Suppliers,100208,withdrawal,83549.73
+2026-02-25,CHQ PAID 100212 - Freight carrier,100212,withdrawal,12499.95
+2026-02-28,CHQ DEP CHQ456796 - Jha Enterprises,CHQ456796,deposit,72785.91
+2026-02-28,NEFT DR - Staff payroll,NEFT-SAL-022026,withdrawal,150000
+2026-03-01,NEFT DR - Bank loan,ECS-LI-032026,withdrawal,8500
+2026-03-06,CHQ DEP CHQ438808 - Gupta Electricals,CHQ438808,deposit,85221.86
+2026-03-08,CHQ PAID 100215 - Landlord,100215,withdrawal,60000
+2026-03-11,CHQ PAID 100213 - Bharat Wholesale,100213,withdrawal,108723.17
+2026-03-13,CHQ DEP CHQ459404 - Gupta Electricals,CHQ459404,deposit,95091.5
+2026-03-15,CHQ PAID 100216 - MSEDCL,100216,withdrawal,16345.63
+2026-03-17,CHQ PAID 100219 - Self,100219,withdrawal,40000
+2026-03-19,CHQ DEP CHQ461939 - Patel Distributors,CHQ461939,deposit,70588.15
+2026-03-19,CHQ PAID 100217 - Ad agency,100217,withdrawal,36102.65
+2026-03-22,CHQ PAID 100214 - National Distributors,100214,withdrawal,88955.32
+2026-03-25,NEFT/UPI CR - Verma & Sons,UTR1110094409,deposit,71806.4
+2026-03-25,CHQ PAID 100218 - Freight carrier,100218,withdrawal,12973.27
+2026-03-28,NEFT DR - Staff payroll,NEFT-SAL-032026,withdrawal,150000
+2026-03-31,SMS & service charges incl GST,,withdrawal,708
+2026-03-31,Interest credited on current account,,deposit,3308

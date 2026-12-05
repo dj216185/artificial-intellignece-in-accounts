@@ -1,0 +1,99 @@
+/* DeepInfra (OpenAI-compatible) helpers: column mapping for CSV uploads, cash-book categorising, chat. */
+const URL_ = 'https://api.deepinfra.com/v1/openai/chat/completions';
+const FALLBACK_MODELS = ['meta-llama/Llama-3.3-70B-Instruct-Turbo', 'meta-llama/Meta-Llama-3.1-70B-Instruct', 'Qwen/Qwen2.5-72B-Instruct', 'meta-llama/Meta-Llama-3.1-8B-Instruct'];
+const state = { lastError: '', model: '' };
+
+const enabled = () => !!process.env.DEEPINFRA_API_KEY;
+
+async function call(system, user, { json = false, maxTokens = 900, timeout = 40000 } = {}) {
+  const key = process.env.DEEPINFRA_API_KEY;
+  if (!key) { state.lastError = 'No DEEPINFRA_API_KEY found (check the .env file and restart)'; return null; }
+  const models = [...new Set([process.env.DEEPINFRA_MODEL, ...FALLBACK_MODELS].filter(Boolean))];
+  for (const model of models) {
+    for (const useJson of json ? [true, false] : [false]) {
+      const body = { model, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], temperature: 0, max_tokens: maxTokens };
+      if (useJson) body.response_format = { type: 'json_object' };
+      try {
+        const res = await fetch(process.env.DEEPINFRA_URL || URL_, {
+          method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(body), signal: AbortSignal.timeout(timeout),
+        });
+        if (!res.ok) {
+          state.lastError = `DeepInfra HTTP ${res.status} on ${model}: ${(await res.text()).slice(0, 200)}`;
+          console.log(state.lastError);
+          if ([401, 402, 403, 429].includes(res.status)) return null; // key / credit problem: another model will not help
+          continue;
+        }
+        const data = await res.json();
+        state.lastError = ''; state.model = model;
+        return data.choices[0].message.content;
+      } catch (e) {
+        state.lastError = `Could not reach DeepInfra: ${e.message}`;
+        console.log(state.lastError);
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+async function callJson(system, user, opts) {
+  let t = await call(system, user, { ...opts, json: true });
+  if (!t) return null;
+  t = t.trim().replace(/^```(?:json)?|```$/gm, '').trim();
+  try { return JSON.parse(t); } catch { const m = t.match(/\{[\s\S]*\}/); try { return m ? JSON.parse(m[0]) : null; } catch { return null; } }
+}
+
+const MAP_SYSTEM = `You read messy bank / cash-book CSV files for an Indian bookkeeping tool and decide what each column means.
+You get the first lines of the file as a JSON array of rows (row index = position in the array, columns by index, starting at 0).
+Reply with ONE JSON object and nothing else:
+{"header_row": int or -1, "first_data_row": int,
+ "date": col, "text": col (narration / particulars), "ref": col (cheque / UTR / reference no.) or -1, "category": col or -1,
+ "layout": "split" | "typed" | "signed" | "suffix",
+ "in_col": col or -1, "out_col": col or -1,   (layout split: the column holding money IN and the column holding money OUT)
+ "amount": col or -1, "type": col or -1,      (layout typed: one amount column + a Dr/Cr/type column; layout signed: one amount, negative = out; suffix: amount text ends with Dr/Cr)
+ "balance": col or -1, "day_first": true/false,
+ "looks_like": "cashbook" or "passbook", "notes": [up to 4 short plain-English sentences explaining your decisions]}
+Rules: money IN means receipts for a cash book and deposits/credits for a bank passbook. In a bank statement Withdrawal/Debit is money OUT and Deposit/Credit is money IN. In a cash book Debit is money IN and Credit is money OUT.
+Use the running-balance column, when there is one, to check which side is in and which is out. Ignore bank-details lines above the table and total / summary rows. Never invent column indexes that do not exist.`;
+
+async function mapColumns(kind, rowsIn) {
+  const rows = (rowsIn || []).slice(0, 40).map(r => r.map(c => String(c).slice(0, 60)));
+  const out = await callJson(MAP_SYSTEM, `The user uploaded this as their ${kind === 'cashbook' ? 'cash book' : 'bank passbook'}.\nROWS:\n${JSON.stringify(rows)}`);
+  if (!out || typeof out !== 'object') return null;
+  const ncol = Math.max(0, ...rows.map(r => r.length));
+  const col = k => { const v = out[k]; return Number.isInteger(v) && v >= -1 && v < ncol ? v : -1; };
+  const res = {};
+  for (const k of ['date', 'text', 'ref', 'category', 'in_col', 'out_col', 'amount', 'type', 'balance']) res[k] = col(k);
+  res.header_row = Number.isInteger(out.header_row) && out.header_row >= -1 && out.header_row < rows.length ? out.header_row : -1;
+  res.first_data_row = Number.isInteger(out.first_data_row) && out.first_data_row >= 0 && out.first_data_row < rows.length ? out.first_data_row : null;
+  res.layout = ['split', 'typed', 'signed', 'suffix'].includes(out.layout) ? out.layout : null;
+  res.day_first = out.day_first !== false;
+  res.looks_like = ['cashbook', 'passbook'].includes(out.looks_like) ? out.looks_like : null;
+  res.notes = Array.isArray(out.notes) ? out.notes.slice(0, 4).map(n => String(n).slice(0, 200)) : [];
+  if (res.date < 0 || res.first_data_row === null) return null;
+  return res;
+}
+
+async function categorize(items, categories) {
+  const uniq = [...new Set(items.filter(Boolean))].slice(0, 120);
+  if (!uniq.length) return {};
+  const out = await callJson(
+    `You classify cash-book narrations of a small Indian business into one category each. Allowed categories: ${categories.join(', ')}. ` +
+    `Reply with ONE JSON object {"<narration>": "<category>", ...} using exactly the narrations given as keys. If unsure use 'Miscellaneous' if allowed, else 'Other Income' for money received.`,
+    JSON.stringify(uniq), { maxTokens: 2500, timeout: 45000 });
+  if (!out || typeof out !== 'object') return {};
+  const ok = Object.fromEntries(categories.map(c => [c.toLowerCase(), c]));
+  const res = {};
+  for (const [k, v] of Object.entries(out)) if (uniq.includes(k) && ok[String(v).toLowerCase()]) res[k] = ok[String(v).toLowerCase()];
+  return res;
+}
+
+async function chat(q, ctx) {
+  if (!ctx || !enabled()) return null;
+  return call('You are a concise finance and accounting assistant for a small business, inside a bank-reconciliation tool. Answer ONLY from the JSON data given. ' +
+    'Amounts are Indian rupees; use Indian number grouping. Be brief (under 150 words), use short bullets when helpful, and say so if the data cannot answer. Profit here is cash-basis, from the cash book.',
+    `DATA:\n${JSON.stringify(ctx)}\n\nQUESTION: ${q}`, { maxTokens: 600 });
+}
+
+module.exports = { enabled, call, mapColumns, categorize, chat, state };

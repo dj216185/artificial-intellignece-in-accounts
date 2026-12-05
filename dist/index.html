@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BRS Agent – Bank Reconciliation Made Simple</title>
+<style>
+:root{--bg:#f5f6ff;--card:#fff;--ink:#1b1f3b;--mute:#6b7194;--line:#e6e8f5;--brand:#5b5bf0;--brand2:#7c5cff;--soft:#eef0ff;
+--good:#16a34a;--goodbg:#e8f8ee;--warn:#d97706;--warnbg:#fff4de;--bad:#e11d48;--badbg:#ffe9ee;--info:#2563eb;--infobg:#e7f0ff;
+--shadow:0 1px 2px #1b1f3b0d,0 8px 24px #1b1f3b0f;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{margin:0}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block;transition:.15s}
+button:hover,.btn:hover{border-color:var(--brand);color:var(--brand)}
+button.primary,.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0;font-weight:700;box-shadow:0 6px 16px #5b5bf044}
+button.primary:hover{filter:brightness(1.07);color:#fff}
+button.sm{padding:5px 11px;font-size:13px;border-radius:9px}
+button.big{padding:13px 24px;font-size:16px;border-radius:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.danger:hover{border-color:var(--bad)!important;color:var(--bad)!important}
+.sp{flex:1}
+/* top bar */
+.top{background:linear-gradient(120deg,#171a3f,#2c2a7a);color:#fff;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}
+.logo i{background:linear-gradient(135deg,#8b8bff,#c58bff);width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal}
+.top .co{color:#bfc3ff;font-size:13px}
+.top button{background:#ffffff1a;color:#fff;border-color:#ffffff30}
+.top button:hover{background:#ffffff2e;color:#fff;border-color:#fff6}
+.truth{display:flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:4px 6px 4px 12px;font-size:13px}
+.truth .seg{display:flex;background:#0003;border-radius:10px;padding:3px}
+.truth .seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-size:13px}
+.truth .seg button.on{background:#fff;color:#2c2a7a;font-weight:700}
+nav{background:#fff;border-bottom:1px solid var(--line);padding:0 18px;display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:5}
+nav a{padding:14px 16px;cursor:pointer;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;font-weight:700}
+nav a.on{color:var(--brand);border-color:var(--brand)}
+nav a.hide{display:none}
+main{max-width:1180px;margin:0 auto;padding:24px 18px 110px}
+.tab{display:none}.tab.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
+.two{grid-template-columns:1.7fr 1fr;align-items:start}.two-eq{grid-template-columns:1fr 1fr;align-items:start}
+@media(max-width:900px){.two,.two-eq{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border:1px solid #fff}
+.card h3{font-size:17px;margin-bottom:12px}
+.note{color:var(--mute);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,select{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--brand)}
+input[type=range]{padding:0;width:100%;accent-color:var(--brand)}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+/* hero */
+.hero{background:linear-gradient(120deg,#4f46e5,#8b5cf6 60%,#c084fc);color:#fff;border-radius:24px;padding:26px 30px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px #5b5bf044}
+.hero h2{font-size:26px;line-height:1.25;margin-bottom:8px}
+.hero p{margin:0;opacity:.92;max-width:620px;font-size:16px}
+.hero .pill{display:inline-block;background:#ffffff26;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+.hero .ringbox{text-align:center;font-size:12px;opacity:.95}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.nx{background:#fff;border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s;border:1px solid #fff}
+.nx:hover{transform:translateY(-2px);border-color:var(--brand)}
+.nx b{display:block}.nx span.i{font-size:26px}.nx small{color:var(--mute)}
+.kpi .l{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.kpi .v{font-size:23px;font-weight:800;margin:3px 0}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+canvas{width:100%;height:290px;display:block}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+.bar .n{width:100px;color:var(--mute)}.bar .t{flex:1;background:#eef0f8;border-radius:6px;height:14px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fb7185);border-radius:6px}.bar .a{width:92px;text-align:right}
+.ins{padding:10px 13px;border-radius:12px;margin:8px 0;font-size:14px}
+.ins.good{background:var(--goodbg);color:#0f5f2e}.ins.warn{background:var(--warnbg);color:#8a4b00}.ins.bad{background:var(--badbg);color:#9f1239}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-bottom:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+/* reconcile */
+.verdict{border-radius:20px;padding:20px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.verdict.ok{background:var(--goodbg)}.verdict.todo{background:var(--warnbg)}
+.verdict .em{font-size:40px}.verdict h2{font-size:22px}.verdict p{margin:2px 0 0;color:#4b5075}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:700px){.lanes{grid-template-columns:1fr}}
+.lane{background:#fff;border-radius:18px;padding:16px 18px;cursor:pointer;border:2.5px solid transparent;box-shadow:var(--shadow);transition:.15s}
+.lane:hover{transform:translateY(-2px)}.lane.on{border-color:var(--brand)}
+.lane b{font-size:32px;display:block;line-height:1.1}.lane .t{font-weight:700}.lane small{color:var(--mute)}
+.lane.g b{color:var(--good)}.lane.r b{color:var(--bad)}.lane.b b{color:var(--info)}
+.find{border-radius:16px;padding:14px 16px;margin:10px 0;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--line)}
+.find .ic{font-size:26px;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
+.find.s-high .ic{background:var(--badbg)}.find.s-medium .ic{background:var(--warnbg)}.find.s-low .ic{background:var(--infobg)}
+.find .body{flex:1}.find .ti{font-weight:800}.find .why{margin:2px 0}.find .de{color:var(--mute);font-size:13px}
+.find .am{font-weight:800;white-space:nowrap;font-size:16px}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.t-high,.t-mismatch,.t-duplicate{background:var(--badbg);color:var(--bad)}
+.t-medium,.t-unrecorded{background:var(--warnbg);color:var(--warn)}
+.t-low,.t-timing{background:var(--infobg);color:var(--info)}
+.t-matched,.t-queried{background:var(--goodbg);color:var(--good)}
+.brs .start,.brs .end{border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.brs .start{background:linear-gradient(120deg,#eef0ff,#f5eeff);border:1.5px solid #cfd2ff}
+.brs .end{background:var(--goodbg);margin-top:6px}.brs .end.bad{background:var(--badbg)}
+.brs .ln{display:flex;gap:10px;padding:10px 6px;border-bottom:1px dashed var(--line);align-items:flex-start}
+.brs .ln .sg{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;flex:none;margin-top:1px}
+.sg.p{background:var(--goodbg);color:var(--good)}.sg.m{background:var(--badbg);color:var(--bad)}.sg.x{background:var(--infobg);color:var(--info)}
+.brs .ln .tx{flex:1}.brs .ln .tx small{color:var(--mute);display:block}.brs .ln .n{color:var(--mute);font-size:12px}
+.brs .ln .a{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.brs .ln.zero{opacity:.45}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mute);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;padding:10px 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+td{padding:8px;border-bottom:1px solid #f0f1f8;vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.seg2{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg2 button{border:0;background:transparent;border-radius:9px;padding:7px 14px}.seg2 button.on{background:#fff;color:var(--brand);font-weight:800;box-shadow:var(--shadow)}
+.stat{background:var(--soft);border-radius:14px;padding:10px 16px;min-width:120px}.stat b{font-size:20px;display:block}.stat span{font-size:12px;color:var(--mute)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.empty{text-align:center;padding:70px 20px}.empty .em{font-size:54px}
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 250px);min-height:440px}
+.log{flex:1;overflow:auto;padding:6px 2px}
+.msg{max-width:80%;padding:11px 15px;border-radius:18px;margin:9px 0;white-space:pre-wrap}
+.msg.u{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.msg.a{background:var(--soft);border-bottom-left-radius:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:var(--soft);color:var(--brand);border:0;border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:600}
+.chip.on{background:var(--brand);color:#fff}
+.chat form{display:flex;gap:8px}.chat input{flex:1;padding:13px 16px;border-radius:14px}
+dialog{border:0;border-radius:20px;padding:24px;width:min(470px,92vw);box-shadow:0 24px 70px #0005}
+dialog::backdrop{background:#0a0f2299}
+dialog label{display:block;font-size:12px;color:var(--mute);margin:11px 0 3px;font-weight:700}dialog input,dialog select{width:100%}
+#toast{position:fixed;top:16px;right:16px;background:#171a3f;color:#fff;padding:12px 18px;border-radius:14px;display:none;z-index:200;max-width:380px;box-shadow:0 10px 30px #0004}
+/* tour */
+#tour{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#171a3f;color:#fff;padding:16px 20px;border-radius:18px;width:min(780px,94vw);display:none;gap:14px;align-items:center;box-shadow:0 14px 50px #0007;z-index:50}
+#tour p{margin:0;flex:1}#tour small{color:#a9aeff;display:block;font-weight:700;margin-bottom:2px}
+#tour button{background:#ffffff1f;color:#fff;border-color:#ffffff30}#tour button.primary{background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.spot{position:relative;z-index:40;box-shadow:0 0 0 5px #fbbf24,0 0 0 9999px #0f172a8c!important;border-radius:16px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #fbbf2488,0 0 0 9999px #0f172a8c}}
+/* wizard */
+#wiz{position:fixed;inset:0;background:radial-gradient(circle at 15% 10%,#e0e7ff,transparent 45%),radial-gradient(circle at 90% 90%,#fae8ff,transparent 45%),#f5f6ff;z-index:70;display:none;overflow:auto}
+#wiz.on{display:block}
+.wz{max-width:880px;margin:0 auto;padding:26px 20px 40px;min-height:100vh;display:flex;flex-direction:column}
+.wz .prog{display:flex;gap:8px;align-items:center;margin:4px 0 22px}
+.wz .prog .dot{flex:1;height:7px;border-radius:9px;background:#dcdff5;overflow:hidden}.wz .prog .dot.done i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.wz .prog .lbl{font-size:12px;color:var(--mute);font-weight:700;white-space:nowrap;margin-left:6px}
+.wz .stepbox{flex:1;animation:fade .3s}
+.wz h1{font-size:32px;line-height:1.2;margin-bottom:8px}.wz .sub{color:var(--mute);font-size:17px;margin-bottom:22px;max-width:680px}
+.opts{display:grid;gap:14px}.opts.c2{grid-template-columns:1fr 1fr}.opts.c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:720px){.opts.c2,.opts.c3{grid-template-columns:1fr}}
+.opt{background:#fff;border:2.5px solid transparent;border-radius:20px;padding:18px 20px;cursor:pointer;box-shadow:var(--shadow);position:relative;transition:.15s;display:flex;gap:14px;align-items:flex-start;text-align:left}
+.opt:hover{transform:translateY(-2px)}
+.opt.on{border-color:var(--brand);background:linear-gradient(160deg,#fff,#f1f0ff)}
+.opt .ic{font-size:32px;line-height:1}.opt b{display:block;font-size:17px;margin-bottom:2px}.opt span.d{color:var(--mute);font-size:14px}
+.opt .ck{position:absolute;top:12px;right:14px;width:24px;height:24px;border-radius:50%;border:2px solid #cfd2ee;display:grid;place-items:center;font-size:13px;color:#fff}
+.opt.on .ck{background:var(--brand);border-color:var(--brand)}
+.opt .rec{position:absolute;top:-10px;left:18px;background:var(--good);color:#fff;font-size:11px;font-weight:800;padding:2px 10px;border-radius:99px}
+.opt ul{margin:8px 0 0;padding-left:18px;color:#4b5075;font-size:13.5px}.opt ul li{margin:3px 0}
+.opt.vertical{flex-direction:column}
+.bigcard{padding:24px}
+.flow{display:flex;gap:10px;align-items:center;justify-content:center;margin:18px 0;flex-wrap:wrap;font-weight:700}
+.flow .bx{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);text-align:center;min-width:140px}
+.flow .ar{font-size:24px;color:var(--brand)}
+.wz .foot{display:flex;gap:10px;align-items:center;margin-top:26px;padding-top:16px}
+.fine{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:6px}
+.fine h3{font-size:16px}
+.sumrow{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 16px;margin:8px 0;box-shadow:var(--shadow)}.sumrow .e{font-size:24px}.sumrow b{display:block}.sumrow small{color:var(--mute)}
+.hint{background:#fff8e1;border-radius:12px;padding:10px 14px;font-size:14px;color:#7a4b00;margin-top:14px}
+.upl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.upl label.btn{border-style:dashed;border-width:2px}
+.upl .ok{color:var(--good);font-weight:700}
+.welcome{text-align:center;padding-top:7vh}
+.welcome h1{font-size:40px}.welcome .sub{margin:10px auto 26px}
+.welcome .pair{display:flex;justify-content:center;gap:16px;align-items:center;margin:20px 0 30px;flex-wrap:wrap}
+.welcome .pair .bx{background:#fff;border-radius:20px;padding:18px 26px;box-shadow:var(--shadow);font-weight:800;font-size:18px}
+.welcome .pair .bx small{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.welcome .pair .eq{font-size:30px;animation:bob 1.6s infinite}@keyframes bob{50%{transform:scale(1.25)}}
+
+#imp{width:min(1020px,96vw);max-height:92vh;overflow:auto;padding:24px 26px}
+#imp table{font-size:12.5px}#imp td,#imp th{padding:6px 8px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+#imp .tw{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:8px 0 14px}
+#imp tr.bad td{background:#ffe9ee}#imp h4{margin:16px 0 4px;font-size:15px}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}
+.mapgrid label{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:3px}.mapgrid select{width:100%}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pill2{background:var(--soft);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:700}
+.pill2.ok{background:var(--goodbg);color:var(--good)}.pill2.warn{background:var(--warnbg);color:var(--warn)}.pill2.bad{background:var(--badbg);color:var(--bad)}
+</style>
+</head>
+<body>
+
+<div id="wiz"></div>
+
+<div class="top">
+  <div class="logo"><i>⚖</i><div>BRS Agent<div class="co" id="co"></div></div></div>
+  <div class="sp"></div>
+  <div class="truth" title="When the two records disagree, which one do you believe?">Ground truth
+    <div class="seg"><button id="tb-passbook" onclick="setTruth('passbook')">🏦 Passbook</button><button id="tb-cashbook" onclick="setTruth('cashbook')">📒 Cash book</button></div></div>
+  <button onclick="startTour()">▶ Guided tour</button>
+  <button onclick="openWizard(1)">⚙ Setup</button>
+  <button onclick="startOver()">↺ Start over</button>
+</div>
+<nav id="nav">
+  <a data-t="dash" class="on">🏠 Overview</a><a data-t="recon">⚖️ Reconcile</a><a data-t="records">📒 Entries</a>
+  <a data-t="proj">🔮 Forecast</a><a data-t="chat">💬 Ask AI</a><a data-t="lab">🧪 Lab</a>
+</nav>
+<main>
+  <section class="tab on" id="t-dash"></section>
+  <section class="tab" id="t-recon"></section>
+  <section class="tab" id="t-records">
+    <div class="card" style="margin-bottom:16px">
+      <div class="row">
+        <h3 style="margin:0">Bring in your data</h3><span class="sp"></span>
+        <label class="btn">⬆ Cash book CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('cashbook',this)"></label>
+        <label class="btn">⬆ Passbook CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('passbook',this)"></label>
+        <button onclick="copySample('cashbook')">📋 Copy sample cash book</button><button onclick="copySample('passbook')">📋 Copy sample passbook</button>
+      </div>
+      <div class="row" style="margin-top:12px"><span class="note">Opening balance (before the first entry):</span>
+        <input id="ob-cb" type="number" style="width:140px" placeholder="Cash book"><input id="ob-pb" type="number" style="width:140px" placeholder="Passbook"><button onclick="saveOpening()">Save</button></div>
+      <p class="note" style="margin:10px 0 0">Columns: date, particulars/description, ref (cheque no.), type, amount, category. In your cash book a receipt is a debit and a payment is a credit; in the passbook it is the other way round.</p>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <div class="seg2"><button id="sg-cashbook" class="on" onclick="setKind('cashbook')">📒 Cash book</button><button id="sg-passbook" onclick="setKind('passbook')">🏦 Passbook</button></div>
+      <input id="q" placeholder="🔎 Search…" oninput="renderRecords()" style="width:200px">
+      <label class="note"><input type="checkbox" id="iss" onchange="renderRecords()"> Only show problems</label>
+      <span class="sp"></span><span class="note" id="rcount"></span>
+      <button class="primary" onclick="openForm()">＋ Add entry</button>
+    </div>
+    <div class="scroll"><table id="rtable"></table></div>
+  </section>
+  <section class="tab" id="t-proj"></section>
+  <section class="tab" id="t-lab"></section>
+  <section class="tab" id="t-chat">
+    <div class="card chat">
+      <div class="row" style="margin-bottom:6px"><h3 style="margin:0">💬 Ask about your numbers</h3><span class="tag t-low" id="mode">offline mode</span></div>
+      <div class="log" id="log"></div><div class="chips" id="chips"></div>
+      <form onsubmit="return ask(event)"><input id="msg" placeholder="e.g. How much profit did we make? What should I fix first?" autocomplete="off"><button class="primary">Send</button></form>
+    </div>
+  </section>
+</main>
+
+<dialog id="imp"></dialog>
+<dialog id="dlg"><form method="dialog" onsubmit="return saveForm(event)"><h3 id="dtitle" style="margin:0 0 6px"></h3><div id="dfields"></div>
+  <div class="row" style="margin-top:18px;justify-content:flex-end"><button type="button" onclick="dlg.close()">Cancel</button><button class="primary">Save</button></div></form></dialog>
+<div id="tour"><p><small id="tour-n"></small><span id="tour-t"></span></p><button onclick="tourStep(-1)">◀ Back</button><button class="primary" id="tour-next" onclick="tourStep(1)">Next ▶</button><button onclick="endTour()">✕</button></div>
+<div id="toast"></div>
+<datalist id="cats"></datalist>
+
+<script>window.DEMO={"company":"Mithila Traders (demo)","cb_open":570000,"pb_open":570000,"cashbook":[{"id":"c1","date":"2025-04-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-042025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c2","date":"2025-04-03","particulars":"Sales - Singh Hardware","ref":"CHQ452440","type":"receipt","amount":222705.55,"category":"Sales"},{"id":"c3","date":"2025-04-05","particulars":"Rent - Shop premises","ref":"100203","type":"payment","amount":60000,"category":"Rent"},{"id":"c4","date":"2025-04-06","particulars":"Purchases - National Distributors","ref":"100201","type":"payment","amount":317076.33,"category":"Purchases"},{"id":"c5","date":"2025-04-10","particulars":"Sales - Mithila Stores","ref":"CHQ477481","type":"receipt","amount":232966.8,"category":"Sales"},{"id":"c6","date":"2025-04-12","particulars":"Utilities - Electricity & water","ref":"100204","type":"payment","amount":17526.92,"category":"Utilities"},{"id":"c7","date":"2025-04-15","particulars":"Marketing - Local ads","ref":"100205","type":"payment","amount":33376.09,"category":"Marketing"},{"id":"c8","date":"2025-04-17","particulars":"Sales - Patel Distributors","ref":"CHQ422865","type":"receipt","amount":230609.16,"category":"Sales"},{"id":"c9","date":"2025-04-19","particulars":"Purchases - Sunrise Suppliers","ref":"100202","type":"payment","amount":259426.09,"category":"Purchases"},{"id":"c10","date":"2025-04-22","particulars":"Transport - Freight","ref":"100206","type":"payment","amount":14223.28,"category":"Transport"},{"id":"c11","date":"2025-04-25","particulars":"Sales - Verma & Sons","ref":"CHQ440157","type":"receipt","amount":264819.26,"category":"Sales"},{"id":"c12","date":"2025-04-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-042025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c13","date":"2025-05-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-052025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c14","date":"2025-05-03","particulars":"Sales - Verma & Sons","ref":"CHQ469484","type":"receipt","amount":207257.08,"category":"Sales"},{"id":"c15","date":"2025-05-05","particulars":"Rent - Shop premises","ref":"100209","type":"payment","amount":60000,"category":"Rent"},{"id":"c16","date":"2025-05-06","particulars":"Purchases - National Distributors","ref":"100207","type":"payment","amount":328919.16,"category":"Purchases"},{"id":"c17","date":"2025-05-10","particulars":"Sales - Singh Hardware","ref":"CHQ477640","type":"receipt","amount":178697.4,"category":"Sales"},{"id":"c18","date":"2025-05-12","particulars":"Utilities - Electricity & water","ref":"100210","type":"payment","amount":13725.51,"category":"Utilities"},{"id":"c19","date":"2025-05-15","particulars":"Marketing - Local ads","ref":"100211","type":"payment","amount":26890.77,"category":"Marketing"},{"id":"c20","date":"2025-05-17","particulars":"Sales - Jha Enterprises","ref":"UTR4462376164","type":"receipt","amount":278746.43,"category":"Sales"},{"id":"c21","date":"2025-05-19","particulars":"Purchases - Bharat Wholesale","ref":"100208","type":"payment","amount":269115.67,"category":"Purchases"},{"id":"c22","date":"2025-05-22","particulars":"Transport - Freight","ref":"100212","type":"payment","amount":16443.55,"category":"Transport"},{"id":"c23","date":"2025-05-25","particulars":"Sales - Gupta Electricals","ref":"UTR5475330336","type":"receipt","amount":313343.12,"category":"Sales"},{"id":"c24","date":"2025-05-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-052025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c25","date":"2025-06-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-062025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c26","date":"2025-06-03","particulars":"Sales - Anand Traders","ref":"CHQ470756","type":"receipt","amount":275486.53,"category":"Sales"},{"id":"c27","date":"2025-06-05","particulars":"Rent - Shop premises","ref":"100215","type":"payment","amount":60000,"category":"Rent"},{"id":"c28","date":"2025-06-06","particulars":"Purchases - Sunrise Suppliers","ref":"100213","type":"payment","amount":353926.12,"category":"Purchases"},{"id":"c29","date":"2025-06-10","particulars":"Sales - Singh Hardware","ref":"CHQ477392","type":"receipt","amount":282047.39,"category":"Sales"},{"id":"c30","date":"2025-06-12","particulars":"Utilities - Electricity & water","ref":"100216","type":"payment","amount":15039.29,"category":"Utilities"},{"id":"c31","date":"2025-06-15","particulars":"Marketing - Local ads","ref":"100217","type":"payment","amount":28290.13,"category":"Marketing"},{"id":"c32","date":"2025-06-15","particulars":"Drawings - Proprietor","ref":"100219","type":"payment","amount":40000,"category":"Drawings"},{"id":"c33","date":"2025-06-17","particulars":"Sales - Sharma Agencies","ref":"CHQ459890","type":"receipt","amount":262483.42,"category":"Sales"},{"id":"c34","date":"2025-06-19","particulars":"Purchases - National Distributors","ref":"100214","type":"payment","amount":289575.92,"category":"Purchases"},{"id":"c35","date":"2025-06-22","particulars":"Transport - Freight","ref":"100218","type":"payment","amount":12060.16,"category":"Transport"},{"id":"c36","date":"2025-06-25","particulars":"Sales - Ravi Kumar & Sons","ref":"CHQ484984","type":"receipt","amount":209862.64,"category":"Sales"},{"id":"c37","date":"2025-06-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-062025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c38","date":"2025-07-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-072025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c39","date":"2025-07-03","particulars":"Sales - Singh Hardware","ref":"CHQ418269","type":"receipt","amount":255874.04,"category":"Sales"},{"id":"c40","date":"2025-07-05","particulars":"Rent - Shop premises","ref":"100222","type":"payment","amount":60000,"category":"Rent"},{"id":"c41","date":"2025-07-06","particulars":"Purchases - Bharat Wholesale","ref":"100220","type":"payment","amount":326409.47,"category":"Purchases"},{"id":"c42","date":"2025-07-10","particulars":"Sales - Patel Distributors","ref":"UTR9652315563","type":"receipt","amount":209624.36,"category":"Sales"},{"id":"c43","date":"2025-07-12","particulars":"Utilities - Electricity & water","ref":"100223","type":"payment","amount":18127.58,"category":"Utilities"},{"id":"c44","date":"2025-07-15","particulars":"Marketing - Local ads","ref":"100224","type":"payment","amount":25530.49,"category":"Marketing"},{"id":"c45","date":"2025-07-17","particulars":"Sales - Patel Distributors","ref":"CHQ448962","type":"receipt","amount":202518.99,"category":"Sales"},{"id":"c46","date":"2025-07-19","particulars":"Purchases - Kisan Agro Supplies","ref":"100221","type":"payment","amount":267062.3,"category":"Purchases"},{"id":"c47","date":"2025-07-22","particulars":"Transport - Freight","ref":"100225","type":"payment","amount":17324.8,"category":"Transport"},{"id":"c48","date":"2025-07-25","particulars":"Sales - Patel Distributors","ref":"CHQ489633","type":"receipt","amount":310622.96,"category":"Sales"},{"id":"c49","date":"2025-07-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-072025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c50","date":"2025-08-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-082025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c51","date":"2025-08-03","particulars":"Sales - Patel Distributors","ref":"CHQ467449","type":"receipt","amount":206339.42,"category":"Sales"},{"id":"c52","date":"2025-08-05","particulars":"Rent - Shop premises","ref":"100228","type":"payment","amount":60000,"category":"Rent"},{"id":"c53","date":"2025-08-06","particulars":"Purchases - Bharat Wholesale","ref":"100226","type":"payment","amount":354012.79,"category":"Purchases"},{"id":"c54","date":"2025-08-09","particulars":"Asset purchase - Laptops","ref":"100232","type":"payment","amount":85000,"category":"Asset Purchase"},{"id":"c55","date":"2025-08-10","particulars":"Sales - Gupta Electricals","ref":"CHQ440473","type":"receipt","amount":242228.74,"category":"Sales"},{"id":"c56","date":"2025-08-12","particulars":"Utilities - Electricity & water","ref":"100229","type":"payment","amount":17536.72,"category":"Utilities"},{"id":"c57","date":"2025-08-15","particulars":"Marketing - Local ads","ref":"100230","type":"payment","amount":19273.95,"category":"Marketing"},{"id":"c58","date":"2025-08-17","particulars":"Sales - Jha Enterprises","ref":"UTR7755451294","type":"receipt","amount":305122.7,"category":"Sales"},{"id":"c59","date":"2025-08-19","particulars":"Purchases - Sunrise Suppliers","ref":"100227","type":"payment","amount":289646.83,"category":"Purchases"},{"id":"c60","date":"2025-08-22","particulars":"Transport - Freight","ref":"100231","type":"payment","amount":12593.44,"category":"Transport"},{"id":"c61","date":"2025-08-25","particulars":"Sales - Mithila Stores","ref":"UTR6123460427","type":"receipt","amount":276516.67,"category":"Sales"},{"id":"c62","date":"2025-08-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-082025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c63","date":"2025-09-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-092025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c64","date":"2025-09-03","particulars":"Sales - Kumari Retail","ref":"CHQ423473","type":"receipt","amount":248868.35,"category":"Sales"},{"id":"c65","date":"2025-09-05","particulars":"Rent - Shop premises","ref":"100235","type":"payment","amount":60000,"category":"Rent"},{"id":"c66","date":"2025-09-06","particulars":"Purchases - Kisan Agro Supplies","ref":"100233","type":"payment","amount":366152.43,"category":"Purchases"},{"id":"c67","date":"2025-09-10","particulars":"Sales - Ravi Kumar & Sons","ref":"CHQ452635","type":"receipt","amount":261613.32,"category":"Sales"},{"id":"c68","date":"2025-09-12","particulars":"Utilities - Electricity & water","ref":"100236","type":"payment","amount":16920.11,"category":"Utilities"},{"id":"c69","date":"2025-09-15","particulars":"Marketing - Local ads","ref":"100237","type":"payment","amount":24344.39,"category":"Marketing"},{"id":"c70","date":"2025-09-15","particulars":"Drawings - Proprietor","ref":"100239","type":"payment","amount":40000,"category":"Drawings"},{"id":"c71","date":"2025-09-17","particulars":"Sales - Gupta Electricals","ref":"CHQ431637","type":"receipt","amount":279912.88,"category":"Sales"},{"id":"c72","date":"2025-09-19","particulars":"Purchases - Sunrise Suppliers","ref":"100234","type":"payment","amount":299579.26,"category":"Purchases"},{"id":"c73","date":"2025-09-22","particulars":"Transport - Freight","ref":"100238","type":"payment","amount":15937.12,"category":"Transport"},{"id":"c74","date":"2025-09-25","particulars":"Sales - Anand Traders","ref":"CHQ437052","type":"receipt","amount":291640.57,"category":"Sales"},{"id":"c75","date":"2025-09-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-092025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c76","date":"2025-10-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-102025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c77","date":"2025-10-03","particulars":"Sales - Jha Enterprises","ref":"CHQ460566","type":"receipt","amount":261634.56,"category":"Sales"},{"id":"c78","date":"2025-10-05","particulars":"Rent - Shop premises","ref":"100242","type":"payment","amount":60000,"category":"Rent"},{"id":"c79","date":"2025-10-06","particulars":"Purchases - Kisan Agro Supplies","ref":"100240","type":"payment","amount":408993.39,"category":"Purchases"},{"id":"c80","date":"2025-10-10","particulars":"Sales - Anand Traders","ref":"UTR1898449629","type":"receipt","amount":268505.49,"category":"Sales"},{"id":"c81","date":"2025-10-12","particulars":"Utilities - Electricity & water","ref":"100243","type":"payment","amount":14633.36,"category":"Utilities"},{"id":"c82","date":"2025-10-15","particulars":"Marketing - Local ads","ref":"100244","type":"payment","amount":22087.35,"category":"Marketing"},{"id":"c83","date":"2025-10-17","particulars":"Sales - Anand Traders","ref":"CHQ419031","type":"receipt","amount":401044.32,"category":"Sales"},{"id":"c84","date":"2025-10-19","particulars":"Purchases - Sunrise Suppliers","ref":"100241","type":"payment","amount":334630.96,"category":"Purchases"},{"id":"c85","date":"2025-10-22","particulars":"Transport - Freight","ref":"100245","type":"payment","amount":12970.04,"category":"Transport"},{"id":"c86","date":"2025-10-25","particulars":"Sales - Gupta Electricals","ref":"UTR6750958129","type":"receipt","amount":262634.05,"category":"Sales"},{"id":"c87","date":"2025-10-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-102025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c88","date":"2025-11-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-112025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c89","date":"2025-11-03","particulars":"Sales - Singh Hardware","ref":"UTR1504369410","type":"receipt","amount":223618.16,"category":"Sales"},{"id":"c90","date":"2025-11-05","particulars":"Rent - Shop premises","ref":"100248","type":"payment","amount":60000,"category":"Rent"},{"id":"c91","date":"2025-11-06","particulars":"Purchases - Bharat Wholesale","ref":"100246","type":"payment","amount":450207.15,"category":"Purchases"},{"id":"c92","date":"2025-11-10","particulars":"Sales - Anand Traders","ref":"CHQ488621","type":"receipt","amount":329269.18,"category":"Sales"},{"id":"c93","date":"2025-11-12","particulars":"Utilities - Electricity & water","ref":"100249","type":"payment","amount":16356.05,"category":"Utilities"},{"id":"c94","date":"2025-11-14","particulars":"Repairs - Kumar Electricals","ref":"190001","type":"payment","amount":9800,"category":"Repairs"},{"id":"c95","date":"2025-11-15","particulars":"Marketing - Local ads","ref":"100250","type":"payment","amount":22631,"category":"Marketing"},{"id":"c96","date":"2025-11-17","particulars":"Sales - Jha Enterprises","ref":"CHQ484159","type":"receipt","amount":405821.75,"category":"Sales"},{"id":"c97","date":"2025-11-19","particulars":"Purchases - Kisan Agro Supplies","ref":"100247","type":"payment","amount":368351.3,"category":"Purchases"},{"id":"c98","date":"2025-11-22","particulars":"Transport - Freight","ref":"100251","type":"payment","amount":18539.83,"category":"Transport"},{"id":"c99","date":"2025-11-25","particulars":"Sales - Ravi Kumar & Sons","ref":"CHQ444854","type":"receipt","amount":386759.76,"category":"Sales"},{"id":"c100","date":"2025-11-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-112025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c101","date":"2025-12-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-122025","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c102","date":"2025-12-03","particulars":"Sales - Ravi Kumar & Sons","ref":"CHQ439766","type":"receipt","amount":329662.04,"category":"Sales"},{"id":"c103","date":"2025-12-03","particulars":"Sales - Gupta Electricals","ref":"CHQ455120","type":"receipt","amount":78000,"category":"Sales"},{"id":"c104","date":"2025-12-05","particulars":"Rent - Shop premises","ref":"100254","type":"payment","amount":60000,"category":"Rent"},{"id":"c105","date":"2025-12-06","particulars":"Purchases - Bharat Wholesale","ref":"100252","type":"payment","amount":350483.58,"category":"Purchases"},{"id":"c106","date":"2025-12-10","particulars":"Sales - Jha Enterprises","ref":"CHQ446873","type":"receipt","amount":236737.25,"category":"Sales"},{"id":"c107","date":"2025-12-12","particulars":"Utilities - Electricity & water","ref":"100255","type":"payment","amount":13961.04,"category":"Utilities"},{"id":"c108","date":"2025-12-15","particulars":"Marketing - Local ads","ref":"100256","type":"payment","amount":32825.2,"category":"Marketing"},{"id":"c109","date":"2025-12-15","particulars":"Drawings - Proprietor","ref":"100258","type":"payment","amount":40000,"category":"Drawings"},{"id":"c110","date":"2025-12-17","particulars":"Sales - Ravi Kumar & Sons","ref":"CHQ453487","type":"receipt","amount":202416.27,"category":"Sales"},{"id":"c111","date":"2025-12-19","particulars":"Purchases - National Distributors","ref":"100253","type":"payment","amount":286759.3,"category":"Purchases"},{"id":"c112","date":"2025-12-22","particulars":"Transport - Freight","ref":"100257","type":"payment","amount":13117.98,"category":"Transport"},{"id":"c113","date":"2025-12-25","particulars":"Sales - Singh Hardware","ref":"UTR3715305688","type":"receipt","amount":264767.3,"category":"Sales"},{"id":"c114","date":"2025-12-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-122025","type":"payment","amount":150000,"category":"Salaries"},{"id":"c115","date":"2026-01-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-012026","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c116","date":"2026-01-03","particulars":"Sales - Ravi Kumar & Sons","ref":"UTR9299857404","type":"receipt","amount":269049.78,"category":"Sales"},{"id":"c117","date":"2026-01-05","particulars":"Rent - Shop premises","ref":"100261","type":"payment","amount":60000,"category":"Rent"},{"id":"c118","date":"2026-01-06","particulars":"Purchases - Kisan Agro Supplies","ref":"100259","type":"payment","amount":346460.58,"category":"Purchases"},{"id":"c119","date":"2026-01-10","particulars":"Sales - Anand Traders","ref":"CHQ420484","type":"receipt","amount":243944.72,"category":"Sales"},{"id":"c120","date":"2026-01-12","particulars":"Utilities - Electricity & water","ref":"100262","type":"payment","amount":15102.2,"category":"Utilities"},{"id":"c121","date":"2026-01-15","particulars":"Marketing - Local ads","ref":"100263","type":"payment","amount":32296.92,"category":"Marketing"},{"id":"c122","date":"2026-01-17","particulars":"Sales - Patel Distributors","ref":"CHQ483619","type":"receipt","amount":244532.24,"category":"Sales"},{"id":"c123","date":"2026-01-19","particulars":"Purchases - Sunrise Suppliers","ref":"100260","type":"payment","amount":283467.75,"category":"Purchases"},{"id":"c124","date":"2026-01-20","particulars":"Purchases - Sharma Agencies","ref":"190002","type":"payment","amount":54300,"category":"Purchases"},{"id":"c125","date":"2026-01-22","particulars":"Transport - Freight","ref":"100264","type":"payment","amount":16925.98,"category":"Transport"},{"id":"c126","date":"2026-01-25","particulars":"Sales - Sharma Agencies","ref":"UTR4449930746","type":"receipt","amount":254216.98,"category":"Sales"},{"id":"c127","date":"2026-01-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-012026","type":"payment","amount":150000,"category":"Salaries"},{"id":"c128","date":"2026-02-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-022026","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c129","date":"2026-02-03","particulars":"Sales - Mithila Stores","ref":"UTR7669410905","type":"receipt","amount":283994.39,"category":"Sales"},{"id":"c130","date":"2026-02-05","particulars":"Rent - Shop premises","ref":"100267","type":"payment","amount":60000,"category":"Rent"},{"id":"c131","date":"2026-02-06","particulars":"Purchases - Kisan Agro Supplies","ref":"100265","type":"payment","amount":344922.02,"category":"Purchases"},{"id":"c132","date":"2026-02-08","particulars":"Utilities - Electricity bill","ref":"190003","type":"payment","amount":16820,"category":"Utilities"},{"id":"c133","date":"2026-02-08","particulars":"Utilities - Electricity bill","ref":"190003","type":"payment","amount":16820,"category":"Utilities"},{"id":"c134","date":"2026-02-10","particulars":"Sales - Gupta Electricals","ref":"CHQ411329","type":"receipt","amount":194247.1,"category":"Sales"},{"id":"c135","date":"2026-02-12","particulars":"Utilities - Electricity & water","ref":"100268","type":"payment","amount":17999.91,"category":"Utilities"},{"id":"c136","date":"2026-02-15","particulars":"Marketing - Local ads","ref":"100269","type":"payment","amount":19993.84,"category":"Marketing"},{"id":"c137","date":"2026-02-17","particulars":"Sales - Verma & Sons","ref":"CHQ433363","type":"receipt","amount":240297.73,"category":"Sales"},{"id":"c138","date":"2026-02-19","particulars":"Purchases - Sunrise Suppliers","ref":"100266","type":"payment","amount":282208.93,"category":"Purchases"},{"id":"c139","date":"2026-02-22","particulars":"Transport - Freight","ref":"100270","type":"payment","amount":15821.89,"category":"Transport"},{"id":"c140","date":"2026-02-25","particulars":"Sales - Anand Traders","ref":"UTR6492456514","type":"receipt","amount":289800.66,"category":"Sales"},{"id":"c141","date":"2026-02-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-022026","type":"payment","amount":150000,"category":"Salaries"},{"id":"c142","date":"2026-03-01","particulars":"Loan interest - Term loan","ref":"ECS-LI-032026","type":"payment","amount":8500,"category":"Loan Interest"},{"id":"c143","date":"2026-03-03","particulars":"Sales - Verma & Sons","ref":"CHQ417858","type":"receipt","amount":306343.73,"category":"Sales"},{"id":"c144","date":"2026-03-05","particulars":"Rent - Shop premises","ref":"100273","type":"payment","amount":60000,"category":"Rent"},{"id":"c145","date":"2026-03-06","particulars":"Purchases - National Distributors","ref":"100271","type":"payment","amount":378736.4,"category":"Purchases"},{"id":"c146","date":"2026-03-10","particulars":"Sales - Ravi Kumar & Sons","ref":"CHQ455651","type":"receipt","amount":282494.15,"category":"Sales"},{"id":"c147","date":"2026-03-12","particulars":"Utilities - Electricity & water","ref":"100274","type":"payment","amount":17466.57,"category":"Utilities"},{"id":"c148","date":"2026-03-15","particulars":"Marketing - Local ads","ref":"100275","type":"payment","amount":32162.82,"category":"Marketing"},{"id":"c149","date":"2026-03-15","particulars":"Drawings - Proprietor","ref":"100277","type":"payment","amount":40000,"category":"Drawings"},{"id":"c150","date":"2026-03-17","particulars":"Sales - Verma & Sons","ref":"CHQ414739","type":"receipt","amount":226087.95,"category":"Sales"},{"id":"c151","date":"2026-03-19","particulars":"Purchases - Sunrise Suppliers","ref":"100272","type":"payment","amount":309875.24,"category":"Purchases"},{"id":"c152","date":"2026-03-22","particulars":"Transport - Freight","ref":"100276","type":"payment","amount":16389.49,"category":"Transport"},{"id":"c153","date":"2026-03-25","particulars":"Sales - Kumari Retail","ref":"CHQ482433","type":"receipt","amount":306063.91,"category":"Sales"},{"id":"c154","date":"2026-03-28","particulars":"Salaries - Staff","ref":"NEFT-SAL-032026","type":"payment","amount":150000,"category":"Salaries"},{"id":"c155","date":"2026-03-29","particulars":"Transport - Safe Express","ref":"190004","type":"payment","amount":17400,"category":"Transport"},{"id":"c156","date":"2026-03-30","particulars":"Sales - Anand Traders","ref":"CHQ471230","type":"receipt","amount":64000,"category":"Sales"},{"id":"c157","date":"2026-03-30","particulars":"Marketing - Daily ad insert","ref":"190005","type":"payment","amount":26500,"category":"Marketing"}],"passbook":[{"id":"p158","date":"2025-04-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-042025","type":"withdrawal","amount":8500},{"id":"p159","date":"2025-04-06","description":"CHQ DEP CHQ452440 - Singh Hardware","ref":"CHQ452440","type":"deposit","amount":222705.55},{"id":"p160","date":"2025-04-08","description":"CHQ PAID 100203 - Landlord","ref":"100203","type":"withdrawal","amount":60000},{"id":"p161","date":"2025-04-10","description":"CHQ PAID 100201 - National Distributors","ref":"100201","type":"withdrawal","amount":317076.33},{"id":"p162","date":"2025-04-12","description":"CHQ DEP CHQ477481 - Mithila Stores","ref":"CHQ477481","type":"deposit","amount":232966.8},{"id":"p163","date":"2025-04-15","description":"CHQ PAID 100204 - MSEDCL","ref":"100204","type":"withdrawal","amount":17526.92},{"id":"p164","date":"2025-04-19","description":"CHQ DEP CHQ422865 - Patel Distributors","ref":"CHQ422865","type":"deposit","amount":230609.16},{"id":"p165","date":"2025-04-19","description":"CHQ PAID 100205 - Ad agency","ref":"100205","type":"withdrawal","amount":33376.09},{"id":"p166","date":"2025-04-25","description":"CHQ PAID 100202 - Sunrise Suppliers","ref":"100202","type":"withdrawal","amount":259426.09},{"id":"p167","date":"2025-04-25","description":"CHQ PAID 100206 - Freight carrier","ref":"100206","type":"withdrawal","amount":14223.28},{"id":"p168","date":"2025-04-28","description":"CHQ DEP CHQ440157 - Verma & Sons","ref":"CHQ440157","type":"deposit","amount":264819.26},{"id":"p169","date":"2025-04-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-042025","type":"withdrawal","amount":150000},{"id":"p170","date":"2025-05-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-052025","type":"withdrawal","amount":8500},{"id":"p171","date":"2025-05-05","description":"CHQ DEP CHQ469484 - Verma & Sons","ref":"CHQ469484","type":"deposit","amount":207257.08},{"id":"p172","date":"2025-05-08","description":"CHQ PAID 100209 - Landlord","ref":"100209","type":"withdrawal","amount":60000},{"id":"p173","date":"2025-05-11","description":"CHQ PAID 100207 - National Distributors","ref":"100207","type":"withdrawal","amount":328919.16},{"id":"p174","date":"2025-05-12","description":"CHQ DEP CHQ477640 - Singh Hardware","ref":"CHQ477640","type":"deposit","amount":178697.4},{"id":"p175","date":"2025-05-15","description":"CHQ PAID 100210 - MSEDCL","ref":"100210","type":"withdrawal","amount":13725.51},{"id":"p176","date":"2025-05-17","description":"NEFT/UPI CR - Jha Enterprises","ref":"UTR4462376164","type":"deposit","amount":278746.43},{"id":"p177","date":"2025-05-19","description":"CHQ PAID 100211 - Ad agency","ref":"100211","type":"withdrawal","amount":26890.77},{"id":"p178","date":"2025-05-24","description":"CHQ PAID 100208 - Bharat Wholesale","ref":"100208","type":"withdrawal","amount":269115.67},{"id":"p179","date":"2025-05-25","description":"CHQ PAID 100212 - Freight carrier","ref":"100212","type":"withdrawal","amount":16443.55},{"id":"p180","date":"2025-05-26","description":"NEFT/UPI CR - Gupta Electricals","ref":"UTR5475330336","type":"deposit","amount":313343.12},{"id":"p181","date":"2025-05-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-052025","type":"withdrawal","amount":150000},{"id":"p182","date":"2025-06-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-062025","type":"withdrawal","amount":8500},{"id":"p183","date":"2025-06-05","description":"CHQ DEP CHQ470756 - Anand Traders","ref":"CHQ470756","type":"deposit","amount":275486.53},{"id":"p184","date":"2025-06-08","description":"CHQ PAID 100215 - Landlord","ref":"100215","type":"withdrawal","amount":60000},{"id":"p185","date":"2025-06-12","description":"CHQ DEP CHQ477392 - Singh Hardware","ref":"CHQ477392","type":"deposit","amount":282047.39},{"id":"p186","date":"2025-06-12","description":"CHQ PAID 100213 - Sunrise Suppliers","ref":"100213","type":"withdrawal","amount":353926.12},{"id":"p187","date":"2025-06-15","description":"CHQ PAID 100216 - MSEDCL","ref":"100216","type":"withdrawal","amount":15039.29},{"id":"p188","date":"2025-06-17","description":"CHQ PAID 100219 - Self","ref":"100219","type":"withdrawal","amount":40000},{"id":"p189","date":"2025-06-19","description":"CHQ DEP CHQ459890 - Sharma Agencies","ref":"CHQ459890","type":"deposit","amount":262483.42},{"id":"p190","date":"2025-06-19","description":"CHQ PAID 100217 - Ad agency","ref":"100217","type":"withdrawal","amount":28290.13},{"id":"p191","date":"2025-06-23","description":"CHQ PAID 100214 - National Distributors","ref":"100214","type":"withdrawal","amount":289575.92},{"id":"p192","date":"2025-06-25","description":"CHQ PAID 100218 - Freight carrier","ref":"100218","type":"withdrawal","amount":12060.16},{"id":"p193","date":"2025-06-28","description":"CHQ DEP CHQ484984 - Ravi Kumar & Sons","ref":"CHQ484984","type":"deposit","amount":209862.64},{"id":"p194","date":"2025-06-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-062025","type":"withdrawal","amount":150000},{"id":"p195","date":"2025-06-30","description":"SMS & service charges incl GST","ref":"","type":"withdrawal","amount":590},{"id":"p196","date":"2025-06-30","description":"Interest credited on current account","ref":"","type":"deposit","amount":3593},{"id":"p197","date":"2025-07-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-072025","type":"withdrawal","amount":8500},{"id":"p198","date":"2025-07-06","description":"CHQ DEP CHQ418269 - Singh Hardware","ref":"CHQ418269","type":"deposit","amount":255874.04},{"id":"p199","date":"2025-07-08","description":"CHQ PAID 100222 - Landlord","ref":"100222","type":"withdrawal","amount":60000},{"id":"p200","date":"2025-07-11","description":"NEFT/UPI CR - Patel Distributors","ref":"UTR9652315563","type":"deposit","amount":209624.36},{"id":"p201","date":"2025-07-11","description":"CHQ PAID 100220 - Bharat Wholesale","ref":"100220","type":"withdrawal","amount":326409.47},{"id":"p202","date":"2025-07-15","description":"CHQ PAID 100223 - MSEDCL","ref":"100223","type":"withdrawal","amount":18127.58},{"id":"p203","date":"2025-07-19","description":"CHQ DEP CHQ448962 - Patel Distributors","ref":"CHQ448962","type":"deposit","amount":202518.99},{"id":"p204","date":"2025-07-19","description":"CHQ PAID 100224 - Ad agency","ref":"100224","type":"withdrawal","amount":25530.49},{"id":"p205","date":"2025-07-22","description":"CHQ PAID 100221 - Kisan Agro Supplies","ref":"100221","type":"withdrawal","amount":267062.3},{"id":"p206","date":"2025-07-25","description":"CHQ PAID 100225 - Freight carrier","ref":"100225","type":"withdrawal","amount":17324.8},{"id":"p207","date":"2025-07-28","description":"CHQ DEP CHQ489633 - Patel Distributors","ref":"CHQ489633","type":"deposit","amount":310622.96},{"id":"p208","date":"2025-07-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-072025","type":"withdrawal","amount":150000},{"id":"p209","date":"2025-08-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-082025","type":"withdrawal","amount":8500},{"id":"p210","date":"2025-08-05","description":"CHQ DEP CHQ467449 - Patel Distributors","ref":"CHQ467449","type":"deposit","amount":206339.42},{"id":"p211","date":"2025-08-08","description":"CHQ PAID 100228 - Landlord","ref":"100228","type":"withdrawal","amount":60000},{"id":"p212","date":"2025-08-10","description":"CHQ PAID 100226 - Bharat Wholesale","ref":"100226","type":"withdrawal","amount":354012.79},{"id":"p213","date":"2025-08-12","description":"CHQ DEP CHQ440473 - Gupta Electricals","ref":"CHQ440473","type":"deposit","amount":242228.74},{"id":"p214","date":"2025-08-12","description":"CHQ PAID 100232 - IT Mart","ref":"100232","type":"withdrawal","amount":85000},{"id":"p215","date":"2025-08-15","description":"CHQ PAID 100229 - MSEDCL","ref":"100229","type":"withdrawal","amount":17536.72},{"id":"p216","date":"2025-08-17","description":"NEFT/UPI CR - Jha Enterprises","ref":"UTR7755451294","type":"deposit","amount":305122.7},{"id":"p217","date":"2025-08-19","description":"CHQ PAID 100230 - Ad agency","ref":"100230","type":"withdrawal","amount":19273.95},{"id":"p218","date":"2025-08-21","description":"CHQ PAID 100227 - Sunrise Suppliers","ref":"100227","type":"withdrawal","amount":289646.83},{"id":"p219","date":"2025-08-25","description":"CHQ PAID 100231 - Freight carrier","ref":"100231","type":"withdrawal","amount":12593.44},{"id":"p220","date":"2025-08-26","description":"NEFT/UPI CR - Mithila Stores","ref":"UTR6123460427","type":"deposit","amount":276516.67},{"id":"p221","date":"2025-08-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-082025","type":"withdrawal","amount":150000},{"id":"p222","date":"2025-09-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-092025","type":"withdrawal","amount":8500},{"id":"p223","date":"2025-09-06","description":"CHQ DEP CHQ423473 - Kumari Retail","ref":"CHQ423473","type":"deposit","amount":248868.35},{"id":"p224","date":"2025-09-08","description":"CHQ PAID 100235 - Landlord","ref":"100235","type":"withdrawal","amount":60000},{"id":"p225","date":"2025-09-09","description":"CHQ PAID 100233 - Kisan Agro Supplies","ref":"100233","type":"withdrawal","amount":366152.43},{"id":"p226","date":"2025-09-12","description":"CHQ DEP CHQ452635 - Ravi Kumar & Sons","ref":"CHQ452635","type":"deposit","amount":261613.32},{"id":"p227","date":"2025-09-15","description":"CHQ PAID 100236 - MSEDCL","ref":"100236","type":"withdrawal","amount":16920.11},{"id":"p228","date":"2025-09-17","description":"CHQ PAID 100239 - Self","ref":"100239","type":"withdrawal","amount":40000},{"id":"p229","date":"2025-09-19","description":"CHQ DEP CHQ431637 - Gupta Electricals","ref":"CHQ431637","type":"deposit","amount":279912.88},{"id":"p230","date":"2025-09-19","description":"CHQ PAID 100237 - Ad agency","ref":"100237","type":"withdrawal","amount":24344.39},{"id":"p231","date":"2025-09-22","description":"CHQ PAID 100234 - Sunrise Suppliers","ref":"100234","type":"withdrawal","amount":299579.26},{"id":"p232","date":"2025-09-25","description":"CHQ PAID 100238 - Freight carrier","ref":"100238","type":"withdrawal","amount":15937.12},{"id":"p233","date":"2025-09-28","description":"CHQ DEP CHQ437052 - Anand Traders","ref":"CHQ437052","type":"deposit","amount":291640.57},{"id":"p234","date":"2025-09-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-092025","type":"withdrawal","amount":150000},{"id":"p235","date":"2025-09-30","description":"SMS & service charges incl GST","ref":"","type":"withdrawal","amount":590},{"id":"p236","date":"2025-09-30","description":"Interest credited on current account","ref":"","type":"deposit","amount":3379},{"id":"p237","date":"2025-10-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-102025","type":"withdrawal","amount":8500},{"id":"p238","date":"2025-10-06","description":"CHQ DEP CHQ460566 - Jha Enterprises","ref":"CHQ460566","type":"deposit","amount":261634.56},{"id":"p239","date":"2025-10-08","description":"CHQ PAID 100242 - Landlord","ref":"100242","type":"withdrawal","amount":60000},{"id":"p240","date":"2025-10-10","description":"NEFT/UPI CR - Anand Traders","ref":"UTR1898449629","type":"deposit","amount":268505.49},{"id":"p241","date":"2025-10-10","description":"ECS DR - LIC insurance premium","ref":"","type":"withdrawal","amount":12500},{"id":"p242","date":"2025-10-11","description":"CHQ PAID 100240 - Kisan Agro Supplies","ref":"100240","type":"withdrawal","amount":408993.39},{"id":"p243","date":"2025-10-15","description":"CHQ PAID 100243 - MSEDCL","ref":"100243","type":"withdrawal","amount":14633.36},{"id":"p244","date":"2025-10-19","description":"CHQ DEP CHQ419031 - Anand Traders","ref":"CHQ419031","type":"deposit","amount":401044.32},{"id":"p245","date":"2025-10-19","description":"CHQ PAID 100244 - Ad agency","ref":"100244","type":"withdrawal","amount":22087.35},{"id":"p246","date":"2025-10-24","description":"CHQ PAID 100241 - Sunrise Suppliers","ref":"100241","type":"withdrawal","amount":334630.96},{"id":"p247","date":"2025-10-25","description":"CHQ PAID 100245 - Freight carrier","ref":"100245","type":"withdrawal","amount":12970.04},{"id":"p248","date":"2025-10-26","description":"NEFT/UPI CR - Gupta Electricals","ref":"UTR6750958129","type":"deposit","amount":262634.05},{"id":"p249","date":"2025-10-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-102025","type":"withdrawal","amount":150000},{"id":"p250","date":"2025-11-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-112025","type":"withdrawal","amount":8500},{"id":"p251","date":"2025-11-04","description":"NEFT/UPI CR - Singh Hardware","ref":"UTR1504369410","type":"deposit","amount":223618.16},{"id":"p252","date":"2025-11-08","description":"CHQ PAID 100246 - Bharat Wholesale","ref":"100246","type":"withdrawal","amount":450207.15},{"id":"p253","date":"2025-11-08","description":"CHQ PAID 100248 - Landlord","ref":"100248","type":"withdrawal","amount":60000},{"id":"p254","date":"2025-11-12","description":"CHQ DEP CHQ488621 - Anand Traders","ref":"CHQ488621","type":"deposit","amount":329269.18},{"id":"p255","date":"2025-11-15","description":"CHQ PAID 100249 - MSEDCL","ref":"100249","type":"withdrawal","amount":16356.05},{"id":"p256","date":"2025-11-19","description":"CHQ PAID 100250 - Ad agency","ref":"100250","type":"withdrawal","amount":22631},{"id":"p257","date":"2025-11-20","description":"CHQ DEP CHQ484159 - Jha Enterprises","ref":"CHQ484159","type":"deposit","amount":405821.75},{"id":"p258","date":"2025-11-23","description":"CHQ PAID 100247 - Kisan Agro Supplies","ref":"100247","type":"withdrawal","amount":368351.3},{"id":"p259","date":"2025-11-25","description":"CHQ PAID 100251 - Freight carrier","ref":"100251","type":"withdrawal","amount":18539.83},{"id":"p260","date":"2025-11-27","description":"CHQ DEP CHQ444854 - Ravi Kumar & Sons","ref":"CHQ444854","type":"deposit","amount":386759.76},{"id":"p261","date":"2025-11-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-112025","type":"withdrawal","amount":150000},{"id":"p262","date":"2025-12-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-122025","type":"withdrawal","amount":8500},{"id":"p263","date":"2025-12-05","description":"CHQ DEP CHQ439766 - Ravi Kumar & Sons","ref":"CHQ439766","type":"deposit","amount":329662.04},{"id":"p264","date":"2025-12-05","description":"CHQ DEP CHQ455120 - Gupta Electricals","ref":"CHQ455120","type":"deposit","amount":78000},{"id":"p265","date":"2025-12-08","description":"CHQ PAID 100254 - Landlord","ref":"100254","type":"withdrawal","amount":60000},{"id":"p266","date":"2025-12-09","description":"CHQ PAID 100252 - Bharat Wholesale","ref":"100252","type":"withdrawal","amount":350483.58},{"id":"p267","date":"2025-12-12","description":"CHQ RETURNED UNPAID - Insufficient funds CHQ455120","ref":"RTN455120","type":"withdrawal","amount":78000},{"id":"p268","date":"2025-12-12","description":"Cheque return charges incl GST","ref":"","type":"withdrawal","amount":750},{"id":"p269","date":"2025-12-13","description":"CHQ DEP CHQ446873 - Jha Enterprises","ref":"CHQ446873","type":"deposit","amount":236737.25},{"id":"p270","date":"2025-12-15","description":"CHQ PAID 100255 - MSEDCL","ref":"100255","type":"withdrawal","amount":13961.04},{"id":"p271","date":"2025-12-17","description":"CHQ PAID 100258 - Self","ref":"100258","type":"withdrawal","amount":40000},{"id":"p272","date":"2025-12-19","description":"CHQ DEP CHQ453487 - Ravi Kumar & Sons","ref":"CHQ453487","type":"deposit","amount":202416.27},{"id":"p273","date":"2025-12-19","description":"CHQ PAID 100256 - Ad agency","ref":"100256","type":"withdrawal","amount":32825.2},{"id":"p274","date":"2025-12-21","description":"CHQ PAID 100253 - National Distributors","ref":"100253","type":"withdrawal","amount":286759.3},{"id":"p275","date":"2025-12-25","description":"NEFT/UPI CR - Singh Hardware","ref":"UTR3715305688","type":"deposit","amount":264767.3},{"id":"p276","date":"2025-12-25","description":"CHQ PAID 100257 - Freight carrier","ref":"100257","type":"withdrawal","amount":13117.98},{"id":"p277","date":"2025-12-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-122025","type":"withdrawal","amount":150000},{"id":"p278","date":"2025-12-31","description":"SMS & service charges incl GST","ref":"","type":"withdrawal","amount":590},{"id":"p279","date":"2025-12-31","description":"Interest credited on current account","ref":"","type":"deposit","amount":2992},{"id":"p280","date":"2026-01-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-012026","type":"withdrawal","amount":8500},{"id":"p281","date":"2026-01-03","description":"NEFT/UPI CR - Ravi Kumar & Sons","ref":"UTR9299857404","type":"deposit","amount":269049.78},{"id":"p282","date":"2026-01-08","description":"CHQ PAID 100261 - Landlord","ref":"100261","type":"withdrawal","amount":60000},{"id":"p283","date":"2026-01-10","description":"ECS DR - LIC insurance premium","ref":"","type":"withdrawal","amount":12500},{"id":"p284","date":"2026-01-12","description":"CHQ PAID 100259 - Kisan Agro Supplies","ref":"100259","type":"withdrawal","amount":346460.58},{"id":"p285","date":"2026-01-13","description":"CHQ DEP CHQ420484 - Anand Traders","ref":"CHQ420484","type":"deposit","amount":243944.72},{"id":"p286","date":"2026-01-15","description":"CHQ PAID 100262 - MSEDCL","ref":"100262","type":"withdrawal","amount":15102.2},{"id":"p287","date":"2026-01-19","description":"CHQ PAID 100263 - Ad agency","ref":"100263","type":"withdrawal","amount":32296.92},{"id":"p288","date":"2026-01-20","description":"CHQ DEP CHQ483619 - Patel Distributors","ref":"CHQ483619","type":"deposit","amount":244532.24},{"id":"p289","date":"2026-01-22","description":"CHQ PAID 100260 - Sunrise Suppliers","ref":"100260","type":"withdrawal","amount":283467.75},{"id":"p290","date":"2026-01-23","description":"CHQ PAID 190002 - Sharma Agencies","ref":"190002","type":"withdrawal","amount":45300},{"id":"p291","date":"2026-01-25","description":"CHQ PAID 100264 - Freight carrier","ref":"100264","type":"withdrawal","amount":16925.98},{"id":"p292","date":"2026-01-26","description":"NEFT/UPI CR - Sharma Agencies","ref":"UTR4449930746","type":"deposit","amount":254216.98},{"id":"p293","date":"2026-01-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-012026","type":"withdrawal","amount":150000},{"id":"p294","date":"2026-02-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-022026","type":"withdrawal","amount":8500},{"id":"p295","date":"2026-02-03","description":"NEFT/UPI CR - Mithila Stores","ref":"UTR7669410905","type":"deposit","amount":283994.39},{"id":"p296","date":"2026-02-08","description":"CHQ PAID 100267 - Landlord","ref":"100267","type":"withdrawal","amount":60000},{"id":"p297","date":"2026-02-10","description":"CHQ PAID 100265 - Kisan Agro Supplies","ref":"100265","type":"withdrawal","amount":344922.02},{"id":"p298","date":"2026-02-11","description":"CHQ PAID 190003 - MSEDCL","ref":"190003","type":"withdrawal","amount":16820},{"id":"p299","date":"2026-02-13","description":"CHQ DEP CHQ411329 - Gupta Electricals","ref":"CHQ411329","type":"deposit","amount":194247.1},{"id":"p300","date":"2026-02-14","description":"NEFT CR - Ravi Kumar & Sons","ref":"UTR9988776655","type":"deposit","amount":42500},{"id":"p301","date":"2026-02-15","description":"CHQ PAID 100268 - MSEDCL","ref":"100268","type":"withdrawal","amount":17999.91},{"id":"p302","date":"2026-02-19","description":"CHQ DEP CHQ433363 - Verma & Sons","ref":"CHQ433363","type":"deposit","amount":240297.73},{"id":"p303","date":"2026-02-19","description":"CHQ PAID 100269 - Ad agency","ref":"100269","type":"withdrawal","amount":19993.84},{"id":"p304","date":"2026-02-22","description":"CHQ PAID 100266 - Sunrise Suppliers","ref":"100266","type":"withdrawal","amount":282208.93},{"id":"p305","date":"2026-02-25","description":"CHQ PAID 100270 - Freight carrier","ref":"100270","type":"withdrawal","amount":15821.89},{"id":"p306","date":"2026-02-26","description":"NEFT/UPI CR - Anand Traders","ref":"UTR6492456514","type":"deposit","amount":289800.66},{"id":"p307","date":"2026-02-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-022026","type":"withdrawal","amount":150000},{"id":"p308","date":"2026-03-01","description":"NEFT DR - Bank loan","ref":"ECS-LI-032026","type":"withdrawal","amount":8500},{"id":"p309","date":"2026-03-06","description":"CHQ DEP CHQ417858 - Verma & Sons","ref":"CHQ417858","type":"deposit","amount":306343.73},{"id":"p310","date":"2026-03-08","description":"CHQ PAID 100271 - National Distributors","ref":"100271","type":"withdrawal","amount":378736.4},{"id":"p311","date":"2026-03-08","description":"CHQ PAID 100273 - Landlord","ref":"100273","type":"withdrawal","amount":60000},{"id":"p312","date":"2026-03-12","description":"CHQ DEP CHQ455651 - Ravi Kumar & Sons","ref":"CHQ455651","type":"deposit","amount":282494.15},{"id":"p313","date":"2026-03-15","description":"CHQ PAID 100274 - MSEDCL","ref":"100274","type":"withdrawal","amount":17466.57},{"id":"p314","date":"2026-03-17","description":"CHQ PAID 100277 - Self","ref":"100277","type":"withdrawal","amount":40000},{"id":"p315","date":"2026-03-19","description":"CHQ DEP CHQ414739 - Verma & Sons","ref":"CHQ414739","type":"deposit","amount":226087.95},{"id":"p316","date":"2026-03-19","description":"CHQ PAID 100275 - Ad agency","ref":"100275","type":"withdrawal","amount":32162.82},{"id":"p317","date":"2026-03-23","description":"CHQ PAID 100272 - Sunrise Suppliers","ref":"100272","type":"withdrawal","amount":309875.24},{"id":"p318","date":"2026-03-25","description":"CHQ PAID 100276 - Freight carrier","ref":"100276","type":"withdrawal","amount":16389.49},{"id":"p319","date":"2026-03-27","description":"CHQ DEP CHQ482433 - Kumari Retail","ref":"CHQ482433","type":"deposit","amount":306063.91},{"id":"p320","date":"2026-03-28","description":"NEFT DR - Staff payroll","ref":"NEFT-SAL-032026","type":"withdrawal","amount":150000},{"id":"p321","date":"2026-03-31","description":"SMS & service charges incl GST","ref":"","type":"withdrawal","amount":708},{"id":"p322","date":"2026-03-31","description":"Interest credited on current account","ref":"","type":"deposit","amount":3660}],"seq":322};</script>
+<script>
+/* BRS engine (reconcile, metrics, projection, chat rules, demo generator, in-process API router).
+   Runs in Node (server.js) and in the browser (standalone.html). */
+(function(root){
+const FIXED=new Set(['rent','salaries','utilities','insurance','loan interest']);
+const NON_PL=new Set(['capital','loan received','loan repayment','drawings','asset purchase']);
+const CATEGORIES=['Sales','Service Income','Interest Income','Other Income','Purchases','Rent','Salaries','Utilities','Insurance','Loan Interest','Transport','Marketing','Repairs','Bank Charges','Other Expense','Dishonour','Capital','Loan Received','Loan Repayment','Drawings','Asset Purchase'];
+const DIR={receipt:'in',deposit:'in',payment:'out',withdrawal:'out'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DEF={onboarded:false,truth:'passbook',window_days:15,stale_days:90,level:'beginner',goals:['reconcile','insights','forecast','chat'],business:'Retail / Trading'};
+let ST={company:'',cb_open:0,pb_open:0,cashbook:[],passbook:[],seq:0,settings:{...DEF},queried:[]};
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const inr=n=>(Math.round(n)<0?'-':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+const dday=s=>Date.parse(s+'T00:00:00Z')/864e5;
+const nid=p=>p+(++ST.seq);
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+
+function parseDate(s){
+  s=String(s||'').trim();let y,m,d,x;
+  if(x=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/)){y=+x[1];m=+x[2];d=+x[3]}
+  else if(x=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/)){d=+x[1];m=+x[2];y=+x[3]}
+  else throw new Error(`Unrecognised date '${s}' (use YYYY-MM-DD or DD-MM-YYYY)`);
+  const t=new Date(Date.UTC(y,m-1,d));
+  if(t.getUTCMonth()!=m-1||t.getUTCDate()!=d)throw new Error(`Invalid date '${s}'`);
+  return t.toISOString().slice(0,10)}
+function parseAmount(s){
+  if(typeof s=='number')return s;
+  s=String(s??'').replace(/[₹,\s]|rs\.?|inr/gi,'');if(s===''||s=='-')return 0;
+  const v=Number(s);if(Number.isNaN(v))throw new Error(`Bad amount '${s}'`);return v}
+function clean(kind,d){
+  const dt=parseDate(d.date),amt=parseAmount(d.amount);
+  if(!(amt>0))throw new Error('Amount must be greater than zero');
+  const ref=String(d.ref||'').trim().toUpperCase().slice(0,30),typ=String(d.type||'').trim().toLowerCase();
+  if(kind=='cashbook'){
+    if(typ!='receipt'&&typ!='payment')throw new Error('Type must be receipt or payment');
+    const cat=String(d.category||'').trim()||(typ=='receipt'?'Sales':'Other Expense');
+    return{date:dt,particulars:(String(d.particulars||'-').trim().slice(0,90))||'-',ref,type:typ,amount:r2(amt),category:cat.slice(0,30)}}
+  if(typ!='deposit'&&typ!='withdrawal')throw new Error('Type must be deposit or withdrawal');
+  return{date:dt,description:(String(d.description||'-').trim().slice(0,90))||'-',ref,type:typ,amount:r2(amt)}}
+function kindOf(e){const c=e.category.trim().toLowerCase();
+  if(c=='dishonour'&&e.type=='payment')return'revenue_minus';
+  if(NON_PL.has(c))return'non_pl';if(e.type=='receipt')return'income';return FIXED.has(c)?'fixed':'variable'}
+function bank(){
+  const cb=ST.cb_open+sum(ST.cashbook,e=>e.type=='receipt'?e.amount:-e.amount);
+  const pb=ST.pb_open+sum(ST.passbook,e=>e.type=='deposit'?e.amount:-e.amount);return[r2(cb),r2(pb)]}
+
+/* ---- csv ---- */
+function csvRows(text){
+  const rows=[];let row=[],f='',q=false;text=text.replace(/^﻿/,'');
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);f='';rows.push(row);row=[]}
+    else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
+function parseCsv(text,kind){
+  const all=csvRows(text);if(!all.length)return{rows:[],errors:[]};
+  const hdr=all[0].map(h=>h.trim().toLowerCase()),rows=[],errors=[];
+  all.slice(1).forEach((cells,i)=>{
+    const r={};hdr.forEach((h,j)=>r[h]=(cells[j]||'').trim());
+    if(!Object.values(r).some(v=>v))return;
+    const ref=r.ref||r['cheque no']||r.cheque_no||r['chq no'];
+    try{
+      if(kind=='cashbook'){let typ=(r.type||'').toLowerCase(),amt=r.amount||'';
+        if(!typ){const rc=parseAmount(r.receipt||r.debit||0),pm=parseAmount(r.payment||r.credit||0);if(rc){typ='receipt';amt=rc}else{typ='payment';amt=pm}}
+        rows.push(clean(kind,{date:r.date,particulars:r.particulars||r.narration,ref,type:typ,amount:amt,category:r.category}))}
+      else{let typ=(r.type||'').toLowerCase(),amt=r.amount||'';
+        if(!typ){const dp=parseAmount(r.deposit||r.credit||0),wd=parseAmount(r.withdrawal||r.debit||0);if(dp){typ='deposit';amt=dp}else{typ='withdrawal';amt=wd}}
+        rows.push(clean(kind,{date:r.date,description:r.description||r.particulars||r.narration,ref,type:typ,amount:amt}))}
+    }catch(e){errors.push(`Row ${i+2}: ${e.message}`)}});
+  return{rows,errors}}
+
+function classifyPb(p){const d=p.description.toLowerCase();
+  if(p.type=='withdrawal'){
+    if(/charge|fee|sms|gst|amc|penalty/.test(d))return['Bank Charges','Bank charges / fees'];
+    if(/return|bounce|dishon|insufficient|unpaid/.test(d))return['Dishonour','Customer cheque dishonoured'];
+    if(/ecs|emi|premium|insurance|lic/.test(d))return['Insurance','Standing instruction / premium'];
+    return['Other Expense','Direct debit by bank']}
+  if(/interest/.test(d))return['Interest Income','Interest credited by bank'];
+  if(/neft|rtgs|upi|imps|cr\b|deposit/.test(d))return['Sales','Direct deposit by customer'];
+  return['Other Income','Direct credit by bank']}
+
+/* ---- reconciliation ---- */
+const WHY={
+ mismatch:'The same cheque shows a different amount in each record, so one of them has a typing mistake.',
+ duplicate:'This looks like it was written twice in your cash book, but the bank only paid it once.',
+ dishonour:"A customer's cheque bounced. The bank took the money back, but your cash book still counts it as received.",
+ unrecorded_debit:'The bank deducted something (a fee or auto-payment) that is not in your cash book yet.',
+ unrecorded_credit:'The bank added money (interest or a direct deposit) that is not in your cash book yet.',
+ pending_payment:'You wrote this cheque but it has not reached the bank yet. This is normal and sorts itself out.',
+ stale_payment:'This cheque is old. Banks usually refuse cheques after 3 months, so it may never be paid.',
+ pending_receipt:'You deposited this cheque but the bank has not credited it yet. Normal for a few days.',
+ stale_receipt:'This deposit is taking unusually long. Check with the bank or the customer.'};
+const nref=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(CHEQUE|CHQ|CHK|NO)+/,'').replace(/^0+/,'');
+function reconcile(){
+  const S=ST.settings,WIN=+S.window_days,STALE=+S.stale_days,truth=S.truth,queried=new Set(ST.queried);
+  const so=(a,b)=>cmp(a.date,b.date)||cmp(a.id,b.id);
+  const cb=[...ST.cashbook].sort(so),pb=[...ST.passbook].sort(so);
+  const pairs=[],usedC=new Set(),usedP=new Set();
+  const link=(c,p,kind)=>{pairs.push({cb:c,pb:p,kind});usedC.add(c.id);usedP.add(p.id)};
+  const conflict=(c,p)=>!!(nref(c.ref)&&nref(p.ref)&&nref(c.ref)!=nref(p.ref));
+  const byRef=new Map();
+  pb.forEach(p=>{if(nref(p.ref)){const k=DIR[p.type]+'|'+nref(p.ref);if(!byRef.has(k))byRef.set(k,[]);byRef.get(k).push(p)}});
+  cb.forEach(c=>{if(!nref(c.ref))return;for(const p of byRef.get(DIR[c.type]+'|'+nref(c.ref))||[])
+    if(!usedP.has(p.id)&&Math.abs(p.amount-c.amount)<.005){link(c,p,'exact');break}});
+  cb.forEach(c=>{if(usedC.has(c.id)||!nref(c.ref))return;for(const p of byRef.get(DIR[c.type]+'|'+nref(c.ref))||[])
+    if(!usedP.has(p.id)){link(c,p,'mismatch');break}});
+  cb.forEach(c=>{if(usedC.has(c.id))return;let best=null;
+    for(const p of pb){if(usedP.has(p.id)||DIR[p.type]!=DIR[c.type]||conflict(c,p)||Math.abs(p.amount-c.amount)>=.005)continue;
+      const dd=Math.abs(dday(p.date)-dday(c.date));if(dd<=WIN&&(!best||dd<best[0]))best=[dd,p]}
+    if(best)link(c,best[1],'date')});
+  const dg=x=>[...String(Math.trunc(x))].sort().join('');
+  cb.forEach(c=>{if(usedC.has(c.id))return;
+    for(const p of pb){if(usedP.has(p.id)||DIR[p.type]!=DIR[c.type]||conflict(c,p))continue;
+      if(dg(c.amount)==dg(p.amount)&&Math.abs(c.amount-p.amount)>.005&&Math.abs(dday(p.date)-dday(c.date))<=WIN){link(c,p,'mismatch');break}}});
+
+  const dates=cb.concat(pb).map(e=>e.date),periodEnd=dates.length?dates.reduce((a,b)=>a>b?a:b):new Date().toISOString().slice(0,10);
+  const[cbBal,pbBal]=bank();
+  const seen=new Set(),dup=new Set();
+  cb.forEach(c=>{const k=JSON.stringify([c.date,c.type,r2(c.amount),c.ref,c.particulars]);if(seen.has(k)&&!usedC.has(c.id))dup.add(c.id);seen.add(k)});
+  const findings=[];let fid=0;
+  const add=(sev,typ,title,detail,amount,action=null,cb_id=null,pb_id=null,why='')=>{
+    const q=!!action&&action.kind=='flag_bank'&&queried.has(pb_id||cb_id);
+    findings.push({id:'f'+(++fid),severity:sev,type:typ,group:typ.startsWith('pending')&&sev=='low'?'timing':'attention',title,detail,why,amount:r2(amount),action:q?null:action,queried:q,cb_id,pb_id})};
+  const cbS={},pbS={};let pendIn=0,pendOut=0,dupIn=0,dupOut=0,unrIn=0,unrOut=0,errNet=0;const nPI=[],nPO=[],nUI=[],nUO=[];
+  const trusted=truth=='cashbook'?'cash book':'passbook';
+  pairs.forEach(pr=>{const c=pr.cb,p=pr.pb;
+    if(pr.kind=='mismatch'){const diff=r2(p.amount-c.amount);errNet+=c.type=='receipt'?diff:-diff;cbS[c.id]=pbS[p.id]='mismatch';
+      const act=truth=='passbook'?{kind:'set_cb_amount',cb_id:c.id,amount:p.amount,label:`Correct cash book to ${inr(p.amount)}`}:{kind:'flag_bank',key:p.id,label:`Ask the bank to correct it to ${inr(c.amount)}`};
+      add('high','mismatch',`Amount mismatch on ${c.ref||'entry'}`,`Cash book shows ${inr(c.amount)} (${c.particulars}) but bank shows ${inr(p.amount)}. Difference ${inr(Math.abs(diff))} - possible transposition or posting error. Trusted record: ${trusted}.`,Math.abs(diff),act,c.id,p.id,WHY.mismatch)}
+    else cbS[c.id]=pbS[p.id]='matched'});
+  cb.forEach(c=>{if(usedC.has(c.id))return;const age=Math.round(dday(periodEnd)-dday(c.date));
+    if(dup.has(c.id)){cbS[c.id]='duplicate';if(c.type=='payment')dupOut+=c.amount;else dupIn+=c.amount;
+      add('high','duplicate',`Possible duplicate entry: ${c.particulars}`,'Same date, party, cheque no. and amount appear twice in the cash book; the bank shows it once.',c.amount,{kind:'delete_cb',cb_id:c.id,label:'Delete duplicate entry'},c.id,null,WHY.duplicate);return}
+    cbS[c.id]='timing';
+    if(c.type=='payment'){pendOut+=c.amount;nPO.push(c);const st=age>STALE;
+      add(st?'medium':'low','pending_payment',st?`Stale cheque (older than ${STALE} days)`:'Cheque issued, not yet presented',`${c.particulars} - cheque ${c.ref||'-'} dated ${c.date} (${age} days ago).`+(st?' Bank may refuse it - consider reissuing / reversing.':' Timing difference; no entry needed.'),c.amount,null,c.id,null,st?WHY.stale_payment:WHY.pending_payment)}
+    else{pendIn+=c.amount;nPI.push(c);const st=age>15;
+      add(st?'medium':'low','pending_receipt',st?'Deposit not credited by bank':'Cheque deposited, not yet cleared',`${c.particulars} - ${c.ref||'no ref'} dated ${c.date} (${age} days ago).`+(st?' Taking long - follow up with bank / customer.':' Timing difference; no entry needed.'),c.amount,null,c.id,null,st?WHY.stale_receipt:WHY.pending_receipt)}});
+  pb.forEach(p=>{if(usedP.has(p.id))return;const[cat,label]=classifyPb(p);pbS[p.id]='unrecorded';
+    let act,tail='';
+    if(truth=='passbook')act={kind:'record_pb',pb_id:p.id,category:cat,label:`Record in cash book as ${cat}`};
+    else{act={kind:'flag_bank',key:p.id,label:'Raise a query with the bank'};tail=' Your cash book is the trusted record - verify this item with the bank.'}
+    if(p.type=='deposit'){unrIn+=p.amount;nUI.push(p);add('low','unrecorded_credit',label,`Bank statement ${p.date}: ${p.description} - not in cash book.`+tail,p.amount,act,null,p.id,WHY.unrecorded_credit)}
+    else{unrOut+=p.amount;nUO.push(p);const dis=cat=='Dishonour';
+      add(dis?'high':'medium',dis?'dishonour':'unrecorded_debit',label,`Bank statement ${p.date}: ${p.description} - not in cash book.`+(dis?' Customer owes you this amount again - reverse the sale and chase the party.':'')+tail,p.amount,act,null,p.id,dis?WHY.dishonour:WHY.unrecorded_debit)}});
+  const rank={high:0,medium:1,low:2};findings.sort((a,b)=>rank[a.severity]-rank[b.severity]||b.amount-a.amount);
+  const dupNet=dupOut-dupIn,nErr=pairs.filter(x=>x.kind=='mismatch').length;
+  let startLabel,start,endLabel,actual,L,computed;
+  const W1='Cheques you wrote that the bank has not paid yet.',W2='Cheques you deposited that the bank has not credited yet.',W3='Money the bank added that you have not recorded.',W4='Money the bank took (fees, auto-payments, bounced cheques) that you have not recorded.',W5='Entries where the two records show different amounts.',W6='Entries written twice in the cash book.';
+  if(truth=='cashbook'){startLabel='Balance as per cash book';start=cbBal;endLabel='Balance as per passbook (computed)';actual=pbBal;
+    L=[['Add: Cheques issued but not yet presented',pendOut,'+',nPO.length,W1],['Less: Cheques deposited but not yet cleared',pendIn,'-',nPI.length,W2],
+       ['Add: Credits in passbook not in cash book (interest, direct deposits)',unrIn,'+',nUI.length,W3],['Less: Debits in passbook not in cash book (charges, ECS, dishonour)',unrOut,'-',nUO.length,W4],
+       ['Add/(Less): Amount errors in cash book',errNet,'±',nErr,W5],['Add/(Less): Duplicate entries in cash book',dupNet,'±',dup.size,W6]];
+    computed=cbBal+pendOut-pendIn+unrIn-unrOut+errNet+dupNet}
+  else{startLabel='Balance as per passbook';start=pbBal;endLabel='Balance as per cash book (computed)';actual=cbBal;
+    L=[['Less: Cheques issued but not yet presented',pendOut,'-',nPO.length,W1],['Add: Cheques deposited but not yet cleared',pendIn,'+',nPI.length,W2],
+       ['Less: Credits in passbook not in cash book (interest, direct deposits)',unrIn,'-',nUI.length,W3],['Add: Debits in passbook not in cash book (charges, ECS, dishonour)',unrOut,'+',nUO.length,W4],
+       ['Add/(Less): Amount errors in cash book',-errNet,'±',nErr,W5],['Add/(Less): Duplicate entries in cash book',-dupNet,'±',dup.size,W6]];
+    computed=pbBal-pendOut+pendIn-unrIn+unrOut-errNet-dupNet}
+  const unexpl=r2(actual-computed),matched=pairs.filter(x=>x.kind!='mismatch').length;
+  const stats={cb_count:cb.length,pb_count:pb.length,matched,mismatched:nErr,pending:nPI.length+nPO.length,unrecorded:nUI.length+nUO.length,duplicates:dup.size,
+    match_rate:cb.length?Math.round(1000*matched/cb.length)/10:0,high:findings.filter(f=>f.severity=='high').length,fixable:findings.filter(f=>f.action).length,
+    attention:findings.filter(f=>f.group=='attention'&&!f.queried).length,timing:findings.filter(f=>f.group=='timing').length,queried:findings.filter(f=>f.queried).length};
+  const rec={empty:!cb.length&&!pb.length,truth,period_end:periodEnd,cb_balance:cbBal,pb_balance:pbBal,
+    brs:{start_label:startLabel,start,end_label:endLabel,actual,computed:r2(computed),lines:L.map(([label,a,sign,n,why])=>({label,amount:r2(a),sign,n,why})),
+      unexplained:unexpl,tied:Math.abs(unexpl)<.01,corrected_cb:r2(cbBal+unrIn-unrOut+errNet+dupNet)},
+    stats,findings,cb_status:cbS,pb_status:pbS};
+  rec.agent_summary=summary(rec);return rec}
+function summary(rec){
+  if(rec.empty)return['No data loaded yet.'];const s=rec.stats,out=[],tr=rec.truth=='cashbook'?'cash book':'passbook';
+  out.push(`Ground truth: your ${tr}. Matched ${s.matched} of ${s.cb_count} cash book entries (${s.match_rate}%).`);
+  const hi=rec.findings.filter(f=>f.severity=='high');
+  if(hi.length){const k={};hi.forEach(f=>k[f.type]=(k[f.type]||0)+1);
+    const nm={mismatch:'amount mismatch(es)',duplicate:'duplicate entr(ies)',dishonour:'dishonoured cheque(s)'};
+    out.push('Needs attention: '+Object.entries(k).map(([a,b])=>`${b} ${nm[a]||a}`).join(', ')+'.')}
+  if(s.unrecorded)out.push(`${s.unrecorded} bank item(s) (charges, interest, direct deposits) are missing from the cash book.`);
+  if(s.pending)out.push(`${s.pending} cheque(s) are simply in transit - normal timing differences.`);
+  out.push(rec.brs.tied?'The BRS ties out exactly.':`Unexplained difference of ${inr(rec.brs.unexplained)} - check opening balances.`);
+  if(s.fixable)out.push(rec.truth=='passbook'?`I can auto-fix ${s.fixable} item(s) in your cash book with one click.`:`I can raise ${s.fixable} query(ies) for the bank with one click.`);return out}
+
+/* ---- metrics ---- */
+const mlabel=k=>{const[y,m]=k.split('-');return MON[+m-1]+' '+y.slice(2)};
+function mrange(a,b){let[y,m]=a.split('-').map(Number);const[y2,m2]=b.split('-').map(Number),o=[];
+  while(y<y2||(y==y2&&m<=m2)){o.push(`${y}-${String(m).padStart(2,'0')}`);m++;if(m>12){y++;m=1}}return o}
+function metrics(){
+  const cb=ST.cashbook;if(!cb.length)return{empty:true};
+  const ds=cb.map(e=>e.date).sort(),keys=mrange(ds[0].slice(0,7),ds[ds.length-1].slice(0,7)),mo={};
+  keys.forEach(k=>mo[k]={revenue:0,fixed:0,variable:0});const catE={},catR={};let receipts=0,payments=0;
+  cb.forEach(e=>{const k=kindOf(e),m=mo[e.date.slice(0,7)];if(e.type=='receipt')receipts+=e.amount;else payments+=e.amount;
+    if(k=='income'){m.revenue+=e.amount;catR[e.category]=(catR[e.category]||0)+e.amount}
+    else if(k=='revenue_minus'){m.revenue-=e.amount;catR['Sales (net of dishonour)']=(catR['Sales (net of dishonour)']||0)-e.amount}
+    else if(k=='fixed'||k=='variable'){m[k]+=e.amount;catE[e.category]=(catE[e.category]||0)+e.amount}});
+  const rec=reconcile();let adj=0;
+  ST.passbook.forEach(p=>{if(rec.pb_status[p.id]=='unrecorded'){const[c]=classifyPb(p);if(NON_PL.has(c.toLowerCase()))return;adj+=p.type=='deposit'?p.amount:-p.amount}});
+  const months=keys.map(k=>{const m=mo[k],ex=m.fixed+m.variable,pr=m.revenue-ex;
+    return{key:k,label:mlabel(k),revenue:r2(m.revenue),expenses:r2(ex),profit:r2(pr),margin:m.revenue>0?Math.round(1000*pr/m.revenue)/10:0}});
+  const rev=sum(months,x=>x.revenue),exp=sum(months,x=>x.expenses),fixed=sum(keys,k=>mo[k].fixed),variable=sum(keys,k=>mo[k].variable);
+  const profit=rev-exp,n=months.length,cm=rev>0?(rev-variable)/rev:0,be=cm>0?(fixed/n)/cm:null,[cbBal]=bank(),avgE=exp/n,avgP=profit/n;
+  const avg=(l,k)=>l.length?sum(l,x=>x[k])/l.length:0,l3=months.slice(-3),p3=months.slice(-6,-3);
+  let growth=null;if(p3.length&&avg(p3,'revenue')>0)growth=Math.round(1000*(avg(l3,'revenue')/avg(p3,'revenue')-1))/10;
+  const best=months.reduce((a,b)=>b.profit>a.profit?b:a),worst=months.reduce((a,b)=>b.profit<a.profit?b:a);
+  const topE=Object.entries(catE).sort((a,b)=>b[1]-a[1]),topR=Object.entries(catR).sort((a,b)=>b[1]-a[1]);
+  const t={revenue:r2(rev),expenses:r2(exp),profit:r2(profit),margin:rev>0?Math.round(1000*profit/rev)/10:0,adjusted_profit:r2(profit+adj),adjustment:r2(adj),
+    fixed:r2(fixed),variable:r2(variable),contribution_margin:Math.round(1000*cm)/10,breakeven_monthly:be?r2(be):null,avg_revenue:r2(rev/n),avg_expenses:r2(avgE),avg_profit:r2(avgP),
+    cash_balance:cbBal,cash_cover_months:avgE>0?Math.round(10*cbBal/avgE)/10:null,runway_months:avgP<0?Math.round(10*cbBal/-avgP)/10:null,
+    receipts:r2(receipts),payments:r2(payments),growth_pct:growth,expense_ratio:rev>0?Math.round(1000*exp/rev)/10:0,months:n};
+  t.headline_profit=ST.settings.truth=='passbook'?t.adjusted_profit:t.profit;
+  const ins=[];
+  if(t.margin>=15)ins.push(['good',`Healthy net margin of ${t.margin}% over ${n} months.`]);
+  else if(t.margin>=5)ins.push(['warn',`Net margin is ${t.margin}% - thin. A 5% cost cut would add about ${inr(exp*.05)} a year.`]);
+  else ins.push(['bad',`Net margin is only ${t.margin}% - the business is barely covering its costs.`]);
+  if(growth!==null)ins.push([growth>0?'good':'bad',`Revenue in the last 3 months is ${Math.abs(growth)}% ${growth>0?'above':'below'} the 3 months before.`]);
+  if(topE.length&&exp>0&&topE[0][1]/exp>.5)ins.push(['warn',`${topE[0][0]} is ${Math.round(100*topE[0][1]/exp)}% of all expenses - supplier negotiation is the biggest lever.`]);
+  if(be){const cur=months[months.length-1].revenue;ins.push([cur>be?'good':'bad',`Break-even sales are about ${inr(be)} a month; latest month was ${inr(cur)}.`])}
+  if(t.cash_cover_months!==null)ins.push([t.cash_cover_months>=1?'good':'bad',`Bank balance covers about ${t.cash_cover_months} month(s) of expenses.`]);
+  if(rec.stats.high)ins.push(['bad',`${rec.stats.high} high-severity reconciliation issue(s) are distorting the books.`]);
+  if(Math.abs(adj)>.5)ins.push(['warn',`Unrecorded bank items change profit by ${inr(adj)} - adjusted profit is ${inr(profit+adj)}.`]);
+  return{empty:false,totals:t,months,expense_breakdown:topE.map(([k,v])=>({name:k,amount:r2(v),pct:exp?Math.round(1000*v/exp)/10:0})),
+    revenue_breakdown:topR.map(([k,v])=>({name:k,amount:r2(v)})),best,worst,insights:ins.map(([tone,text])=>({tone,text}))}}
+
+/* ---- projection ---- */
+function ols(ys){const n=ys.length;if(!n)return[0,0,0];if(n==1)return[0,ys[0],0];
+  const mx=(n-1)/2,my=sum(ys,y=>y)/n;let sxx=0,sxy=0;ys.forEach((y,x)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(y-my)});
+  const sl=sxy/sxx,ic=my-sl*mx;let st=0,sr=0;ys.forEach((y,x)=>{st+=(y-my)**2;sr+=(y-(ic+sl*x))**2});return[sl,ic,st?1-sr/st:0]}
+function projection(h=6,ra=0,ea=0){
+  const m=metrics();if(m.empty)return{empty:true};const hist=m.months,n=hist.length;
+  const[rs,ri,rr]=ols(hist.map(x=>x.revenue)),[es,ei,er]=ols(hist.map(x=>x.expenses));
+  let[y,mt]=hist[n-1].key.split('-').map(Number),cash=bank()[0],tot=0,base=0;const fc=[];
+  for(let k=1;k<=h;k++){mt++;if(mt>12){y++;mt=1}const x=n-1+k;
+    const rv=Math.max(0,ri+rs*x),ex=Math.max(0,ei+es*x);base+=rv-ex;
+    const rev=rv*(1+ra/100),exp=ex*(1+ea/100),p=rev-exp;tot+=p;cash+=p;
+    fc.push({label:`${MON[mt-1]} ${String(y).slice(2)}`,revenue:r2(rev),expenses:r2(exp),profit:r2(p),cash:r2(cash)})}
+  const conf=n<4?'low':(n<8||Math.min(rr,er)<.3?'medium':'high');
+  return{empty:false,history:hist,forecast:fc,horizon:h,rev_adj:ra,exp_adj:ea,total_profit:r2(tot),base_profit:r2(base),end_cash:fc[fc.length-1].cash,
+    rev_trend_per_month:r2(rs),exp_trend_per_month:r2(es),r2_revenue:Math.round(rr*100)/100,r2_expenses:Math.round(er*100)/100,confidence:conf,
+    method:'Linear trend (least squares) on monthly revenue and expenses'}}
+
+/* ---- chat (rule based) ---- */
+function chat(q){
+  const ql=q.toLowerCase(),m=metrics();
+  if(m.empty)return'No data yet. Click **Load demo data** (top right) or upload your cash book and passbook CSVs in the Records tab, then ask me anything.';
+  const t=m.totals,rec=reconcile(),B=s=>`**${s}**`;
+  const pcts=[...ql.matchAll(/(\d+(?:\.\d+)?)\s*%/g)];
+  if(pcts.length&&/what if|if |suppose|assume|scenario/.test(ql)){
+    let rc=0,ec=0,prev=0;
+    pcts.forEach((mt,i)=>{const before=ql.slice(prev,mt.index),ns=i+1<pcts.length?pcts[i+1].index:ql.length,after=ql.slice(mt.index+mt[0].length,Math.min(ns,mt.index+mt[0].length+25));prev=mt.index+mt[0].length;
+      const kt=/cost|expens|spend|purchase|rent|salar/,kn=/drop|fall|decreas|reduc|cut|lower|less|down|declin|shrink|save/;
+      const c=new RegExp(kt.source+'|sales|revenue|income|turnover|'+kn.source+'|grow|increas|rise|up').test(before)?before:after;
+      const v=parseFloat(mt[1])*(kn.test(c)?-1:1);if(kt.test(c))ec+=v;else rc+=v});
+    const np=t.revenue*(1+rc/100)-t.expenses*(1+ec/100),d=np-t.profit,sg=x=>(x>=0?'+':'')+x;
+    return`${B('What-if on the last '+t.months+' months')}\n• Revenue ${sg(rc)}%, expenses ${sg(ec)}%\n• Net profit: ${inr(t.profit)} → ${B(inr(np))} (${d>=0?'+':''}${inr(d)})\n• New margin: ${t.revenue?Math.round(1000*np/(t.revenue*(1+rc/100)))/10:0}%\nTry the sliders in the Projections tab to see it on the forecast.`}
+  if(/duplicate/.test(ql)){const d=rec.findings.filter(f=>f.type=='duplicate');return B('Duplicates')+'\n'+(d.length?d.map(f=>`• ${f.title} - ${inr(f.amount)}`).join('\n'):'None found.')}
+  if(/dishonou?r|bounce|returned/.test(ql)){const d=rec.findings.filter(f=>f.type=='dishonour');return B('Dishonoured cheques')+'\n'+(d.length?d.map(f=>`• ${f.detail} (${inr(f.amount)})`).join('\n'):'None found.')}
+  if(/stale|old cheque|outstanding|pending|not presented|uncleared|not cleared/.test(ql)){const d=rec.findings.filter(f=>f.type=='pending_payment'||f.type=='pending_receipt');
+    return B(d.length+' cheque(s) in transit')+'\n'+d.slice(0,8).map(f=>`• ${f.title}: ${f.detail} (${inr(f.amount)})`).join('\n')}
+  if(/reconcil|brs|discrepan|mismatch|differ|unmatch|passbook|pass book|bank statement|tally|error|issue/.test(ql)){
+    const top=rec.findings.filter(f=>f.severity!='low').slice(0,5);
+    let x=B('Reconciliation status')+'\n'+rec.agent_summary.map(s=>'• '+s).join('\n')+`\n\nCash book balance ${inr(rec.cb_balance)} → passbook ${inr(rec.pb_balance)}.`;
+    if(top.length)x+='\n\n'+B('Top issues')+'\n'+top.map(f=>`• ${f.title} - ${inr(f.amount)}`).join('\n');return x}
+  if(/project|forecast|predict|next|future|expect/.test(ql)){
+    const mm=ql.match(/(\d+)\s*month/),h=mm?Math.max(1,Math.min(12,+mm[1])):6,p=projection(h);
+    return`${B('Forecast for the next '+h+' months')} (confidence: ${p.confidence})\n• Revenue trend: ${inr(p.rev_trend_per_month)}/month, expense trend: ${inr(p.exp_trend_per_month)}/month\n• Projected net profit: ${B(inr(p.total_profit))}\n• Bank balance by ${p.forecast[h-1].label}: ${inr(p.end_cash)}\n`+p.forecast.map(f=>`  ${f.label}: revenue ${inr(f.revenue)}, profit ${inr(f.profit)}`).join('\n')}
+  if(/break.?even|bep/.test(ql))return t.breakeven_monthly?`${B('Break-even')}\n• Fixed costs ≈ ${inr(t.fixed/t.months)}/month\n• Contribution margin ${t.contribution_margin}%\n• Break-even sales ≈ ${B(inr(t.breakeven_monthly)+'/month')}\n• Average actual sales: ${inr(t.avg_revenue)}/month`:'Not enough data for break-even.';
+  if(/best|worst|highest|lowest|peak|which month/.test(ql))return`${B('Best month:')} ${m.best.label} - profit ${inr(m.best.profit)} on revenue ${inr(m.best.revenue)}\n${B('Worst month:')} ${m.worst.label} - profit ${inr(m.worst.profit)}`;
+  if(/advice|suggest|improve|recommend|insight|health|risk|should/.test(ql))return B('What I\'d flag')+'\n'+m.insights.map(i=>(i.tone=='good'?'✅ ':i.tone=='warn'?'⚠️ ':'🔴 ')+i.text).join('\n');
+  if(/profit|margin|earn|loss|net/.test(ql))return`${B('Profit (last '+t.months+' months, cash basis)')}\n• Revenue ${inr(t.revenue)}\n• Expenses ${inr(t.expenses)}\n• Net profit ${B(inr(t.profit))} (${t.margin}% margin)\n• After unrecorded bank items: ${inr(t.adjusted_profit)}\n• Average ${inr(t.avg_profit)}/month`;
+  if(/revenue|sales|income|turnover/.test(ql))return`${B('Revenue '+inr(t.revenue))} over ${t.months} months (avg ${inr(t.avg_revenue)}/month)\n`+(t.growth_pct!==null?`• Recent trend: ${t.growth_pct>=0?'+':''}${t.growth_pct}% vs previous 3 months\n`:'')+`• Best month: ${m.best.label}`;
+  if(/expens|cost|spend|spent/.test(ql))return`${B('Expenses '+inr(t.expenses))} (${t.expense_ratio}% of revenue)\n`+m.expense_breakdown.slice(0,6).map(e=>`• ${e.name}: ${inr(e.amount)} (${e.pct}%)`).join('\n');
+  if(/cash|balance|runway|liquid/.test(ql))return`${B('Cash')}\n• Cash book bank balance ${inr(rec.cb_balance)}\n• Passbook balance ${inr(rec.pb_balance)}\n• Covers about ${t.cash_cover_months} month(s) of expenses`+(t.runway_months?`\n• Runway at current burn: ${t.runway_months} months`:'');
+  return`I can help with: ${B('profit & margin')}, ${B('revenue')}, ${B('expenses')}, ${B('reconciliation issues')}, ${B('duplicates')}, ${B('dishonoured cheques')}, ${B('pending cheques')}, ${B('break-even')}, ${B('forecast')}, ${B('cash position')}, ${B('advice')}, and ${B('what-if')} questions (e.g. "What if sales grow 10% and costs fall 5%?").`}
+
+/* ---- scenario generator (mirrors build_demo in app.py) ---- */
+const FLAGS=['dishonour','duplicate','transposition','bank_items','direct_deposit','stale','in_transit'];
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function buildDemo(o){
+  const F={};FLAGS.forEach(k=>F[k]=true);Object.assign(F,o.flags||{});
+  const months=o.months,base=o.base,growth=o.growth,rnd=mulberry(o.seed);
+  const uni=(a,b)=>a+(b-a)*rnd(),ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)),pick=a=>a[Math.floor(rnd()*a.length)];
+  const cb=[],pb=[];let chq=100200;const END='2026-03-31';
+  const pad=n=>String(n).padStart(2,'0'),iso=(y,m,d)=>`${y}-${pad(m)}-${pad(d)}`;
+  const addDays=(s,n)=>new Date(Date.parse(s+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+  const monthOf=back=>{const idx=2026*12+2-back;return[Math.floor(idx/12),idx%12+1]},pm=back=>monthOf(Math.min(back,months-1)),nxt=()=>String(++chq);
+  const cust=['Gupta Electricals','Sharma Agencies','Verma & Sons','Ravi Kumar & Sons','Mithila Stores','Singh Hardware','Patel Distributors','Anand Traders','Jha Enterprises','Kumari Retail'];
+  const supp=['Bharat Wholesale','Sunrise Suppliers','National Distributors','Kisan Agro Supplies'];
+  const add=(d,part,ref,typ,amt,cat,delay,bank=true,name)=>{amt=r2(amt);cb.push({date:d,particulars:part,ref,type:typ,amount:amt,category:cat});const cd=addDays(d,delay);
+    if(bank&&cd<=END){const who=name||part.split('- ').pop();
+      const desc=typ=='receipt'?(ref.startsWith('CHQ')?`CHQ DEP ${ref} - ${who}`:`NEFT/UPI CR - ${who}`):(/^\d+$/.test(ref)?`CHQ PAID ${ref} - ${who}`:`NEFT DR - ${who}`);
+      pb.push({date:cd,description:desc,ref,type:typ=='receipt'?'deposit':'withdrawal',amount:amt})}};
+  const bo=(d,desc,typ,amt,ref='')=>pb.push({date:d,description:desc,ref,type:typ,amount:amt});
+  const seasonal={10:1.2,11:1.25,1:.93,2:.95};
+  for(let i=0;i<months;i++){const[y,m]=monthOf(months-1-i);
+    const sales=base*(1+growth*i)*(seasonal[m]||1)*uni(.95,1.05),w=[0,0,0,0].map(()=>uni(.7,1.3)),ws=w.reduce((a,b)=>a+b,0);
+    [3,10,17,25].forEach((day,j)=>{const amt=sales*w[j]/ws,who=pick(cust);
+      if(rnd()<.7)add(iso(y,m,day),`Sales - ${who}`,`CHQ${ri(410000,489999)}`,'receipt',amt,'Sales',ri(2,3));
+      else add(iso(y,m,day),`Sales - ${who}`,`UTR${ri(1e9,1e10-1)}`,'receipt',amt,'Sales',ri(0,1))});
+    const buy=sales*.62*uni(.97,1.03);
+    [[6,.55],[19,.45]].forEach(([day,sh])=>{const sp=pick(supp);add(iso(y,m,day),`Purchases - ${sp}`,nxt(),'payment',buy*sh,'Purchases',ri(2,6),true,sp)});
+    add(iso(y,m,5),'Rent - Shop premises',nxt(),'payment',60000,'Rent',3,true,'Landlord');
+    add(iso(y,m,12),'Utilities - Electricity & water',nxt(),'payment',uni(13500,18500),'Utilities',3,true,'MSEDCL');
+    add(iso(y,m,15),'Marketing - Local ads',nxt(),'payment',uni(18000,38000),'Marketing',4,true,'Ad agency');
+    add(iso(y,m,22),'Transport - Freight',nxt(),'payment',uni(12000,19000),'Transport',3,true,'Freight carrier');
+    add(iso(y,m,1),'Loan interest - Term loan',`ECS-LI-${pad(m)}${y}`,'payment',8500,'Loan Interest',0,true,'Bank loan');
+    add(iso(y,m,28),'Salaries - Staff',`NEFT-SAL-${pad(m)}${y}`,'payment',150000,'Salaries',0,true,'Staff payroll');
+    if([6,9,12,3].includes(m))add(iso(y,m,15),'Drawings - Proprietor',nxt(),'payment',40000,'Drawings',2,true,'Self');
+    if(m==8)add(iso(y,8,9),'Asset purchase - Laptops',nxt(),'payment',85000,'Asset Purchase',3,true,'IT Mart');
+    if(F.bank_items){
+      if([6,9,12,3].includes(m)){const last=new Date(Date.UTC(y,m,0)).getUTCDate();
+        bo(iso(y,m,last),'SMS & service charges incl GST','withdrawal',m==3?708:590);bo(iso(y,m,last),'Interest credited on current account','deposit',Math.round(uni(2800,3700)))}
+      if([10,1].includes(m))bo(iso(y,m,10),'ECS DR - LIC insurance premium','withdrawal',12500)}}
+  if(F.stale&&months>=3){const[y,m]=pm(4);add(iso(y,m,14),'Repairs - Kumar Electricals','190001','payment',9800,'Repairs',0,false)}
+  if(F.dishonour){const[y,m]=pm(3);add(iso(y,m,3),'Sales - Gupta Electricals','CHQ455120','receipt',78000,'Sales',2);
+    bo(iso(y,m,12),'CHQ RETURNED UNPAID - Insufficient funds CHQ455120','withdrawal',78000,'RTN455120');bo(iso(y,m,12),'Cheque return charges incl GST','withdrawal',750)}
+  if(F.transposition){const[y,m]=pm(2);add(iso(y,m,20),'Purchases - Sharma Agencies','190002','payment',54300,'Purchases',0,false);bo(iso(y,m,23),'CHQ PAID 190002 - Sharma Agencies','withdrawal',45300,'190002')}
+  if(F.duplicate){const[y,m]=pm(1);for(let k=0;k<2;k++)cb.push({date:iso(y,m,8),particulars:'Utilities - Electricity bill',ref:'190003',type:'payment',amount:16820,category:'Utilities'});
+    bo(iso(y,m,11),'CHQ PAID 190003 - MSEDCL','withdrawal',16820,'190003')}
+  if(F.direct_deposit){const[y,m]=pm(1);bo(iso(y,m,14),'NEFT CR - Ravi Kumar & Sons','deposit',42500,'UTR9988776655')}
+  if(F.in_transit){add('2026-03-30','Sales - Anand Traders','CHQ471230','receipt',64000,'Sales',3);add('2026-03-29','Transport - Safe Express','190004','payment',17400,'Transport',5);add('2026-03-30','Marketing - Daily ad insert','190005','payment',26500,'Marketing',5)}
+  return{cb,pb}}
+
+/* ---- router ---- */
+const coll=k=>{if(k!='cashbook'&&k!='passbook')throw new Error('Not found: '+k);return[ST[k],k=='cashbook'?'c':'p']};
+const SAMPLE={cashbook:`date,particulars,ref,type,amount,category
+2026-03-03,Sales - Gupta Electricals,CHQ410001,receipt,125000,Sales
+2026-03-05,Rent - Shop premises,100501,payment,60000,Rent
+2026-03-06,Purchases - Bharat Wholesale,100502,payment,210000,Purchases
+2026-03-10,Sales - Verma & Sons,UTR1234567890,receipt,98000,Sales
+2026-03-28,Salaries - Staff,NEFT-SAL-0326,payment,150000,Salaries
+`,passbook:`date,description,ref,type,amount
+2026-03-05,CHQ DEP CHQ410001 - Gupta Electricals,CHQ410001,deposit,125000
+2026-03-09,CHQ PAID 100501 - Landlord,100501,withdrawal,60000
+2026-03-10,NEFT CR - Verma & Sons,UTR1234567890,deposit,98000
+2026-03-28,NEFT DR - Staff payroll,NEFT-SAL-0326,withdrawal,150000
+2026-03-31,SMS & service charges incl GST,,withdrawal,708
+`};
+const api=async function(url,opt={}){
+  const u=new URL(url,'http://x'),path=u.pathname,method=(opt.method||'GET').toUpperCase();
+  let body={};if(typeof opt.body=='string'){try{body=JSON.parse(opt.body)}catch(e){}}
+  let mm;
+  if(path=='/api/state')return JSON.parse(JSON.stringify({company:ST.company,cb_open:ST.cb_open,pb_open:ST.pb_open,cashbook:ST.cashbook,passbook:ST.passbook,settings:ST.settings,queried:ST.queried,categories:CATEGORIES,llm:false}));
+  if(path=='/api/demo'){if(typeof window!=='undefined'&&window.DEMO){const d=JSON.parse(JSON.stringify(window.DEMO));Object.assign(ST,{cb_open:d.cb_open,pb_open:d.pb_open,cashbook:d.cashbook,passbook:d.passbook,seq:d.seq,queried:[],company:ST.company||d.company});return{ok:true}}
+    return api('/api/generate',{method:'POST',body:'{}'})}
+  if(path=='/api/generate'){const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const o={months:cl(Math.trunc(+body.months||12),3,24),base:cl(+body.base||950000,1e5,5e6),growth:cl((body.growth_pct===undefined?1.7:+body.growth_pct)/100,-.05,.08),
+      seed:Number.isFinite(+body.seed)?Math.trunc(+body.seed):11,flags:body.flags||{}};
+    const{cb,pb}=buildDemo(o),open=Math.max(1e5,Math.round(o.base*.6/1000)*1000);
+    ST.cashbook=[];ST.passbook=[];ST.seq=0;ST.queried=[];ST.cb_open=ST.pb_open=open;ST.company=ST.company||'Mithila Traders (demo)';
+    cb.sort((a,b)=>cmp(a.date,b.date)).forEach(e=>ST.cashbook.push({id:nid('c'),...e}));pb.sort((a,b)=>cmp(a.date,b.date)).forEach(e=>ST.passbook.push({id:nid('p'),...e}));
+    return{ok:true,cashbook:ST.cashbook.length,passbook:ST.passbook.length}}
+  if(path=='/api/reset'){ST={company:'',cb_open:0,pb_open:0,cashbook:[],passbook:[],seq:0,settings:{...DEF},queried:[]};return{ok:true}}
+  if(path=='/api/settings'){const S=ST.settings;['cb_open','pb_open'].forEach(k=>{if(k in body)ST[k]=parseAmount(body[k])});
+    if(body.company)ST.company=String(body.company).slice(0,60);
+    if('truth' in body){if(body.truth!='passbook'&&body.truth!='cashbook')throw new Error('truth must be passbook or cashbook');S.truth=body.truth}
+    if(body.level=='beginner'||body.level=='pro')S.level=body.level;
+    if('window_days' in body)S.window_days=Math.max(1,Math.min(60,+body.window_days));
+    if('stale_days' in body)S.stale_days=Math.max(30,Math.min(365,+body.stale_days));
+    if('goals' in body){const g=body.goals.filter(x=>['reconcile','insights','forecast','chat'].includes(x));S.goals=g.length?g:['reconcile']}
+    if('business' in body)S.business=String(body.business).slice(0,40);
+    if('onboarded' in body)S.onboarded=!!body.onboarded;return{ok:true}}
+  if(path=='/api/_context')return chatContext();
+  if(path=='/api/_needcat'){return{items:(body.rows||[]).filter(r=>{try{return /^other (expense|income)$/i.test(clean('cashbook',{...r,category:r.category||''}).category)}catch(x){return false}}).map(r=>r.particulars)}}
+  if(path=='/api/reconcile')return reconcile();
+  if(path=='/api/metrics')return metrics();
+  if(path=='/api/projection'){const g=k=>+u.searchParams.get(k)||0;return projection(Math.max(1,Math.min(12,g('months')||6)),g('rev'),g('exp'))}
+  if(path=='/api/chat'){const q=String(body.message||'').trim().slice(0,500);if(!q)throw new Error('Empty message');return{answer:chat(q),mode:'rules'}}
+  if(path=='/api/apply'){let done=0;(body.actions||[body]).forEach(a=>{
+    if(a.kind=='delete_cb'){const n=ST.cashbook.length;ST.cashbook=ST.cashbook.filter(e=>e.id!=a.cb_id);done+=n!=ST.cashbook.length}
+    else if(a.kind=='set_cb_amount'){ST.cashbook.forEach(e=>{if(e.id==a.cb_id){e.amount=r2(+a.amount);done++}})}
+    else if(a.kind=='flag_bank'){if(!ST.queried.includes(a.key))ST.queried.push(a.key);done++}
+    else if(a.kind=='record_pb'){const p=ST.passbook.find(x=>x.id==a.pb_id);if(p){ST.cashbook.push({id:nid('c'),date:p.date,particulars:p.description,ref:p.ref,type:p.type=='deposit'?'receipt':'payment',amount:p.amount,category:a.category||'Other Expense'});done++}}});
+    return{ok:true,applied:done}}
+  if(mm=path.match(/^\/api\/import\/(\w+)$/)){const[lst,pre]=coll(mm[1]);const good=[],errors=[];
+    (body.rows||[]).forEach((r,i)=>{try{good.push(clean(mm[1],r))}catch(x){errors.push(`Row ${i+1}: ${x.message}`)}});
+    if(!good.length)throw new Error('No valid rows to import');
+    lst.length=0;ST.queried=[];good.forEach(r=>lst.push({id:nid(pre),...r}));if(!ST.company)ST.company='Uploaded data';
+    return{ok:true,imported:good.length,errors:errors.slice(0,10)}}
+  if(mm=path.match(/^\/api\/upload\/(\w+)$/)){const[lst,pre]=coll(mm[1]);const f=opt.body.get('file');if(!f)throw new Error('No file received');
+    const{rows,errors}=parseCsv(await f.text(),mm[1]);
+    if(!rows.length)throw new Error('No valid rows found. '+(errors[0]||'Check the column headers (see sample CSV).'));
+    lst.length=0;ST.queried=[];rows.forEach(r=>lst.push({id:nid(pre),...r}));if(!ST.company)ST.company='Uploaded data';return{ok:true,imported:rows.length,errors:errors.slice(0,10)}}
+  if(mm=path.match(/^\/api\/(cashbook|passbook)(?:\/(\w+))?$/)){const[lst,pre]=coll(mm[1]),id=mm[2];
+    if(method=='POST'){const r={id:nid(pre),...clean(mm[1],body)};lst.push(r);return r}
+    const i=lst.findIndex(e=>e.id==id);if(i<0)throw new Error('Not found: '+id);
+    if(method=='PUT'){lst[i]={id,...clean(mm[1],body)};return lst[i]}
+    if(method=='DELETE'){lst.splice(i,1);return{ok:true}}}
+  throw new Error('Not found: '+path)};
+
+const chatContext=()=>{const m=metrics(),r=reconcile(),p=projection(6);if(m.empty)return null;
+  return{company:ST.company,totals:m.totals,months:m.months,top_expenses:(m.expense_breakdown||[]).slice(0,6),
+    reconciliation:{stats:r.stats,brs:r.brs,agent_summary:r.agent_summary,findings:r.findings.slice(0,20).map(f=>({severity:f.severity,title:f.title,detail:f.detail,amount:f.amount}))},
+    projection_next_6_months:p.forecast,projection_confidence:p.confidence}};
+const demoCsv=kind=>{const{cb,pb}=buildDemo({months:12,base:950000,growth:.017,seed:11,flags:{}}),q=v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+  const rows=kind=='cashbook'?[['date','particulars','ref','type','amount','category'],...cb.sort((a,b)=>cmp(a.date,b.date)).map(x=>[x.date,x.particulars,x.ref,x.type,x.amount,x.category])]:
+    [['date','description','ref','type','amount'],...pb.sort((a,b)=>cmp(a.date,b.date)).map(x=>[x.date,x.description,x.ref,x.type,x.amount])];
+  return rows.map(r=>r.map(q).join(',')).join('\n')+'\n'};
+const API={api,clean,SAMPLE,CATEGORIES,chatContext,demoCsv,buildDemo,getState:()=>ST};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;else{root.api=api;root.SAMPLE_CSV=SAMPLE}
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+
+<script>
+(function(){const base=window.api;let AI=false;
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const ready=fetch('/api/ai/status').then(r=>r.ok?r.json():{}).then(j=>{AI=!!j.ai}).catch(()=>{});
+window.api=async function(url,opt={}){await ready;const p=new URL(url,'http://x').pathname,m=(opt.method||'GET').toUpperCase();let body={};try{body=JSON.parse(opt.body||'{}')}catch(e){}
+  if(p=='/api/state'){const s=await base(url,opt);s.ai=AI;s.llm=AI;return s}
+  if(AI&&p=='/api/ai/map'){return post('/api/ai/map',body)}
+  if(AI&&p=='/api/chat'&&m=='POST'){try{const ctx=await base('/api/_context'),r=await post('/api/ai/chat',{message:body.message,ctx});if(r.answer)return{answer:r.answer,mode:'ai'}}catch(e){}return base(url,opt)}
+  if(AI&&p=='/api/import/cashbook'&&Array.isArray(body.rows)){try{const need=(await base('/api/_needcat',{method:'POST',body:JSON.stringify({rows:body.rows})})).items;
+      if(need.length){const g=(await post('/api/ai/categorize',{items:need})).map||{};let n=0;body.rows.forEach(r=>{if(g[r.particulars]&&need.includes(r.particulars)){r.category=g[r.particulars];n++}});
+        const out=await base(url,{...opt,body:JSON.stringify(body)});out.ai_categorized=n;return out}}catch(e){}return base(url,{...opt,body:JSON.stringify(body)})}
+  if(p=='/api/ai/map')return{ok:false,reason:'AI is not set up on this deployment (add DEEPINFRA_API_KEY)'};
+  return base(url,opt)}})();
+</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=(n,d=0)=>(n<0?'-':'')+'₹'+Math.abs(n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cls=n=>n<0?'neg':'pos';
+let ST={cashbook:[],passbook:[],settings:{}},REC={},MET={},PRJ={},kind='cashbook',edit=null,adj={rev:0,exp:0,h:6},lane='attention';
+const S=()=>ST.settings||{},beg=()=>S().level!='pro';
+const TRUTH={passbook:{icon:'🏦',name:'Passbook',other:'cash book'},cashbook:{icon:'📒',name:'Cash book',other:'passbook'}};
+const dlg=$('#dlg');
+
+async function apiRemote(url,opt={}){const r=await fetch(url,opt);let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.error||r.statusText);return j}
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+function toast(t,ms=3600){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms)}
+const guard=f=>async(...a)=>{try{return await f(...a)}catch(e){toast('⚠ '+e.message,5200)}};
+
+/* ---------- tabs & chrome ---------- */
+function show(t){$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));$$('.tab').forEach(s=>s.classList.toggle('on',s.id=='t-'+t));
+  if(t=='dash')drawDash();if(t=='proj')drawProj()}
+$$('nav a').forEach(a=>a.onclick=()=>{endSpot();show(a.dataset.t)});
+function chrome(){
+  $('#co').textContent=ST.company||S().business||'Not set up yet';
+  $('#tb-passbook').classList.toggle('on',S().truth=='passbook');$('#tb-cashbook').classList.toggle('on',S().truth=='cashbook');
+  const g=S().goals||[];const vis={recon:g.includes('reconcile'),proj:g.includes('forecast'),chat:g.includes('chat')};
+  $$('nav a').forEach(a=>{if(a.dataset.t in vis)a.classList.toggle('hide',!vis[a.dataset.t])});
+  $('#ob-cb').value=ST.cb_open;$('#ob-pb').value=ST.pb_open;$('#cats').innerHTML=(ST.categories||[]).map(c=>`<option>${c}</option>`).join('');
+  $('#mode').textContent=ST.ai?'AI mode (DeepInfra)':ST.llm?'Claude mode':'offline mode'}
+async function refresh(){
+  [ST,REC,MET,PRJ]=await Promise.all([api('/api/state'),api('/api/reconcile'),api('/api/metrics'),api(`/api/projection?months=${adj.h}&rev=${adj.rev}&exp=${adj.exp}`)]);
+  chrome();renderDash();renderRecon();renderRecords();renderProj();renderLab();
+  const on=$('nav a.on').dataset.t;if(on=='dash')drawDash();if(on=='proj')drawProj()}
+const refreshG=guard(refresh);
+const setTruth=guard(async t=>{await post('/api/settings',{truth:t});await refresh();
+  toast(t=='passbook'?'🏦 Passbook is now the ground truth: fixes go to your cash book':'📒 Cash book is now the ground truth: differences become questions for the bank')});
+const startOver=guard(async()=>{await post('/api/reset');await refresh();openWizard(0)});
+const emptyCard=()=>`<div class="card empty"><div class="em">🧭</div><h2>Let's get you set up</h2><p class="note">Answer a few quick questions and load some data. It takes about a minute.</p><button class="primary big" onclick="openWizard(0)">Start setup</button></div>`;
+
+/* ---------- charts (offline canvas) ---------- */
+function cv(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.scale(d,d);g.clearRect(0,0,r.width,r.height);return[g,r.width,r.height]}
+const compact=v=>Math.abs(v)>=1e5?(v/1e5).toFixed(v%1e5?1:0)+'L':Math.abs(v)>=1e3?Math.round(v/1e3)+'k':Math.round(v);
+function chart(c,labels,bars,lines){
+  const[g,W,H]=cv(c),L=48,R=10,T=14,B=28,pw=W-L-R,ph=H-T-B;let all=[];bars.concat(lines).forEach(s=>s.data.forEach(v=>v!=null&&all.push(v)));
+  let mx=Math.max(0,...all),mn=Math.min(0,...all);const st=Math.pow(10,Math.floor(Math.log10((mx-mn)||1)));mx=Math.ceil(mx/st)*st;mn=mn<0?Math.floor(mn/st)*st:0;
+  const y=v=>T+ph-(v-mn)/(mx-mn||1)*ph,n=labels.length,gw=pw/n;
+  g.font='11px system-ui';g.fillStyle='#6b7194';g.strokeStyle='#eceef8';g.textAlign='right';
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,yy=y(v);g.beginPath();g.moveTo(L,yy);g.lineTo(W-R,yy);g.stroke();g.fillText(compact(v),L-6,yy+4)}
+  g.textAlign='center';labels.forEach((l,i)=>{if(n<=14||i%2==0)g.fillText(l,L+gw*i+gw/2,H-9)});
+  const bw=Math.min(22,gw*.7/Math.max(1,bars.length));
+  bars.forEach((s,k)=>{g.fillStyle=s.color;s.data.forEach((v,i)=>{if(v==null)return;const x=L+gw*i+gw/2-bw*bars.length/2+k*bw;g.beginPath();g.roundRect?g.roundRect(x,Math.min(y(v),y(0)),bw-2,Math.abs(y(v)-y(0)),4):g.rect(x,Math.min(y(v),y(0)),bw-2,Math.abs(y(v)-y(0)));g.fill()})});
+  lines.forEach(s=>{g.strokeStyle=s.color;g.lineWidth=2.6;g.setLineDash(s.dash?[6,5]:[]);g.beginPath();let on=false;
+    s.data.forEach((v,i)=>{if(v==null){on=false;return}const x=L+gw*i+gw/2;on?g.lineTo(x,y(v)):g.moveTo(x,y(v));on=true});g.stroke();g.setLineDash([]);
+    if(!s.dash){g.fillStyle=s.color;s.data.forEach((v,i)=>{if(v!=null){g.beginPath();g.arc(L+gw*i+gw/2,y(v),3.2,0,7);g.fill()}})}});
+  if(mn<0){g.strokeStyle='#98a2b3';g.beginPath();g.moveTo(L,y(0));g.lineTo(W-R,y(0));g.stroke()}}
+const legend=a=>`<div class="legend">${a.map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
+const ring=p=>`<svg viewBox="0 0 120 120" width="124" height="124"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff40" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${3.267*p} 327" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" fill="#fff" font-size="27" font-weight="800">${Math.round(p)}%</text></svg>`;
+
+/* ---------- overview ---------- */
+function renderDash(){
+  const el=$('#t-dash');if(REC.empty&&MET.empty){el.innerHTML=emptyCard();return}
+  const s=REC.stats,t=MET.totals,T=TRUTH[S().truth],g=S().goals||[],open=s.attention;
+  let sentence;
+  if(t){const m=t.revenue?Math.round(100*t.headline_profit/t.revenue):0;
+    sentence=`${esc(ST.company||'Your business')} ${t.headline_profit>=0?'earned':'lost'} <b>${inr(Math.abs(t.headline_profit))}</b> on <b>${inr(t.revenue)}</b> of sales over ${t.months} months${t.headline_profit>=0?` – about ₹${m} for every ₹100 sold`:''}.`}
+  else sentence='Add some entries to see your numbers.';
+  const nx=[];
+  if(g.includes('reconcile')){
+    if(s.fixable)nx.push(['🛠️',S().truth=='passbook'?`Fix ${s.fixable} items in your cash book`:`Raise ${s.fixable} questions with the bank`,'The agent has suggestions ready',"show('recon')"]);
+    if(s.timing)nx.push(['⏳',`${s.timing} cheques are in transit`,'Normal – just waiting for the bank',"lane='timing';renderRecon();show('recon')"]);
+  }
+  if(g.includes('forecast'))nx.push(['🔮','See the next 6 months','Trend forecast with what-if sliders',"show('proj')"]);
+  if(g.includes('chat'))nx.push(['💬','Ask the assistant anything','"What if sales grow 10%?"',"show('chat')"]);
+  const k=(l,lp,v,sub,c='')=>`<div class="card kpi"><div class="l">${beg()?l:lp}</div><div class="v ${c}">${v}</div><div class="s">${sub}</div></div>`;
+  el.innerHTML=`<div class="hero" id="hero"><div style="flex:1;min-width:260px"><span class="pill">${T.icon} Ground truth: ${T.name}</span>
+      <h2>${open?`${open} thing${open>1?'s need':' needs'} your attention`:'Your books agree with the bank ✔'}</h2><p>${sentence}</p></div>
+      <div class="ringbox">${ring(s.match_rate)}<div>of your cash book matches<br>the passbook</div></div></div>
+    <div class="next">${nx.map(n=>`<div class="nx" onclick="${n[3]}"><span class="i">${n[0]}</span><div><b>${n[1]}</b><small>${n[2]}</small></div></div>`).join('')}</div>
+    ${t&&g.includes('insights')?`<div class="grid kpis">
+      ${k('Sales','Revenue',inr(t.revenue),beg()?'Money earned from customers':`avg ${inr(t.avg_revenue)}/mo`)}
+      ${k('Spending','Expenses',inr(t.expenses),beg()?`${t.expense_ratio}% of every rupee of sales`:`${t.expense_ratio}% of revenue`)}
+      ${k('Profit','Net profit',inr(t.headline_profit),S().truth=='passbook'?(t.adjustment?`counting ${inr(Math.abs(t.adjustment))} of bank ${t.adjustment<0?'costs':'income'} not yet in your cash book`:'bank and cash book agree'):'as per your cash book',cls(t.headline_profit))}
+      ${k('Profit per ₹100 sold','Net margin',(beg()?'₹':'')+(t.revenue?(100*t.headline_profit/t.revenue).toFixed(1):0)+(beg()?'':'%'),beg()?'Higher is better':`contribution margin ${t.contribution_margin}%`,cls(t.headline_profit))}
+      ${k('Break-even sales','Break-even / month',inr(t.breakeven_monthly||0),beg()?'Sales you need each month to cover all costs':'fixed costs ÷ contribution margin')}
+      ${k('Money in bank','Bank balance',inr(t.cash_balance),t.cash_cover_months!=null?`covers ${t.cash_cover_months} months of spending`:'',cls(t.cash_balance))}</div>
+    <div class="grid two" style="margin-top:16px">
+      <div class="card"><h3>📊 Month by month</h3>${legend([['#5b5bf0','Sales'],['#f59e0b','Spending'],['#16a34a','Profit']])}<canvas id="c-dash"></canvas></div>
+      <div class="card"><h3>💸 Where the money goes</h3>${MET.expense_breakdown.slice(0,7).map(e=>`<div class="bar"><span class="n">${esc(e.name)}</span><span class="t"><i style="width:${e.pct}%"></i></span><span class="a">${inr(e.amount)}</span></div>`).join('')}
+        <h3 style="margin-top:18px">💡 What the agent noticed</h3>${MET.insights.map(i=>`<div class="ins ${i.tone}">${esc(i.text)}</div>`).join('')}</div></div>
+    <p class="note">Profit is cash-based, worked out from your cash book categories. Capital, drawings, loans and asset purchases are not counted as profit or loss.</p>`:''}`}
+function drawDash(){const c=$('#c-dash');if(!c||MET.empty)return;const m=MET.months;
+  chart(c,m.map(x=>x.label),[{color:'#5b5bf0',data:m.map(x=>x.revenue)},{color:'#f59e0b',data:m.map(x=>x.expenses)}],[{color:'#16a34a',data:m.map(x=>x.profit)}])}
+
+/* ---------- reconcile ---------- */
+const ICON={mismatch:'🔢',duplicate:'👯',dishonour:'💥',unrecorded_debit:'🏷️',unrecorded_credit:'💰',pending_payment:'✍️',pending_receipt:'📥'};
+function renderRecon(){
+  const el=$('#t-recon');if(REC.empty){el.innerHTML=emptyCard();return}
+  const s=REC.stats,b=REC.brs,tr=S().truth,T=TRUTH[tr];
+  const att=REC.findings.filter(f=>f.group=='attention'),tim=REC.findings.filter(f=>f.group=='timing');
+  const list=lane=='timing'?tim:lane=='matched'?[]:att;
+  const fx=s.fixable;
+  el.innerHTML=`<div class="verdict ${s.attention?'todo':'ok'}"><div class="em">${s.attention?'🛠️':'✅'}</div>
+    <div style="flex:1;min-width:240px"><h2>${s.attention?`${s.attention} thing${s.attention>1?'s':''} to sort out`:'Everything reconciles'}</h2>
+      <p>${tr=='passbook'?`Treating your <b>🏦 passbook</b> as correct. Where the records differ, I'll suggest changes to your <b>cash book</b>.`:`Treating your <b>📒 cash book</b> as correct. Where the records differ, I'll prepare questions for the <b>bank</b>.`}
+      ${s.queried?` <b>${s.queried}</b> question(s) already raised.`:''}</p></div>
+    ${fx?`<button class="primary big" id="fixbtn" onclick="applyAll()">${tr=='passbook'?`✨ Fix ${fx} items for me`:`📨 Raise ${fx} bank queries`}</button>`:`<span class="tag t-matched" id="fixbtn">Nothing left to fix</span>`}</div>
+  <div class="lanes" id="lanes">
+    <div class="lane g ${lane=='matched'?'on':''}" onclick="lane='matched';renderRecon()"><b>${s.matched}</b><div class="t">✅ Matched</div><small>Both records agree. Nothing to do.</small></div>
+    <div class="lane r ${lane=='attention'?'on':''}" onclick="lane='attention';renderRecon()"><b>${att.length}</b><div class="t">🛠 Needs your action</div><small>Differences caused by mistakes or missing entries.</small></div>
+    <div class="lane b ${lane=='timing'?'on':''}" onclick="lane='timing';renderRecon()"><b>${tim.length}</b><div class="t">⏳ Just waiting</div><small>Cheques in transit. They sort themselves out.</small></div></div>
+  <div class="grid two-eq">
+    <div class="card"><h3>${lane=='matched'?'✅ Matched entries':lane=='timing'?'⏳ Waiting for the bank':'🛠 Needs your action'}</h3>
+      <div style="max-height:620px;overflow:auto">${lane=='matched'?`<p>${s.matched} entries match between the cash book and passbook. See them in the <a href="#" onclick="show('records');return false">Entries</a> tab.</p>`:
+      list.map(f=>`<div class="find s-${f.severity}"><div class="ic">${ICON[f.type]||'•'}</div><div class="body"><div class="ti">${esc(f.title)}</div>
+        ${beg()&&f.why?`<div class="why">${esc(f.why)}</div>`:''}<div class="de">${esc(f.detail)}</div>
+        ${f.action?`<button class="sm primary" style="margin-top:8px" onclick='applyOne(${JSON.stringify(f.action)})'>${esc(f.action.label)}</button>`:''}
+        ${f.queried?`<span class="tag t-queried" style="margin-top:8px">✔ Query raised</span>`:''}</div><div class="am">${inr(f.amount)}</div></div>`).join('')||'<p class="note">🎉 Nothing here.</p>'}</div></div>
+    <div class="card brs" id="brs"><h3>📄 Bank Reconciliation Statement <span class="note">as on ${REC.period_end}</span></h3>
+      <div class="start"><span>${T.icon} ${b.start_label}<br><span class="note" style="font-weight:500">Starting point · your ground truth</span></span><span>${inr(b.start,2)}</span></div>
+      ${b.lines.map(l=>{const z=!l.n&&!l.amount;const sg=l.sign=='±'?(l.amount<0?'m':'x'):l.sign=='+'?'p':'m';
+        return `<div class="ln ${z?'zero':''}"><div class="sg ${sg}">${l.sign=='±'?(l.amount<0?'−':'±'):l.sign=='+'?'+':'−'}</div><div class="tx">${esc(l.label.replace(/^(Add|Less): |^Add\/\(Less\): /,''))}${l.n?` <span class="n">· ${l.n} item${l.n>1?'s':''}</span>`:''}${beg()?`<small>${esc(l.why)}</small>`:''}</div><div class="a">${z?'–':inr(l.amount,2)}</div></div>`}).join('')}
+      <div class="end ${b.tied?'':'bad'}"><span>= ${b.end_label}</span><span>${inr(b.computed,2)}</span></div>
+      <p style="margin:10px 0 0">${b.tied?`<span class="tag t-matched">✔ Ties out</span> It equals your actual ${T.other} balance of ${inr(b.actual,2)}.`:`<span class="tag t-high">Doesn't tie</span> Actual ${T.other} balance is ${inr(b.actual,2)} (difference ${inr(b.unexplained,2)}). Check the opening balances in the Entries tab.`}</p>
+      ${tr=='passbook'?`<p class="note">After recording the bank items, your corrected cash book balance will be <b>${inr(b.corrected_cb,2)}</b>.</p>`:''}</div></div>`}
+const applyOne=guard(async a=>{await post('/api/apply',a);await refresh();toast(a.kind=='flag_bank'?'📨 Query raised with the bank':'✅ Done – reconciliation re-checked')});
+const applyAll=guard(async()=>{const r=await post('/api/apply',{actions:REC.findings.filter(f=>f.action).map(f=>f.action)});await refresh();
+  toast(S().truth=='passbook'?`✨ ${r.applied} fixes applied – only genuine timing items remain`:`📨 ${r.applied} queries raised for the bank`)});
+
+/* ---------- entries / CRUD ---------- */
+const SL={matched:'✓ matched',timing:'in transit',mismatch:'wrong amount',duplicate:'duplicate',unrecorded:'not in cash book'};
+function setKind(k){kind=k;$('#sg-cashbook').classList.toggle('on',k=='cashbook');$('#sg-passbook').classList.toggle('on',k=='passbook');renderRecords()}
+function renderRecords(){
+  const cb=kind=='cashbook',rows=ST[kind]||[],stm=cb?REC.cb_status||{}:REC.pb_status||{},q=$('#q').value.toLowerCase(),io=$('#iss').checked;
+  let f=rows.filter(r=>(!q||JSON.stringify(r).toLowerCase().includes(q))&&(!io||(stm[r.id]&&stm[r.id]!='matched')));
+  $('#rcount').textContent=`${f.length} of ${rows.length} rows${f.length>200?' (showing 200)':''}`;
+  const head=cb?['Date','Particulars','Ref','Type','Amount','Category','Status','']:['Date','Description','Ref','Type','Amount','Status',''];
+  $('#rtable').innerHTML=`<thead><tr>${head.map(h=>`<th class="${h=='Amount'?'r':''}">${h}</th>`).join('')}</tr></thead><tbody>`+
+   (f.slice(0,200).map(r=>{const s=stm[r.id]||'';const st=s?`<span class="tag t-${s}">${SL[s]||s}</span>`:'';const sign=(r.type=='receipt'||r.type=='deposit')?'pos':'neg';
+    return `<tr><td>${r.date}</td><td>${esc(cb?r.particulars:r.description)}</td><td>${esc(r.ref)}</td><td>${r.type}</td><td class="r ${sign}">${inr(r.amount,2)}</td>${cb?`<td>${esc(r.category)}</td>`:''}<td>${st}</td>
+     <td style="white-space:nowrap"><button class="sm" onclick="openForm('${r.id}')">Edit</button> <button class="sm danger" onclick="del('${r.id}')">Delete</button></td></tr>`}).join('')||`<tr><td colspan="8" class="note" style="padding:30px;text-align:center">No entries yet. Add one, upload a CSV, or run Setup to load demo data.</td></tr>`)+'</tbody>'}
+function openForm(id){
+  const cb=kind=='cashbook';edit=id?ST[kind].find(r=>r.id==id):null;const r=edit||{date:new Date().toISOString().slice(0,10),type:cb?'receipt':'deposit',amount:'',ref:'',category:''};
+  $('#dtitle').textContent=(edit?'Edit ':'Add ')+(cb?'cash book entry':'passbook entry');const types=cb?['receipt','payment']:['deposit','withdrawal'];
+  $('#dfields').innerHTML=`<label>Date</label><input name="date" type="date" value="${r.date}" required>
+   <label>${cb?'Particulars':'Description'}</label><input name="text" value="${esc(cb?r.particulars:r.description)||''}">
+   <label>Cheque / reference no.</label><input name="ref" value="${esc(r.ref)}">
+   <label>Type</label><select name="type">${types.map(t=>`<option ${r.type==t?'selected':''}>${t}</option>`).join('')}</select>
+   <label>Amount (₹)</label><input name="amount" type="number" step="0.01" min="0.01" value="${r.amount}" required>
+   ${cb?`<label>Category</label><input name="category" list="cats" value="${esc(r.category)}">`:''}`;dlg.showModal()}
+const saveForm=guard(async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target.closest('form')));const cb=kind=='cashbook';
+  const body={date:f.date,ref:f.ref,type:f.type,amount:f.amount,[cb?'particulars':'description']:f.text,category:f.category};
+  await api(edit?`/api/${kind}/${edit.id}`:`/api/${kind}`,{method:edit?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  dlg.close();await refresh();toast(edit?'Entry updated – reconciliation re-checked':'Entry added – reconciliation re-checked');return false});
+const del=guard(async id=>{await api(`/api/${kind}/${id}`,{method:'DELETE'});await refresh();toast('Entry deleted – reconciliation re-checked')});
+const upload=guard(async(k,inp)=>{const f=inp.files[0];if(!f)return;inp.value='';await startImport(k,f)});
+const saveOpening=guard(async()=>{await post('/api/settings',{cb_open:$('#ob-cb').value||0,pb_open:$('#ob-pb').value||0});await refresh();toast('Opening balances saved')});
+async function copySample(k){let t=window.SAMPLE_CSV?SAMPLE_CSV[k]:null;try{if(!t)t=await (await fetch(`/sample/${k}.csv`)).text();await navigator.clipboard.writeText(t);toast('Sample '+k+' CSV copied – paste it into a .csv file and upload')}catch(e){toast('Copy was blocked by the browser')}}
+
+/* ---------- forecast ---------- */
+function renderProj(){
+  const el=$('#t-proj');if(PRJ.empty){el.innerHTML=emptyCard();return}const d=PRJ.total_profit-PRJ.base_profit;
+  el.innerHTML=`<div class="hero" style="margin-bottom:16px"><div style="flex:1"><span class="pill">🔮 Next ${PRJ.horizon} months</span><h2>${PRJ.total_profit>=0?'You could earn':'You could lose'} about ${inr(Math.abs(PRJ.total_profit))}</h2>
+    <p>If sales and costs keep following their recent trend${adj.rev||adj.exp?' (with your what-if changes applied)':''}. Your bank balance could reach ${inr(PRJ.end_cash)}.</p></div></div>
+  <div class="grid two"><div class="card"><h3>Sales, spending & profit</h3>${legend([['#5b5bf0','Sales'],['#f59e0b','Spending'],['#16a34a','Profit'],['#98a2b3','dashed = forecast']])}<canvas id="c-proj"></canvas>
+     <p class="note">${PRJ.method}. Confidence: <b>${PRJ.confidence}</b>. It ignores seasonality, so treat it as a guide.</p></div>
+   <div class="card"><h3>🎛 What if…?</h3><div class="seg2" style="margin-bottom:10px"><button class="${adj.h==3?'on':''}" onclick="setAdj('h',3)">3 months</button><button class="${adj.h==6?'on':''}" onclick="setAdj('h',6)">6 months</button><button class="${adj.h==12?'on':''}" onclick="setAdj('h',12)">12 months</button></div>
+     <label class="note">📈 Sales change: <b id="lr">${adj.rev}%</b></label><input type="range" min="-30" max="30" value="${adj.rev}" oninput="$('#lr').textContent=this.value+'%'" onchange="setAdj('rev',+this.value)">
+     <label class="note">💸 Spending change: <b id="le">${adj.exp}%</b></label><input type="range" min="-30" max="30" value="${adj.exp}" oninput="$('#le').textContent=this.value+'%'" onchange="setAdj('exp',+this.value)">
+     <div class="stats" style="margin-top:14px"><div class="stat"><b class="${cls(d)}">${d>=0?'+':''}${inr(d)}</b><span>vs. no change</span></div><div class="stat"><b>${inr(PRJ.end_cash)}</b><span>bank balance at end</span></div></div>
+     <button style="margin-top:12px" onclick="setAdj('reset')">Reset sliders</button></div></div>
+   <div class="card" style="margin-top:16px"><h3>Month-by-month forecast</h3><div class="scroll" style="max-height:300px"><table><thead><tr><th>Month</th><th class="r">Sales</th><th class="r">Spending</th><th class="r">Profit</th><th class="r">Bank balance</th></tr></thead><tbody>
+     ${PRJ.forecast.map(f=>`<tr><td>${f.label}</td><td class="r">${inr(f.revenue)}</td><td class="r">${inr(f.expenses)}</td><td class="r ${cls(f.profit)}">${inr(f.profit)}</td><td class="r">${inr(f.cash)}</td></tr>`).join('')}</tbody></table></div></div>`}
+const setAdj=guard(async(k,v)=>{if(k=='reset'){adj.rev=0;adj.exp=0}else adj[k]=v;PRJ=await api(`/api/projection?months=${adj.h}&rev=${adj.rev}&exp=${adj.exp}`);renderProj();drawProj()});
+function drawProj(){const c=$('#c-proj');if(!c||PRJ.empty)return;const H=PRJ.history,F=PRJ.forecast,n=H.length,pad=a=>a.concat(Array(F.length).fill(null)),fpad=a=>Array(n-1).fill(null).concat(a);
+  const hs=k=>H.map(x=>x[k]),fs=k=>[H[n-1][k],...F.map(x=>x[k])];
+  chart(c,H.concat(F).map(x=>x.label),[],[{color:'#5b5bf0',data:pad(hs('revenue'))},{color:'#5b5bf0',dash:1,data:fpad(fs('revenue'))},{color:'#f59e0b',data:pad(hs('expenses'))},{color:'#f59e0b',dash:1,data:fpad(fs('expenses'))},{color:'#16a34a',data:pad(hs('profit'))},{color:'#16a34a',dash:1,data:fpad(fs('profit'))}])}
+
+/* ---------- assistant ---------- */
+const CHIPS=['How much profit did we make?','What should I fix first?','Show discrepancies','Any duplicate entries?','Which cheques are pending?','Forecast the next 6 months','What if sales grow 10% and costs fall 5%?','Give me advice'];
+$('#chips').innerHTML=CHIPS.map(c=>`<button class="chip" onclick="sendQ(this.textContent)">${c}</button>`).join('');
+const fmtMsg=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function addMsg(t,who){const d=document.createElement('div');d.className='msg '+who;d.innerHTML=fmtMsg(t);$('#log').appendChild(d);$('#log').scrollTop=1e9}
+addMsg('Hi! 👋 Ask me about profit, reconciliation issues, forecasts or what-if scenarios. Tap a suggestion below to try.','a');
+const sendQ=guard(async q=>{addMsg(q,'u');const r=await post('/api/chat',{message:q});addMsg(r.answer,'a');$('#mode').textContent=r.mode=='claude'?'Claude mode':'offline mode'});
+function ask(e){e.preventDefault();const i=$('#msg'),q=i.value.trim();if(q){i.value='';sendQ(q)}return false}
+
+/* ---------- CSV import: intelligent recognition + preview ---------- */
+let IMP=null;
+const MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const DRCR=/^(dr|cr|debit|credit|d|c|receipt|payment|deposit|withdrawal|in|out|rcpt|pmt)\.?$/i;
+const INOUT={cashbook:[/receipt|debit|\bdr\b|money in/i,/payment|credit|\bcr\b|money out/i],passbook:[/deposit|credit|\bcr\b|money in/i,/withdraw|debit|\bdr\b|money out/i]};
+function sniff(t){const l=t.split(/\r?\n/).slice(0,12).join('\n'),c={',':0,';':0,'\t':0,'|':0};for(const ch of l)if(ch in c)c[ch]++;return Object.entries(c).sort((a,b)=>b[1]-a[1])[0][0]}
+function parseDelim(text,d){const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==d){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&text[i+1]=='\n')i++;row.push(f);f='';rows.push(row);row=[]}else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}return rows}
+function pDate(s,dayFirst){s=String(s||'').trim();let y,m,d,x;
+  if(x=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/)){y=+x[1];m=+x[2];d=+x[3]}
+  else if(x=s.match(/^(\d{1,2})[-\/. ](\d{1,2})[-\/. ](\d{2,4})/)){const a=+x[1],b=+x[2];y=+x[3];if(dayFirst){d=a;m=b}else{m=a;d=b}}
+  else if(x=s.match(/^(\d{1,2})[-\/. ]([A-Za-z]{3,9})[-\/. ,]*(\d{2,4})/)){d=+x[1];m=MONTHS[x[2].slice(0,3).toLowerCase()];y=+x[3]}
+  else return null;
+  if(y<100)y+=2000;if(!m)return null;const t=new Date(Date.UTC(y,m-1,d));if(t.getUTCMonth()!=m-1||t.getUTCDate()!=d)return null;return t.toISOString().slice(0,10)}
+const isNum=s=>{s=String(s||'').trim();return /\d/.test(s)&&/^[\s(+-]*(?:rs\.?|inr|₹)?\s*[\d,]*\.?\d+\s*\)?\s*(?:dr|cr)?\.?\s*$/i.test(s)};
+const isDate=s=>{s=String(s||'').trim();return !!(s&&(pDate(s,true)||pDate(s,false)))};
+function pAmt(s){s=String(s??'').trim();if(!s)return NaN;const neg=/^\(.*\)$/.test(s)||/^[^\d]*-/.test(s);s=s.replace(/[^0-9.]/g,'');if(!s)return NaN;const v=parseFloat(s);return neg?-v:v}
+function extractRef(t){t=String(t||'');let m=t.match(/(?:chq|cheque|chk|check)[\s.:#-]*(?:no\.?|dep|paid|deposit|returned)?[\s.:#-]*(\d{5,8})\b/i);if(m)return m[1];
+  m=t.match(/\b(UTR[\w-]*\d{6,}|[A-Z]{4}\d{9,}\w*|\d{12,16})\b/);if(m)return m[1];m=t.match(/\b(?:NEFT|RTGS|IMPS|UPI)[\s\/-]+([A-Z0-9]{8,})/i);return m?m[1]:''}
+const SUMMARY=/^\s*(total|closing balance|opening balance|balance b\/?f|brought forward|carried forward|grand total|statement summary)/i;
+
+function colStats(rows,j){const v=rows.map(r=>String(r[j]||'').trim()),ne=v.filter(Boolean),n=Math.max(1,ne.length),lens={};ne.forEach(x=>lens[x.length]=(lens[x.length]||0)+1);
+  const ml=Math.max(0,...Object.values(lens));
+  return{fill:ne.length/Math.max(1,v.length),date:ne.filter(isDate).length/n,num:ne.filter(isNum).length/n,int:ne.filter(x=>/^\d+$/.test(x)).length/n,dec:ne.some(x=>/\.\d/.test(x)),
+    neg:ne.filter(x=>/^\s*-|^\(/.test(x)).length,uniq:new Set(ne).size/n,len:ne.reduce((s,x)=>s+x.length,0)/n,modeLen:ml/n,drcr:ne.filter(x=>DRCR.test(x)).length/n,
+    suffix:ne.filter(x=>/\d\s*(dr|cr)\.?$/i.test(x)).length/n,token:ne.filter(x=>/^[A-Za-z0-9][A-Za-z0-9\-\/]{4,}$/.test(x)).length/n}}
+function dataStart(rows){for(let i=0;i<rows.length;i++){const r=rows[i],dj=r.findIndex(c=>isDate(c));if(dj<0)continue;if(!r.some((c,j)=>j!=dj&&isNum(c)))continue;
+  const nx=rows[i+1];if(nx&&!isDate(nx[dj]))continue;return i}return -1}
+function isBalance(j,others,rows){let hit=0,tot=0;for(let i=1;i<rows.length;i++){const b0=pAmt(rows[i-1][j]),b1=pAmt(rows[i][j]);if(isNaN(b0)||isNaN(b1))continue;const dl=Math.abs(b1-b0);tot++;
+  if(others.some(o=>{const a=Math.abs(pAmt(rows[i][o]));return a>0&&Math.abs(a-dl)<.011})||others.some(o=>{const a=Math.abs(pAmt(rows[i-1][o]));return a>0&&Math.abs(a-dl)<.011}))hit++}return tot>=3&&hit/tot>=.6}
+function dirScore(x,bc,rows,desc){let ih=0,oh=0;for(let i=1;i<rows.length;i++){const a=Math.abs(pAmt(rows[i][x]));if(!(a>0))continue;const b1=pAmt(rows[i][bc]),b0=pAmt(rows[i-1][bc]);if(isNaN(b0)||isNaN(b1))continue;
+  const dl=desc?b0-b1:b1-b0;if(Math.abs(dl-a)<.011)ih++;else if(Math.abs(dl+a)<.011)oh++}return[ih,oh]}
+
+function analyze(all,kind,ov){
+  const notes=[],conf={};let ds=dataStart(all);
+  if(ds<0){let k=0;for(let i=0;i<Math.min(all.length,15);i++){const r=all[i];if(r.filter(c=>c.trim()).length>=3&&r.filter(c=>/date|narration|description|particulars|debit|credit|amount|cheque|chq|ref|balance|withdraw|deposit/i.test(c)).length>=2){k=i;break}}ds=k+1}
+  let hi=ds-1;const hr=hi>=0?all[hi]:null,nz=hr?hr.filter(c=>c.trim()):[];
+  if(!(hr&&nz.length>=2&&!hr.some(c=>isDate(c))&&hr.filter(c=>isNum(c)).length<nz.length/2))hi=-1;
+  if(ov&&ov.first_data_row!=null&&ov.first_data_row<all.length){ds=ov.first_data_row;hi=ov.header_row>=0&&ov.header_row<ds?ov.header_row:-1}
+  const data=all.slice(ds),ncol=Math.max(...all.slice(Math.max(0,ds-1),ds+80).map(r=>r.length)),sample=data.filter(r=>!(SUMMARY.test(r.find(c=>c.trim())||'')&&!r.some(c=>isDate(c)))).slice(0,300);
+  const headers=[...Array(ncol)].map((_,j)=>hi>=0?String(all[hi][j]||'').trim():'');
+  const pre=ds-(hi>=0?1:0);
+  if(hi<0)notes.push('No header row found, so I worked out the columns from the data itself.');else if(pre>0)notes.push(`Skipped ${pre} line${pre>1?'s':''} of bank details before the table (header found on line ${hi+1}).`);
+  const S=[...Array(ncol).keys()].map(j=>colStats(sample,j)),Hm=(j,re)=>j>=0&&re.test(headers[j]||''),used=new Set(),take=j=>{if(j>=0)used.add(j);return j};
+  const all_=[...Array(ncol).keys()];
+  // date column
+  let c=all_.filter(j=>S[j].date>=.8&&S[j].fill>=.7),dc=c.find(j=>Hm(j,/txn|tran|post|^\s*date/i)&&!Hm(j,/value/i));if(dc===undefined)dc=c.find(j=>!Hm(j,/value/i));if(dc===undefined)dc=c.length?c[0]:-1;take(dc);
+  conf.date=dc<0?'low':S[dc].date>=.95?'high':'med';
+  let dayFirst=true;
+  if(dc>=0){let a12=false,b12=false;for(const r of sample){const m=String(r[dc]||'').trim().match(/^(\d{1,2})[-\/. ](\d{1,2})[-\/. ]\d{2,4}/);if(m){if(+m[1]>12)a12=true;if(+m[2]>12)b12=true}}
+    if(b12&&!a12){dayFirst=false;notes.push('Dates are month-first (I found a day above 12 in the second position).')}else if(a12)notes.push('Dates are day-first (I found a day above 12 in the first position).');
+    else if(/^\d{1,2}[-\/. ]\d{1,2}[-\/. ]\d/.test(String(sample[0]?.[dc]||'')))notes.push('Dates could be day-first or month-first. I assumed day-first, so change it below if that is wrong.')}
+  const dts=sample.map(r=>pDate(String(r[dc]||''),dayFirst)).filter(Boolean),desc=dts.length>1&&dts[0]>dts[dts.length-1];
+  // type (Dr/Cr) column
+  const tc=take(all_.findIndex(j=>!used.has(j)&&S[j].drcr>=.8&&S[j].fill>=.7));
+  // reference column
+  const refLike=j=>Hm(j,/chq|cheque|ref|instrument|utr|txn id/i)||(S[j].int>=.9&&!S[j].dec&&S[j].uniq>.85&&S[j].len>=5&&S[j].len<=16&&S[j].modeLen>=.8&&!Hm(j,/amount|amt|balance|debit|credit|withdraw|deposit|receipt|payment/i));
+  let rc=all_.find(j=>!used.has(j)&&(refLike(j)||(S[j].token>=.6&&S[j].len<=22&&S[j].fill<.97&&Hm(j,/chq|cheque|ref|utr|instrument/i))));if(rc===undefined)rc=-1;take(rc);
+  // amount candidates and running balance
+  let amt=all_.filter(j=>!used.has(j)&&S[j].num>=.7&&S[j].fill>=.05),bc=-1;
+  {const cand=amt.filter(j=>S[j].fill>=.6),hb=cand.find(j=>Hm(j,/balance/i));if(hb!==undefined)bc=hb;else for(const j of cand){const o=amt.filter(x=>x!=j);if(o.length&&isBalance(j,o,sample)){bc=j;break}}}
+  if(bc>=0){amt=amt.filter(j=>j!=bc);take(bc);notes.push('Found a running-balance column. I use it to double-check which amounts are money in and which are money out.');conf.bal='high'}else conf.bal='low';
+  // layout
+  let layout='split',inC=-1,outC=-1,amtC=-1;
+  const excl=(a,b)=>{let both=0,any=0;for(const r of sample){const x=Math.abs(pAmt(r[a]))>0,y=Math.abs(pAmt(r[b]))>0;if(x||y)any++;if(x&&y)both++}return any>0&&both/any<.1};
+  if(tc>=0&&amt.length>=1){layout='typed';amtC=amt[0];conf.amount='high';conf.type='high';notes.push('Money in / money out is given by a Dr/Cr (type) column.')}
+  else if(amt.length>=2&&excl(amt[0],amt[1])){layout='split';const a=amt[0],b=amt[1];let how;
+    const[ri,ro]=INOUT[kind],byHdr=(ri.test(headers[a]||'')||ro.test(headers[b]||''))?a:(ri.test(headers[b]||'')||ro.test(headers[a]||''))?b:-1;
+    if(bc>=0){const[i1]=dirScore(a,bc,sample,desc),[i2]=dirScore(b,bc,sample,desc);inC=i1>=i2?a:b;how='balance';
+      if(byHdr>=0&&byHdr!=inC)notes.push('The column headings and the running balance disagree about which column is money in. I trusted the balance.')}
+    else if(byHdr>=0){inC=byHdr;how='headers'}else{inC=kind=='passbook'?b:a;how='position'}
+    outC=inC==a?b:a;conf.inCol=conf.outCol=how=='position'?'low':'high';
+    notes.push(`Money in = “${headers[inC]||'Column '+(inC+1)}”, money out = “${headers[outC]||'Column '+(outC+1)}”${how=='balance'?' (checked against the running balance)':how=='position'?' (guessed from column order, please check)':''}.`)}
+  else if(amt.length>=1){amtC=amt[0];
+    if(S[amtC].suffix>=.8){layout='suffix';conf.amount='high';notes.push('Amounts end with Dr / Cr, so I read the direction from that.')}
+    else if(S[amtC].neg>0){layout='signed';conf.amount='high';notes.push('One amount column with + and − signs: positive is money in, negative is money out.')}
+    else if(bc>=0){layout='balance';conf.amount='med';notes.push('Amounts have no sign, so I worked out in/out for each row from how the running balance moved.')}
+    else{layout='signed';conf.amount='low'}}
+  else conf.amount=conf.inCol=conf.outCol='low';
+  take(inC);take(outC);take(amtC);
+  // description and category
+  const tcands=all_.filter(j=>!used.has(j)&&S[j].num<.7&&S[j].drcr<.8&&S[j].fill>=.4),score=j=>(Hm(j,/particular|narration|description|detail|remark/i)?1000:0)+S[j].len;
+  const tx=tcands.sort((a,b)=>score(b)-score(a))[0]??-1;take(tx);conf.text=tx<0?'low':Hm(tx,/particular|narration|description|detail|remark/i)?'high':'med';
+  let cat=-1;if(kind=='cashbook'){cat=all_.find(j=>!used.has(j)&&(Hm(j,/categor|head|ledger/i)||(S[j].fill>=.7&&S[j].uniq<.15&&S[j].len<=20&&S[j].num<.5)));if(cat===undefined)cat=-1;take(cat);conf.cat=cat<0?'low':'high'}
+  conf.ref=rc<0?'low':Hm(rc,/chq|cheque|ref|utr|instrument/i)?'high':'med';
+  // kind hint
+  let hint=null;{const txs=sample.map(r=>String(r[tx]||'')).filter(Boolean),n=Math.max(1,txs.length);
+    const pb=txs.filter(t=>/\b(neft|rtgs|imps|upi|nach|ecs|atm|clg|mmt|ift|int\.?\s?(pd|cr)|chq\s*(paid|dep)|cheque\s*(paid|dep)|sms|service charge)\b/i.test(t)).length/n;
+    const cbk=txs.filter(t=>/^(sales?|purchases?|rent|salar|wages|drawings|capital|loan|electricity|utilit|marketing|transport|repairs?|cash)\b/i.test(t)).length/n+(cat>=0?.4:0);
+    if(kind=='cashbook'&&pb>cbk+.25)hint='passbook';if(kind=='passbook'&&cbk>pb+.25)hint='cashbook'}
+  const map={date:dc,text:tx,ref:rc,cat,type:tc,amount:amtC,inCol:inC,outCol:outC,bal:bc};
+  if(ov){const A={date:ov.date,text:ov.text,ref:ov.ref,cat:ov.category,type:ov.type,amount:ov.amount,inCol:ov.in_col,outCol:ov.out_col,bal:ov.balance};
+    for(const k in A){const v=A[k];if(v<-1||v>=ncol)continue;if(v>=0||(k!='date'&&k!='text')){map[k]=v;if(v>=0)conf[k]='ai'}}
+    if(ov.layout)layout=ov.layout;dayFirst=ov.day_first;
+    notes.unshift(...ov.notes.map(n=>'🤖 '+n));
+    if(ov.looks_like&&ov.looks_like!=kind)hint=ov.looks_like;else if(ov.looks_like==kind)hint=null}
+  return{hi,ds,headers,rows:data,head:all.slice(0,ds+6),map,layout,conf,notes,dayFirst,desc,kindHint:hint}}
+
+async function startImport(kind,file){
+  const dlgI=$('#imp');
+  if(/\.xlsx?$/i.test(file.name)){IMP={kind,name:file.name,err:'This is an Excel file. In Excel use File → Save As → CSV (Comma delimited), then upload the .csv file.'};drawImp();dlgI.showModal();return}
+  const text=(await file.text()).replace(/^\uFEFF/,''),d=sniff(text),all=parseDelim(text,d).filter(r=>r.some(c=>c.trim()));
+  if(all.length<2){IMP={kind,name:file.name,err:'This file looks empty (no data rows found).'};drawImp();dlgI.showModal();return}
+  IMP={kind,name:file.name,delim:d,all,useOpening:true,aiState:ST.ai?'busy':'off'};runAnalysis();drawImp();dlgI.showModal();
+  if(ST.ai){const me=IMP;try{const r=await post('/api/ai/map',{kind,rows:all.slice(0,40)});
+      if(IMP!==me)return;if(r.ok&&r.map){IMP.ov=r.map;IMP.aiState='done'}else{IMP.aiState='fail';IMP.aiWhy=r.reason||''}}catch(e){if(IMP!==me)return;IMP.aiState='fail';IMP.aiWhy=String(e.message||e)}
+    runAnalysis();drawImp()}}
+function runAnalysis(){const keep={kind:IMP.kind,name:IMP.name,delim:IMP.delim,all:IMP.all,ov:IMP.ov,aiState:IMP.aiState,aiWhy:IMP.aiWhy};IMP={...keep,useOpening:true,...analyze(IMP.all,IMP.kind,IMP.ov)};evalImp()}
+function switchKind(){IMP.kind=IMP.kind=='cashbook'?'passbook':'cashbook';runAnalysis();drawImp()}
+function kwDir(t){t=String(t||'');if(/\bcr\b|credit|deposit|received|interest|salary cr|by /i.test(t)&&!/\bdr\b|debit|withdraw|paid/i.test(t))return 'in';if(/\bdr\b|debit|withdraw|paid|charge|atm|fee|to /i.test(t))return 'out';return null}
+function evalImp(){
+  const I=IMP,m=I.map,cb=I.kind=='cashbook',out=[],cell=(r,i)=>i>=0?String(r[i]||'').trim():'';let extracted=0,ignored=0;
+  const isIn=cb?/receipt|^dr|debit|^in\b/i:/deposit|^cr|credit|^in\b/i,isOut=cb?/payment|^cr|credit|^out/i:/withdraw|^dr|debit|^out/i;
+  I.rows.forEach((r,n)=>{if(!r.some(c=>c.trim()))return;const line=I.ds+1+n,first=r.find(c=>c.trim())||'';
+    if(!isDate(cell(r,m.date))&&(SUMMARY.test(first)||SUMMARY.test(cell(r,m.text)))){ignored++;return}
+    let err=null,typ=null,amt=NaN;const dt=cell(r,m.date),date=pDate(dt,I.dayFirst);if(!date)err=dt?`Can't read the date "${dt}"`:'Date is missing';
+    const tx=cell(r,m.text)||'-';
+    if(!err){
+      if(I.layout=='split'){const a=pAmt(cell(r,m.inCol))||0,b=pAmt(cell(r,m.outCol))||0;if(a>0&&b>0)err='Both money-in and money-out are filled';else if(a>0){typ='in';amt=a}else if(b>0){typ='out';amt=b}else err='No amount found'}
+      else if(I.layout=='typed'){const t=cell(r,m.type),a=Math.abs(pAmt(cell(r,m.amount))),ti=isIn.test(t),to=isOut.test(t);if(!(a>0))err='No amount found';else if(ti&&!to){typ='in';amt=a}else if(to&&!ti){typ='out';amt=a}else err=`Can't tell money-in from money-out ("${t}")`}
+      else if(I.layout=='suffix'){const raw=cell(r,m.amount),sm=raw.match(/(dr|cr)\.?\s*$/i),a=Math.abs(pAmt(raw));if(!(a>0))err='No amount found';else if(!sm)err='Missing Dr / Cr';else{const dr=sm[1].toLowerCase()=='dr';typ=(cb?dr:!dr)?'in':'out';amt=a}}
+      else if(I.layout=='balance'){const a=Math.abs(pAmt(cell(r,m.amount)));if(!(a>0))err='No amount found';else{const b1=pAmt(cell(r,m.bal)),nb=I.desc?I.rows[n+1]:I.rows[n-1],b0=nb?pAmt(cell(nb,m.bal)):NaN;let d=null;
+        if(!isNaN(b1)&&!isNaN(b0)){const dl=I.desc?b1-b0:b1-b0;if(Math.abs(dl-a)<.011)d='in';else if(Math.abs(dl+a)<.011)d='out'}
+        d=d||kwDir(tx);if(d){typ=d;amt=a}else err="Can't tell money-in from money-out for this row"}}
+      else{const a=pAmt(cell(r,m.amount));if(a>0){typ='in';amt=a}else if(a<0){typ='out';amt=-a}else err='No amount found'}}
+    let ref=cell(r,m.ref);if(!ref&&!err){const x=extractRef(tx);if(x){ref=x;extracted++}}
+    const rec=err?null:cb?{date,particulars:tx,ref,type:typ=='in'?'receipt':'payment',amount:amt,category:cell(r,m.cat)}:{date,description:tx,ref,type:typ=='in'?'deposit':'withdrawal',amount:amt};
+    out.push({line,raw:r,err,rec,tx,ref,typ,amt})});
+  I.out=out;const ok=out.filter(x=>!x.err);I.ok=ok;I.ignored=ignored;I.extracted=extracted;
+  I.tin=ok.filter(x=>x.typ=='in').reduce((s,x)=>s+x.amt,0);I.tout=ok.filter(x=>x.typ=='out').reduce((s,x)=>s+x.amt,0);
+  const ds=ok.map(x=>x.rec.date).sort();I.d0=ds[0];I.d1=ds[ds.length-1];I.opening=null;
+  if(m.bal>=0&&ok.length){const descO=ok[0].rec.date>ok[ok.length-1].rec.date,cand=ok.filter(x=>x.rec.date==ds[0]),e=descO?cand[cand.length-1]:cand[0],bal=pAmt(e.raw[m.bal]);
+    if(!isNaN(bal))I.opening=Math.round((bal-(e.typ=='in'?e.amt:-e.amt))*100)/100}}
+function impSet(k,v){IMP.map[k]=v;evalImp();drawImp()}
+function impLayout(l){IMP.layout=l;evalImp();drawImp()}
+const CONF={ai:['AI','t-matched'],high:['High','t-matched'],med:['Check','t-medium'],low:['Unsure','t-high']};
+function drawImp(){
+  const I=IMP,el=$('#imp'),cb=I.kind=='cashbook',nm=cb?'cash book':'passbook',other=cb?'passbook':'cash book';
+  if(I.err){el.innerHTML=`<h3 style="margin:0 0 8px">Can't read ${esc(I.name)}</h3><div class="ins bad">${esc(I.err)}</div><div class="row" style="justify-content:flex-end;margin-top:14px"><button class="primary" onclick="$('#imp').close()">OK</button></div>`;return}
+  const opts=k=>`<option value="-1">— none —</option>`+I.headers.map((h,i)=>`<option value="${i}" ${I.map[k]==i?'selected':''}>${esc(h||'Column '+(i+1))}</option>`).join('');
+  const sel=(label,k)=>`<div><label>${label} ${I.conf[k]?`<span class="tag ${CONF[I.conf[k]][1]}" style="margin-left:4px">${CONF[I.conf[k]][0]}</span>`:''}</label><select onchange="impSet('${k}',+this.value)">${opts(k)}</select></div>`;
+  const lay=[['split','Money in / out columns'],['typed','Amount + Dr/Cr column'],['signed','One +/− amount'],['suffix','Amount ending Dr/Cr'],['balance','Direction from balance']].filter(([k])=>['split','typed','signed'].includes(k)||I.layout==k);
+  const bad=I.out.filter(x=>x.err),ok=I.ok.length;
+  el.innerHTML=`<div class="row"><h3 style="margin:0">🔎 Check your ${nm} file</h3><span class="sp"></span><span class="note">${esc(I.name)} · ${I.rows.length} data rows · separator “${I.delim=='\t'?'tab':I.delim}”</span></div>
+   ${I.aiState=='busy'?'<div class="ins" style="background:var(--soft)">🤖 AI is reading your file to double-check the columns… (the preview below is the built-in guess)</div>':I.aiState=='fail'?'<div class="ins warn">AI could not read this file, so the built-in recognition was used.'+(I.aiWhy?'<br><span class="note">Reason: '+esc(I.aiWhy)+'</span>':'')+'</div>':I.aiState=='done'?'<div class="ins good">🤖 Columns were decided by AI and checked against your data. Review and fix anything below.</div>':''}
+   ${I.kindHint?`<div class="ins warn" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span>🤔 This looks like a <b>${I.kindHint=='passbook'?'bank passbook / statement':'cash book'}</b>, not a ${nm}.</span><button class="sm primary" onclick="switchKind()">Read it as a ${other} instead</button></div>`:''}
+   <div class="ins good" style="background:var(--soft);color:var(--ink)"><b>🧠 What I figured out</b><ul style="margin:6px 0 0;padding-left:20px">${I.notes.map(n=>`<li>${esc(n)}</li>`).join('')||'<li>I used the column headings to understand your file.</li>'}${I.extracted?`<li>Pulled cheque / reference numbers out of the description for ${I.extracted} rows that had none (this improves matching).</li>`:''}${I.ignored?`<li>Ignored ${I.ignored} summary line${I.ignored>1?'s':''} (totals / opening balance).</li>`:''}</ul></div>
+   <h4>1 · The top of your file</h4>
+   <div class="tw"><table><tbody>${I.head.map((r,i)=>`<tr style="${i==I.hi?'background:var(--soft);font-weight:700':i<I.ds&&i!=I.hi?'color:var(--mute)':''}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+   <h4>2 · How I'll read it <span class="note">(fix anything that looks wrong)</span></h4>
+   <div class="mapgrid">${sel('Date','date')}${sel(cb?'Particulars':'Description','text')}${sel('Cheque / reference no.','ref')}${cb?sel('Category (optional)','cat'):''}${sel('Running balance (optional)','bal')}
+    <div><label>Date order</label><select onchange="IMP.dayFirst=this.value=='d';evalImp();drawImp()"><option value="d" ${I.dayFirst?'selected':''}>Day first (31/12/2026)</option><option value="m" ${I.dayFirst?'':'selected'}>Month first (12/31/2026)</option></select></div></div>
+   <div class="seg2" style="margin:6px 0">${lay.map(([k,l])=>`<button class="${I.layout==k?'on':''}" onclick="impLayout('${k}')">${l}</button>`).join('')}</div>
+   <div class="mapgrid">${I.layout=='split'?sel(cb?'Money IN (receipts)':'Money IN (deposits)','inCol')+sel(cb?'Money OUT (payments)':'Money OUT (withdrawals)','outCol'):I.layout=='typed'?sel('Amount','amount')+sel('Dr / Cr / type column','type'):I.layout=='balance'?sel('Amount (no sign)','amount'):sel(I.layout=='suffix'?'Amount (ends with Dr/Cr)':'Signed amount (+ in, − out)','amount')}</div>
+   <p class="note" style="margin:0">${cb?'In a cash book, Debit = money received and Credit = money paid.':'In a bank passbook, Credit = money deposited and Debit = money withdrawn.'}</p>
+   <h4>3 · How your data will look</h4>
+   <div class="pills"><span class="pill2 ${ok?'ok':'bad'}">${ok?'✔':'✖'} ${ok} rows ready</span>${bad.length?`<span class="pill2 warn">⚠ ${bad.length} rows skipped</span>`:''}
+     ${ok?`<span class="pill2">Money in ${inr(I.tin)}</span><span class="pill2">Money out ${inr(I.tout)}</span><span class="pill2">${I.d0} → ${I.d1}</span>`:''}</div>
+   ${ok?'':`<div class="ins bad">Nothing readable yet. Choose the right columns above (usually Date and an amount column).</div>`}
+   <div class="tw"><table><thead><tr><th>Line</th><th>Date</th><th>${cb?'Particulars':'Description'}</th><th>Ref</th><th>Type</th><th class="r">Amount</th><th>Status</th></tr></thead><tbody>
+    ${I.out.slice(0,10).map(x=>`<tr class="${x.err?'bad':''}"><td>${x.line}</td><td>${x.rec?x.rec.date:esc(String(x.raw[I.map.date]||''))}</td><td>${esc(x.tx)}</td><td>${esc(x.ref)}</td><td>${x.rec?x.rec.type:''}</td><td class="r ${x.typ=='in'?'pos':'neg'}">${x.rec?inr(x.rec.amount,2):''}</td><td>${x.err?`<span class="tag t-high">${esc(x.err)}</span>`:'<span class="tag t-matched">OK</span>'}</td></tr>`).join('')}</tbody></table></div>
+   ${I.out.length>10?`<p class="note" style="margin:-8px 0 8px">Showing 10 of ${I.out.length} rows.</p>`:''}
+   ${bad.length?`<div class="ins warn">Skipped rows: ${bad.slice(0,4).map(x=>`line ${x.line} (${esc(x.err)})`).join('; ')}${bad.length>4?'…':''}</div>`:''}
+   ${I.opening!==null?`<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" ${I.useOpening?'checked':''} onchange="IMP.useOpening=this.checked"> Set the ${nm} opening balance to <b>${inr(I.opening,2)}</b> (worked out from the balance column)</label>`:''}
+   <div class="row" style="justify-content:flex-end;margin-top:12px"><button onclick="$('#imp').close()">Cancel</button><button class="primary big" ${ok?'':'disabled'} onclick="confirmImport()">Import ${ok} rows</button></div>`}
+const confirmImport=guard(async()=>{const I=IMP,r=await post(`/api/import/${I.kind}`,{rows:I.ok.map(x=>x.rec)});
+  if(I.useOpening&&I.opening!==null)await post('/api/settings',{[I.kind=='cashbook'?'cb_open':'pb_open']:I.opening});
+  $('#imp').close();await refresh();setKind(I.kind);if($('#wiz').classList.contains('on'))drawWiz();
+  toast(`✅ Imported ${r.imported} ${I.kind=='cashbook'?'cash book':'passbook'} rows`+(r.ai_categorized?`, AI categorised ${r.ai_categorized}`:'')+(I.opening!==null&&I.useOpening?' and set the opening balance':''))});
+
+/* ---------- LAB (experiment playground) ---------- */
+const LAB={months:12,base:950000,growth:1.7,seed:11,flags:{dishonour:1,duplicate:1,transposition:1,bank_items:1,direct_deposit:1,stale:1,in_transit:1}};
+const FLAGINFO=[['dishonour','💥','A customer\'s cheque bounces'],['duplicate','👯','A bill is entered twice'],['transposition','🔢','Two digits swapped (54,300 vs 45,300)'],
+  ['bank_items','🏷️','Bank charges, interest & auto-debits missing from your books'],['direct_deposit','💰','A customer pays the bank directly'],['stale','🕰️','An old cheque is never cashed'],['in_transit','⏳','Cheques still in transit at month-end']];
+const q2=(k,v)=>{LAB[k]=v};
+function renderLab(){
+  const el=$('#t-lab'),s=S();
+  el.innerHTML=`<div class="hero" style="margin-bottom:16px"><div style="flex:1"><span class="pill">🧪 Lab</span><h2>Experiment freely</h2><p>Generate your own scenarios, change the matching rules, flip the ground truth, and watch the reconciliation react. Nothing is saved, so you can't break anything.</p></div></div>
+  <div class="grid two-eq"><div class="card"><h3>🎲 Scenario generator</h3>
+    <label class="note">Months of history: <b id="lb-m">${LAB.months}</b></label><input type="range" min="3" max="24" value="${LAB.months}" oninput="LAB.months=+this.value;$('#lb-m').textContent=this.value">
+    <label class="note">Monthly sales (₹)</label><input type="number" step="50000" min="100000" value="${LAB.base}" oninput="LAB.base=+this.value" style="width:100%">
+    <label class="note">Sales growth per month: <b id="lb-g">${LAB.growth}%</b></label><input type="range" min="-3" max="5" step="0.1" value="${LAB.growth}" oninput="LAB.growth=+this.value;$('#lb-g').textContent=this.value+'%'">
+    <div class="row" style="margin:10px 0"><span class="note">Random seed</span><input id="lb-seed" type="number" value="${LAB.seed}" oninput="LAB.seed=+this.value" style="width:110px"><button class="sm" onclick="LAB.seed=Math.floor(Math.random()*9999);$('#lb-seed').value=LAB.seed">🎲 Random</button></div>
+    <div class="note" style="margin:10px 0 4px"><b>Mistakes to plant</b> (these are what the agent has to find):</div>
+    ${FLAGINFO.map(([k,i,t])=>`<label style="display:flex;gap:8px;align-items:center;margin:5px 0;cursor:pointer"><input type="checkbox" ${LAB.flags[k]?'checked':''} onchange="LAB.flags['${k}']=this.checked?1:0"> <span>${i} ${t}</span></label>`).join('')}
+    <div class="row" style="margin-top:14px"><button class="primary" onclick="generate()">⚡ Generate & reconcile</button><button class="sm" onclick="setFlags(0)">No mistakes</button><button class="sm" onclick="setFlags(1)">All mistakes</button></div></div>
+   <div><div class="card"><h3>🔧 Matching rules (live)</h3><p class="note">Change these and the results update instantly.</p>
+      <label class="note">Dates may differ by up to</label><select onchange="setRules('window_days',this.value)">${[3,7,15,30,45].map(v=>`<option value="${v}" ${s.window_days==v?'selected':''}>${v} days${v==15?' (default)':''}</option>`).join('')}</select>
+      <label class="note" style="display:block;margin-top:10px">A cheque is stale after</label><select onchange="setRules('stale_days',this.value)">${[30,60,90,180,365].map(v=>`<option value="${v}" ${s.stale_days==v?'selected':''}>${v} days${v==90?' (default)':''}</option>`).join('')}</select>
+      <label class="note" style="display:block;margin-top:10px">Explanations</label><div class="seg2"><button class="${beg()?'on':''}" onclick="setRules('level','beginner')">🌱 Simple</button><button class="${beg()?'':'on'}" onclick="setRules('level','pro')">🎓 Accounting terms</button></div></div>
+    <div class="card" style="margin-top:16px"><h3>📋 Take the data with you</h3><p class="note">Copy the current entries as CSV, edit in Excel, then upload them back from the Entries tab.</p>
+      <div class="row"><button onclick="copyCsv('cashbook')">Copy cash book CSV</button><button onclick="copyCsv('passbook')">Copy passbook CSV</button></div></div>
+    <div class="card" style="margin-top:16px"><h3>💡 Things to try</h3><ol style="margin:0;padding-left:20px;line-height:1.8">
+      <li>Generate with <b>No mistakes</b>: the match rate should hit 100%.</li><li>Plant only <b>💥 bounced cheque</b> and see how profit changes.</li>
+      <li>Flip the <b>ground truth</b> in the top bar and compare the fixes.</li><li>Set dates to <b>3 days</b> and watch matches turn into problems.</li>
+      <li>Edit an amount in <b>Entries</b> and see a new mismatch appear.</li><li>Use <b>What if…</b> sliders in Forecast, or ask the chat.</li></ol></div></div></div>`}
+function setFlags(v){Object.keys(LAB.flags).forEach(k=>LAB.flags[k]=v);renderLab()}
+const generate=guard(async()=>{await post('/api/generate',{months:LAB.months,base:LAB.base,growth_pct:LAB.growth,seed:LAB.seed,flags:LAB.flags});lane='attention';await refresh();toast(`🧪 New scenario: ${ST.cashbook.length} cash book and ${ST.passbook.length} passbook entries`);show('recon')});
+const setRules=guard(async(k,v)=>{await post('/api/settings',{[k]:v});await refresh();toast('Updated – everything re-checked')});
+const csvCell=v=>/[",\n]/.test(v)?'"'+String(v).replace(/"/g,'""')+'"':v;
+async function copyCsv(k){const cols=k=='cashbook'?['date','particulars','ref','type','amount','category']:['date','description','ref','type','amount'];
+  const t=[cols.join(',')].concat((ST[k]||[]).map(r=>cols.map(c=>csvCell(r[c]??'')).join(','))).join('\n');
+  try{await navigator.clipboard.writeText(t);toast(`Copied ${ (ST[k]||[]).length} ${k} rows as CSV`)}catch(e){toast('Copy was blocked by the browser')}}
+
+/* ---------- SETUP WIZARD ---------- */
+const W={step:0,goals:new Set(['reconcile','insights','forecast','chat']),business:'',type:'Retail / Trading',level:'beginner',truth:'passbook',win:15,stale:90,source:'demo',cb_open:'',pb_open:''};
+const STEPS=['Welcome','Your goals','About you','Ground truth','Fine-tune','Your data','Review'];
+function openWizard(step=0){const s=S();if(s.goals)W.goals=new Set(s.goals);W.business=ST.company&&ST.company!='Uploaded data'&&!/demo/.test(ST.company)?ST.company:W.business;
+  if(s.truth)W.truth=s.truth;if(s.level)W.level=s.level;if(s.window_days)W.win=s.window_days;if(s.stale_days)W.stale=s.stale_days;if(s.business)W.type=s.business;
+  W.source=(ST.cashbook||[]).length?'keep':'demo';W.step=step;$('#wiz').classList.add('on');drawWiz()}
+const opt=(on,icon,title,desc,click,extra='',cls2='')=>`<div class="opt ${on?'on':''} ${cls2}" onclick="${click}">${extra}<div class="ic">${icon}</div><div><b>${title}</b><span class="d">${desc}</span></div><div class="ck">${on?'✓':''}</div></div>`;
+function canNext(){if(W.step==1)return W.goals.size>0;if(W.step==5&&W.source=='upload')return (ST.cashbook||[]).length>0&&(ST.passbook||[]).length>0;return true}
+function drawWiz(){
+  const st=W.step,w=$('#wiz');let body='';
+  const prog=st>0?`<div class="prog">${STEPS.slice(1).map((n,i)=>`<div class="dot ${i<st?'done':''}"><i></i></div>`).join('')}<span class="lbl">Step ${st} of ${STEPS.length-1} · ${STEPS[st]}</span></div>`:'';
+  if(st==0)body=`<div class="welcome"><div style="font-size:54px">⚖️</div><h1>Let's reconcile your books</h1>
+    <div class="sub">Answer a few quick questions and I'll compare your <b>cash book</b> with your <b>bank passbook</b>, find the differences, and explain each one in plain English.</div>
+    <div class="pair"><div class="bx">📒 Cash book<small>what you wrote</small></div><div class="eq">⇄</div><div class="bx">🏦 Passbook<small>what the bank recorded</small></div></div>
+    <button class="primary big" onclick="W.step=1;drawWiz()">Let's start →</button><div class="note" style="margin-top:14px">Takes about a minute · nothing is saved outside this session</div></div>`;
+  if(st==1)body=`<h1>What would you like help with?</h1><div class="sub">Pick everything that applies. This only decides which screens you see, and you can change it later.</div><div class="opts c2">
+    ${[['reconcile','🔍','Match my cash book and passbook','Find differences and prepare the Bank Reconciliation Statement'],['insights','📈','Understand my profit and business health','Sales, spending, margin, break-even and plain-English insights'],['forecast','🔮','Forecast the next few months','Trend-based projection with what-if sliders'],['chat','💬','Ask questions in chat','Type a question and get an answer from your own numbers']]
+     .map(([id,i,t,d])=>opt(W.goals.has(id),i,t,d,`togGoal('${id}')`)).join('')}</div>`;
+  if(st==2)body=`<h1>Tell me a little about you</h1><div class="sub">So the screens speak your language.</div>
+    <div class="card bigcard"><label class="note"><b>Business or project name</b></label><input id="w-biz" style="width:100%;margin:6px 0 16px;font-size:16px" placeholder="e.g. Mithila Traders" value="${esc(W.business)}" oninput="W.business=this.value">
+    <label class="note"><b>Type of business</b></label><div class="chips" style="margin:8px 0 16px">${['Retail / Trading','Services','Manufacturing','Student / practice'].map(t=>`<button class="chip ${W.type==t?'on':''}" onclick="W.type='${t}';drawWiz()">${t}</button>`).join('')}</div></div>
+    <h3 style="margin:20px 0 10px">How comfortable are you with accounting?</h3><div class="opts c2">
+    ${opt(W.level=='beginner','🌱',"I'm new to this",'Explain every item in simple words and show helpful hints.',"W.level='beginner';drawWiz()")}
+    ${opt(W.level=='pro','🎓','I know accounting','Keep it brief. Use standard accounting terms.',"W.level='pro';drawWiz()")}</div>`;
+  if(st==3)body=`<h1>Which record do you trust more?</h1><div class="sub">This is your <b>ground truth</b>. When the cash book and passbook disagree, I'll treat this one as correct and tell you how to fix the other. You can switch any time from the top bar.</div>
+    <div class="opts c2">
+    ${opt(W.truth=='passbook','🏦','Passbook (bank statement)','The bank is right.',"W.truth='passbook';drawWiz()",'<span class="rec">MOST COMMON</span>','vertical')
+      .replace('</span></div><div class="ck">','</span><ul><li>Items only in the bank statement get added to your cash book</li><li>Wrong amounts in your cash book get corrected</li><li>Best for: checking your own bookkeeping</li></ul></div><div class="ck">')}
+    ${opt(W.truth=='cashbook','📒','Cash book (my records)','My records are right.',"W.truth='cashbook';drawWiz()",'','vertical')
+      .replace('</span></div><div class="ck">','</span><ul><li>Items only in the bank statement become questions for the bank</li><li>Wrong amounts are flagged for the bank to correct</li><li>Best for: auditing the bank or disputing charges</li></ul></div><div class="ck">')}</div>
+    <div class="flow"><div class="bx">${W.truth=='passbook'?'🏦 Passbook<br><small>trusted</small>':'📒 Cash book<br><small>trusted</small>'}</div><div class="ar">→ compares →</div><div class="bx">${W.truth=='passbook'?'📒 Cash book<br><small>gets the fixes</small>':'🏦 Passbook<br><small>gets the questions</small>'}</div></div>`;
+  if(st==4)body=`<h1>Fine-tune the matching <span class="note">(optional)</span></h1><div class="sub">The recommended settings work for most people. Just press Continue if you're unsure.</div><div class="fine">
+    <div><h3>📅 How close must dates be?</h3><p class="note">A cheque can clear a few days after you write it. Two entries with the same amount this many days apart still count as the same transaction.</p>
+      <div class="chips">${[[7,'7 days'],[15,'15 days'],[30,'30 days']].map(([v,l])=>`<button class="chip ${W.win==v?'on':''}" onclick="W.win=${v};drawWiz()">${l}${v==15?' ★':''}</button>`).join('')}</div></div>
+    <div><h3>🕰 When is a cheque "stale"?</h3><p class="note">Banks usually refuse cheques older than 3 months. Older unpaid cheques get flagged.</p>
+      <div class="chips">${[[90,'90 days'],[180,'6 months'],[365,'1 year']].map(([v,l])=>`<button class="chip ${W.stale==v?'on':''}" onclick="W.stale=${v};drawWiz()">${l}${v==90?' ★':''}</button>`).join('')}</div></div></div><div class="hint">★ = recommended</div>`;
+  if(st==5){const nc=(ST.cashbook||[]).length,np=(ST.passbook||[]).length;
+    body=`<h1>Now, your data</h1><div class="sub">Try it with sample data first, or bring your own.</div><div class="opts c3">
+    ${opt(W.source=='demo','✨','Try the demo','12 months of a small trading business with realistic mistakes planted.',"W.source='demo';drawWiz()",'<span class="rec">EASIEST</span>','vertical')}
+    ${opt(W.source=='upload','⬆️','Upload my files','Two CSV files: your cash book and your passbook.',"W.source='upload';drawWiz()",'','vertical')}
+    ${opt(W.source=='manual','✍️','Enter manually','Start empty and type entries one by one.',"W.source='manual';drawWiz()",'','vertical')}</div>
+    ${W.source=='upload'?`<div class="card" style="margin-top:16px"><div class="upl"><label class="btn">⬆ Choose cash book CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('cashbook',this)"></label>${nc?`<span class="ok">✔ ${nc} rows loaded</span>`:''}
+      <label class="btn">⬆ Choose passbook CSV<input type="file" accept=".csv,.tsv,.txt,text/csv" hidden onchange="upload('passbook',this)"></label>${np?`<span class="ok">✔ ${np} rows loaded</span>`:''}</div>
+      <div class="upl"><span class="note">Opening balances (optional):</span><input type="number" placeholder="Cash book ₹" value="${W.cb_open}" oninput="W.cb_open=this.value" style="width:150px"><input type="number" placeholder="Passbook ₹" value="${W.pb_open}" oninput="W.pb_open=this.value" style="width:150px"></div>
+      <div class="upl"><button class="sm" onclick="copySample('cashbook')">📋 Copy sample cash book CSV</button><button class="sm" onclick="copySample('passbook')">📋 Copy sample passbook CSV</button></div>
+      ${!(nc&&np)?'<div class="hint">Upload both files to continue.</div>':''}
+      ${nc||np?`<div class="grid two-eq" style="margin-top:14px">${['cashbook','passbook'].filter(k=>(ST[k]||[]).length).map(k=>`<div><b class="note">${k=='cashbook'?'📒 Cash book':'🏦 Passbook'} · first 5 of ${ST[k].length} rows</b><div class="scroll" style="max-height:none;margin-top:6px"><table style="font-size:12px"><tbody>${ST[k].slice(0,5).map(r=>`<tr><td>${r.date}</td><td>${esc((r.particulars||r.description||'').slice(0,22))}</td><td class="r ${r.type=='receipt'||r.type=='deposit'?'pos':'neg'}">${inr(r.amount)}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}</div>`:''}</div>`:''}
+    ${W.source=='keep'?`<div class="hint">Keeping the ${nc} cash book and ${np} passbook entries you already have.</div>`:''}`}
+  if(st==6){const g=[...W.goals],T=TRUTH[W.truth];
+    body=`<h1>All set${W.business?`, ${esc(W.business)}`:''}! 🎉</h1><div class="sub">Here's what I'll do. Press the button and I'll run the reconciliation.</div>
+    <div class="sumrow"><span class="e">🎯</span><div><b>Your goals</b><small>${g.map(x=>({reconcile:'Reconcile',insights:'Profit & health',forecast:'Forecast',chat:'Chat'}[x])).join(' · ')}</small></div></div>
+    <div class="sumrow"><span class="e">${T.icon}</span><div><b>Ground truth: ${T.name}</b><small>${W.truth=='passbook'?'Differences are fixed in your cash book':'Differences become questions for the bank'}</small></div></div>
+    <div class="sumrow"><span class="e">🔧</span><div><b>Matching rules</b><small>Dates within ${W.win} days · cheques stale after ${W.stale} days</small></div></div>
+    <div class="sumrow"><span class="e">${W.level=='beginner'?'🌱':'🎓'}</span><div><b>${W.level=='beginner'?'Plain-English explanations on':'Compact accounting view'}</b><small>${esc(W.type)}</small></div></div>
+    <div class="sumrow"><span class="e">${{demo:'✨',upload:'⬆️',manual:'✍️',keep:'📂'}[W.source]}</span><div><b>Data: ${{demo:'demo dataset',upload:'your uploaded files',manual:'start empty',keep:'your existing entries'}[W.source]}</b><small>You can edit, add or delete entries any time</small></div></div>`}
+  const foot=st==0?'':`<div class="foot"><button onclick="W.step=${Math.max(0,st-1)};drawWiz()">← Back</button><span class="sp"></span>
+     ${S().onboarded?`<button onclick="closeWizard()">Cancel</button>`:''}
+     ${st<6?`<button class="primary big" ${canNext()?'':'disabled'} onclick="W.step=${st+1};drawWiz()">Continue →</button>`:`<button class="primary big" onclick="finishWizard()">🚀 Run reconciliation</button>`}</div>`;
+  w.innerHTML=`<div class="wz">${prog}<div class="stepbox">${body}</div>${foot}</div>`;w.scrollTop=0}
+function togGoal(id){W.goals.has(id)?W.goals.delete(id):W.goals.add(id);drawWiz()}
+function closeWizard(){$('#wiz').classList.remove('on')}
+const finishWizard=guard(async()=>{
+  await post('/api/settings',{onboarded:true,truth:W.truth,window_days:W.win,stale_days:W.stale,level:W.level,goals:[...W.goals],business:W.type,company:W.business||undefined,
+    ...(W.source=='upload'?{cb_open:W.cb_open||0,pb_open:W.pb_open||0}:{})});
+  if(W.source=='demo')await post('/api/demo');
+  await refresh();closeWizard();lane='attention';
+  if(W.source=='manual'){show('records');toast('Add your first entry with “＋ Add entry”.');return}
+  show('dash');startTour()});
+
+/* ---------- guided tour (spotlight) ---------- */
+let TS=[],ti=0;
+function buildTour(){const g=S().goals||[],T=TRUTH[S().truth],a=[];
+  a.push({t:'dash',sel:'#hero',x:`This is your reconciliation score. ${REC.stats.match_rate}% of your cash book entries already match the passbook, and the headline tells you what needs attention.`});
+  if(g.includes('reconcile')){
+    a.push({t:'recon',sel:'#lanes',x:'Everything is sorted into three boxes: ✅ matched, 🛠 needs your action, and ⏳ just waiting for the bank. Click a box to see what is inside.'});
+    a.push({t:'recon',sel:'#fixbtn',x:S().truth=='passbook'?'You chose the passbook as the ground truth, so one click fixes your cash book: missing bank items get recorded, wrong amounts corrected, duplicates removed.':'You chose the cash book as the ground truth, so one click raises questions for the bank instead of changing your records.'});
+    a.push({t:'recon',sel:'#brs',x:`The statement starts from your ${T.name} balance and walks, line by line, to the other balance. When both agree you see ✔ Ties out.`})}
+  a.push({t:'records',sel:'#rtable',x:'Every entry can be added, edited or deleted. The reconciliation re-checks instantly. Use ⬆ to upload your own CSV files.'});
+  if(g.includes('forecast'))a.push({t:'proj',sel:'#t-proj .card',x:'Drag the sliders to see how a change in sales or spending would change your profit over the next months.'});
+  if(g.includes('chat'))a.push({t:'chat',sel:'#t-chat .card',x:'Ask in plain English: “What should I fix first?” or “What if sales grow 10%?”. Answers come straight from your numbers.'});
+  a.push({t:'lab',sel:'#t-lab .card',x:'The Lab is your playground: generate new scenarios with the mistakes you choose, change the matching rules, and watch the results react.'});
+  return a}
+function endSpot(){$$('.spot').forEach(e=>e.classList.remove('spot'))}
+function startTour(){if(REC.empty&&MET.empty){toast('Load some data first (Setup)');return}TS=buildTour();ti=-1;tourStep(1)}
+function tourStep(d){ti+=d;if(ti<0)ti=0;if(ti>=TS.length){endTour();return}const s=TS[ti];endSpot();show(s.t);
+  $('#tour-n').textContent=`Guided tour · ${ti+1} of ${TS.length}`;$('#tour-t').textContent=s.x;$('#tour-next').textContent=ti==TS.length-1?'Finish ✓':'Next ▶';$('#tour').style.display='flex';
+  setTimeout(()=>{const e=$(s.sel);if(e){e.classList.add('spot');e.scrollIntoView({block:'center',behavior:'smooth'})}},120)}
+function endTour(){$('#tour').style.display='none';endSpot();show('dash')}
+window.addEventListener('resize',()=>{const on=$('nav a.on').dataset.t;if(on=='dash')drawDash();if(on=='proj')drawProj()});
+refreshG().then(()=>{if(!S().onboarded)openWizard(0);else{const h=location.hash.slice(1);if(h&&$('#t-'+h))show(h)}});
+</script>
+</body>
+</html>

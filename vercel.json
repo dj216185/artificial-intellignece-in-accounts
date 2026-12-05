@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/build-static.js --vercel",
+  "outputDirectory": "dist",
+  "installCommand": "pnpm install",
+  "functions": { "api/**/*.js": { "maxDuration": 60 } }
+}

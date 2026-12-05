@@ -1,0 +1,75 @@
+date,particulars,ref,type,amount,category
+2025-10-01,Loan interest - Term loan,ECS-LI-102025,payment,8500,Loan Interest
+2025-10-03,Sales - Jha Enterprises,CHQ471030,receipt,279276.85,Sales
+2025-10-05,Rent - Shop premises,100203,payment,60000,Rent
+2025-10-06,Purchases - Kisan Agro Supplies,100201,payment,403348.04,Purchases
+2025-10-10,Sales - Gupta Electricals,UTR5781183222,receipt,287092.19,Sales
+2025-10-12,Utilities - Electricity & water,100204,payment,16589.63,Utilities
+2025-10-15,Marketing - Local ads,100205,payment,26896.71,Marketing
+2025-10-17,Sales - Ravi Kumar & Sons,CHQ423365,receipt,308641.25,Sales
+2025-10-19,Purchases - Bharat Wholesale,100202,payment,330012.03,Purchases
+2025-10-22,Transport - Freight,100206,payment,12925.69,Transport
+2025-10-25,Sales - Gupta Electricals,UTR7047962732,receipt,279000.5,Sales
+2025-10-28,Salaries - Staff,NEFT-SAL-102025,payment,150000,Salaries
+2025-11-01,Loan interest - Term loan,ECS-LI-112025,payment,8500,Loan Interest
+2025-11-03,Sales - Verma & Sons,CHQ436068,receipt,225553.74,Sales
+2025-11-05,Rent - Shop premises,100209,payment,60000,Rent
+2025-11-06,Purchases - Bharat Wholesale,100207,payment,439486.48,Purchases
+2025-11-10,Sales - Verma & Sons,UTR3966284567,receipt,373413.42,Sales
+2025-11-12,Utilities - Electricity & water,100210,payment,15049.79,Utilities
+2025-11-15,Marketing - Local ads,100211,payment,34370.36,Marketing
+2025-11-17,Sales - Mithila Stores,CHQ464382,receipt,409312.77,Sales
+2025-11-19,Purchases - National Distributors,100208,payment,359579.84,Purchases
+2025-11-22,Transport - Freight,100212,payment,15365.22,Transport
+2025-11-25,Sales - Verma & Sons,CHQ453496,receipt,256451.16,Sales
+2025-11-28,Salaries - Staff,NEFT-SAL-112025,payment,150000,Salaries
+2025-12-01,Loan interest - Term loan,ECS-LI-122025,payment,8500,Loan Interest
+2025-12-03,Sales - Gupta Electricals,UTR2736429881,receipt,230788.57,Sales
+2025-12-05,Rent - Shop premises,100215,payment,60000,Rent
+2025-12-06,Purchases - National Distributors,100213,payment,329040.54,Purchases
+2025-12-10,Sales - Singh Hardware,CHQ411189,receipt,262083.15,Sales
+2025-12-12,Utilities - Electricity & water,100216,payment,17241.99,Utilities
+2025-12-15,Marketing - Local ads,100217,payment,33944.53,Marketing
+2025-12-15,Drawings - Proprietor,100219,payment,40000,Drawings
+2025-12-17,Sales - Gupta Electricals,UTR5099093070,receipt,171376.33,Sales
+2025-12-19,Purchases - Bharat Wholesale,100214,payment,269214.99,Purchases
+2025-12-22,Transport - Freight,100218,payment,18017.86,Transport
+2025-12-25,Sales - Ravi Kumar & Sons,UTR9341014726,receipt,299957.31,Sales
+2025-12-28,Salaries - Staff,NEFT-SAL-122025,payment,150000,Salaries
+2026-01-01,Loan interest - Term loan,ECS-LI-012026,payment,8500,Loan Interest
+2026-01-03,Sales - Verma & Sons,CHQ481453,receipt,281081.4,Sales
+2026-01-05,Rent - Shop premises,100222,payment,60000,Rent
+2026-01-06,Purchases - National Distributors,100220,payment,297207.49,Purchases
+2026-01-10,Sales - Mithila Stores,CHQ450130,receipt,167367.01,Sales
+2026-01-12,Utilities - Electricity & water,100223,payment,14228.15,Utilities
+2026-01-15,Marketing - Local ads,100224,payment,37581.01,Marketing
+2026-01-17,Sales - Sharma Agencies,CHQ450541,receipt,200573.15,Sales
+2026-01-19,Purchases - Kisan Agro Supplies,100221,payment,243169.77,Purchases
+2026-01-22,Transport - Freight,100225,payment,16468.27,Transport
+2026-01-25,Sales - Verma & Sons,UTR9261828373,receipt,236510.48,Sales
+2026-01-28,Salaries - Staff,NEFT-SAL-012026,payment,150000,Salaries
+2026-02-01,Loan interest - Term loan,ECS-LI-022026,payment,8500,Loan Interest
+2026-02-03,Sales - Verma & Sons,CHQ464240,receipt,220673.53,Sales
+2026-02-05,Rent - Shop premises,100228,payment,60000,Rent
+2026-02-06,Purchases - National Distributors,100226,payment,338169.0,Purchases
+2026-02-10,Sales - Verma & Sons,CHQ429561,receipt,201982.01,Sales
+2026-02-12,Utilities - Electricity & water,100229,payment,14062.8,Utilities
+2026-02-15,Marketing - Local ads,100230,payment,34441.1,Marketing
+2026-02-17,Sales - Patel Distributors,CHQ469395,receipt,315820.29,Sales
+2026-02-19,Purchases - Kisan Agro Supplies,100227,payment,276683.73,Purchases
+2026-02-22,Transport - Freight,100231,payment,15722.26,Transport
+2026-02-25,Sales - Jha Enterprises,CHQ473983,receipt,254470.69,Sales
+2026-02-28,Salaries - Staff,NEFT-SAL-022026,payment,150000,Salaries
+2026-03-01,Loan interest - Term loan,ECS-LI-032026,payment,8500,Loan Interest
+2026-03-03,Sales - Jha Enterprises,UTR2551884376,receipt,293827.0,Sales
+2026-03-05,Rent - Shop premises,100234,payment,60000,Rent
+2026-03-06,Purchases - National Distributors,100232,payment,339692.45,Purchases
+2026-03-10,Sales - Kumari Retail,CHQ450068,receipt,284141.91,Sales
+2026-03-12,Utilities - Electricity & water,100235,payment,14944.13,Utilities
+2026-03-15,Marketing - Local ads,100236,payment,28006.98,Marketing
+2026-03-15,Drawings - Proprietor,100238,payment,40000,Drawings
+2026-03-17,Sales - Jha Enterprises,UTR7380969441,receipt,188097.86,Sales
+2026-03-19,Purchases - National Distributors,100233,payment,277930.18,Purchases
+2026-03-22,Transport - Freight,100237,payment,16715.47,Transport
+2026-03-25,Sales - Singh Hardware,CHQ486108,receipt,231637.0,Sales
+2026-03-28,Salaries - Staff,NEFT-SAL-032026,payment,150000,Salaries

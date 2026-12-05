@@ -1,0 +1,46 @@
+date,particulars,ref,type,amount,category
+2026-01-01,Loan interest - Term loan,ECS-LI-012026,payment,8500,Loan Interest
+2026-01-03,Sales - Ravi Kumar & Sons,UTR3174801331,receipt,88269.08,Sales
+2026-01-03,Sales - Gupta Electricals,CHQ455120,receipt,78000,Sales
+2026-01-05,Rent - Shop premises,100203,payment,60000,Rent
+2026-01-06,Purchases - Kisan Agro Supplies,100201,payment,92650.94,Purchases
+2026-01-10,Sales - Gupta Electricals,CHQ469392,receipt,53609.1,Sales
+2026-01-12,Utilities - Electricity & water,100204,payment,13985.84,Utilities
+2026-01-14,Repairs - Kumar Electricals,190001,payment,9800,Repairs
+2026-01-15,Marketing - Local ads,100205,payment,34284.65,Marketing
+2026-01-17,Sales - Anand Traders,CHQ462780,receipt,77593.76,Sales
+2026-01-19,Purchases - Bharat Wholesale,100202,payment,75805.32,Purchases
+2026-01-20,Purchases - Sharma Agencies,190002,payment,54300,Purchases
+2026-01-22,Transport - Freight,100206,payment,14704.58,Transport
+2026-01-25,Sales - Anand Traders,CHQ412620,receipt,51903.15,Sales
+2026-01-28,Salaries - Staff,NEFT-SAL-012026,payment,150000,Salaries
+2026-02-01,Loan interest - Term loan,ECS-LI-022026,payment,8500,Loan Interest
+2026-02-03,Sales - Jha Enterprises,UTR9866416646,receipt,74045.21,Sales
+2026-02-05,Rent - Shop premises,100209,payment,60000,Rent
+2026-02-06,Purchases - Sunrise Suppliers,100207,payment,102116.33,Purchases
+2026-02-08,Utilities - Electricity bill,190003,payment,16820,Utilities
+2026-02-08,Utilities - Electricity bill,190003,payment,16820,Utilities
+2026-02-10,Sales - Anand Traders,UTR7206815817,receipt,71159.01,Sales
+2026-02-12,Utilities - Electricity & water,100210,payment,16143.6,Utilities
+2026-02-15,Marketing - Local ads,100211,payment,28195.82,Marketing
+2026-02-17,Sales - Patel Distributors,CHQ488815,receipt,81406.2,Sales
+2026-02-19,Purchases - Sunrise Suppliers,100208,payment,83549.73,Purchases
+2026-02-22,Transport - Freight,100212,payment,12499.95,Transport
+2026-02-25,Sales - Jha Enterprises,CHQ456796,receipt,72785.91,Sales
+2026-02-28,Salaries - Staff,NEFT-SAL-022026,payment,150000,Salaries
+2026-03-01,Loan interest - Term loan,ECS-LI-032026,payment,8500,Loan Interest
+2026-03-03,Sales - Gupta Electricals,CHQ438808,receipt,85221.86,Sales
+2026-03-05,Rent - Shop premises,100215,payment,60000,Rent
+2026-03-06,Purchases - Bharat Wholesale,100213,payment,108723.17,Purchases
+2026-03-10,Sales - Gupta Electricals,CHQ459404,receipt,95091.5,Sales
+2026-03-12,Utilities - Electricity & water,100216,payment,16345.63,Utilities
+2026-03-15,Marketing - Local ads,100217,payment,36102.65,Marketing
+2026-03-15,Drawings - Proprietor,100219,payment,40000,Drawings
+2026-03-17,Sales - Patel Distributors,CHQ461939,receipt,70588.15,Sales
+2026-03-19,Purchases - National Distributors,100214,payment,88955.32,Purchases
+2026-03-22,Transport - Freight,100218,payment,12973.27,Transport
+2026-03-25,Sales - Verma & Sons,UTR1110094409,receipt,71806.4,Sales
+2026-03-28,Salaries - Staff,NEFT-SAL-032026,payment,150000,Salaries
+2026-03-29,Transport - Safe Express,190004,payment,17400,Transport
+2026-03-30,Sales - Anand Traders,CHQ471230,receipt,64000,Sales
+2026-03-30,Marketing - Daily ad insert,190005,payment,26500,Marketing

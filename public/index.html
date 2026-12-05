@@ -216,14 +216,61 @@ table.jr{width:100%;border-collapse:collapse;font-size:14px}
 #cap .pbar{height:3px;background:#ffffff22;border-radius:9px;margin-top:10px;overflow:hidden}#cap .pbar i{display:block;height:100%;background:var(--gold);width:0}
 #cap .row2{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}#cap button{background:#ffffff14;border-color:#ffffff30;color:#fff;padding:5px 12px;font-size:13px}
 .kbd{font:11px ui-monospace,Menlo,monospace;border:1px solid #ffffff40;border-radius:4px;padding:0 4px;margin-left:auto;color:#8ea3c4}
+
+/* ---- title-slide masthead on the home screen ---- */
+body.home .mast{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% -10%,#2a5bd755,transparent 60%),radial-gradient(700px 380px at 0% 110%,#c9a22733,transparent 60%),linear-gradient(160deg,#081830,#0b1f3a 45%,#14386a)}
+body.home .mast .in{text-align:center;padding:64px 20px 56px;max-width:1000px}
+body.home .mast .kick{font-size:12.5px}
+body.home .mast h1{font-size:clamp(32px,5.4vw,60px);margin:14px 0 18px;letter-spacing:-.02em}
+body.home .mast .team{justify-content:center;font-size:14.5px}
+body.home .mast .team b{padding:5px 15px}
+body.home .mast .tag2{display:block;color:#b8c6dc;font-size:clamp(15px,1.6vw,18px);margin:-4px auto 22px;max-width:640px}
+.mast .tag2{display:none}
+body.home .mast::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+.mast .in{transition:padding .3s}
+/* ---- full-screen presentation ---- */
+#deck{position:fixed;inset:0;z-index:60;display:none;background:#081830;color:#fff}
+body.pres{overflow:hidden}
+body.pres #deck{display:block}
+body.pres #deck.see{background:transparent;pointer-events:none}
+body.pres #deck.see .slide{display:none}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;
+ background:radial-gradient(900px 500px at 85% -10%,#2a5bd755,transparent 60%),radial-gradient(800px 450px at 0% 110%,#c9a22733,transparent 60%),linear-gradient(160deg,#081830,#0b1f3a 45%,#14386a);animation:up .5s both}
+.slide .kick{font-size:clamp(12px,1.3vw,16px);letter-spacing:.2em;text-transform:uppercase;color:#e8d48a;font-weight:700}
+.slide h1{font-size:clamp(36px,6vw,78px);line-height:1.08;margin:18px 0 22px;letter-spacing:-.02em;max-width:1100px}
+.slide p{color:#c3d0e4;font-size:clamp(16px,1.8vw,22px);max-width:820px;margin:0 0 26px}
+.slide .team{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.slide .team b{border:1px solid #ffffff3a;background:#ffffff12;border-radius:99px;padding:8px 20px;font-size:clamp(14px,1.4vw,18px);font-weight:600}
+.slide .rule{width:120px;height:3px;background:var(--gold);border-radius:3px;margin:8px auto 0}
+.slide .stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin:6px 0 28px}
+.slide .stats div{background:#ffffff10;border:1px solid #ffffff26;border-radius:16px;padding:18px 26px;min-width:180px}
+.slide .stats b{display:block;font-size:clamp(30px,3.6vw,46px);line-height:1.1}.slide .stats span{color:#b8c6dc;font-size:14px}
+/* window slides: the app itself, full screen with a slide header */
+body.pres .mast,body.pres .foot,body.pres .side,body.pres .mbar,body.pres #home{display:none!important}
+body.pres #wrap{max-width:none;padding:0;margin:0}
+body.pres .shell{position:fixed;inset:0;border-radius:0;border:0;grid-template-columns:1fr;z-index:50}
+body.pres .main{padding-top:112px;padding-bottom:76px;overflow:auto;height:100vh}
+body.pres .pane{max-width:1240px;margin:0 auto;padding:22px 28px}
+#shead{position:fixed;top:0;left:0;right:0;z-index:61;display:none;background:linear-gradient(90deg,#081830,#0f2a50);color:#fff;padding:20px 40px 18px;border-bottom:3px solid var(--gold)}
+body.pres #shead.on{display:flex;gap:20px;align-items:flex-end}
+#shead .no{font:800 clamp(28px,3vw,40px)/1 Inter,system-ui;color:var(--gold);min-width:64px}
+#shead h2{font-size:clamp(22px,2.4vw,32px);line-height:1.15}#shead p{margin:4px 0 0;color:#b8c6dc;font-size:clamp(14px,1.3vw,17px)}
+#shead .ev{margin-left:auto;text-align:right;font-size:12px;color:#8ea3c4;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+#sfoot{position:fixed;left:0;right:0;bottom:0;z-index:62;display:none;align-items:center;gap:14px;padding:12px 28px;background:#081830f2;color:#c9d6ea;font-size:13px}
+body.pres #sfoot{display:flex}
+#sfoot .dots{display:flex;gap:7px}#sfoot .dots i{width:9px;height:9px;border-radius:50%;background:#ffffff33;cursor:pointer}#sfoot .dots i.on{background:var(--gold);width:26px;border-radius:9px}
+#sfoot .pb{flex:1;height:3px;background:#ffffff1f;border-radius:9px;overflow:hidden}#sfoot .pb i{display:block;height:100%;width:0;background:var(--gold)}
+#sfoot button{background:#ffffff14;border-color:#ffffff30;color:#fff;padding:6px 14px;font-size:13px}#sfoot button:hover{background:#ffffff26;color:#fff}
+#sfoot .auto.on{background:var(--gold);color:#081830;border-color:var(--gold)}
 @media print{.side,.mbar .noprint,.snav{display:none!important}.shell{display:block;border:0;box-shadow:none}.pane{display:none!important}body.ps #p-statement{display:block!important}body.ps #home{display:none}}
 </style>
 </head>
-<body>
+<body class="home">
 <header class="mast"><div class="in">
   <div class="kick">Ideathon · Exhibition organised by DPS Doranda, Ranchi</div>
   <h1>Application of Artificial Intelligence in Accounting</h1>
-  <div class="team"><span>Team</span><b>Aarav Sharma</b><b>Shaurya Vardhan</b><b>Anuj Kumar</b></div>
+  <span class="tag2">An AI agent that reads a cash book and a bank passbook, finds every difference and prepares the Bank Reconciliation Statement.</span>
+  <div class="team"><span>Team</span><b>Aarav Sharma</b><b>Shaurya Vardhan</b><b>Anuj Kumar Tiwari</b><b>Aniket Bhalla</b></div>
 </div></header>
 <main class="wrap" id="wrap">
   <div id="home">
@@ -278,7 +325,9 @@ table.jr{width:100%;border-collapse:collapse;font-size:14px}
   <div class="foot">Files are read in this browser session only and are not stored.</div>
 </main>
 <div id="toast"></div>
-<div id="cap" role="status"><b id="capT"></b><span id="capS"></span><div class="pbar"><i id="capP"></i></div><div class="row2"><button onclick="presStep(-1)">Back</button><button onclick="presStep(1)">Next</button><button onclick="stopPresent()">Stop</button></div></div>
+<div id="deck"><div class="slide" id="slide"></div></div>
+<div id="shead"><div class="no" id="sNo"></div><div><h2 id="sT"></h2><p id="sS"></p></div><div class="ev">DPS Doranda, Ranchi<br>AI in Accounting</div></div>
+<div id="sfoot"><button onclick="presStep(-1)">← Back</button><div class="dots" id="sDots"></div><div class="pb"><i id="sPb"></i></div><button class="auto on" id="sAuto" onclick="toggleAuto()">Auto ▶</button><button onclick="presStep(1)">Next →</button><button onclick="stopPresent()">Exit (Esc)</button></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -482,12 +531,12 @@ function go(p){$$('#snav button[data-p]').forEach(b=>b.classList.toggle('on',b.d
   if(p=='insights'&&DONE)requestAnimationFrame(()=>$$('#p-insights [data-w]').forEach(i=>i.style.width=i.dataset.w+'%'));if(p=='overview'&&DONE)requestAnimationFrame(animFx);window.scrollTo({top:$('#wrap').offsetTop-8,behavior:'smooth'})}
 $$('#snav button[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
 function lock(on){$$('#snav button[data-p]').forEach(b=>{if(b.dataset.p!='activity')b.disabled=on})}
-function newRec(){stopPresent();DONE=false;RUNNING=false;clearFile('cashbook');clearFile('passbook');CTX={name:''};$('#app').style.display='none';$('#home').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+function newRec(){stopPresent();DONE=false;RUNNING=false;clearFile('cashbook');clearFile('passbook');CTX={name:''};$('#app').style.display='none';$('#home').style.display='block';document.body.classList.add('home');window.scrollTo({top:0,behavior:'smooth'})}
 function printStatement(){if(!DONE){toast('Prepare a reconciliation first.');return}go('statement');document.body.classList.add('ps');setTimeout(()=>window.print(),200)}
 window.addEventListener('afterprint',()=>document.body.classList.remove('ps'));
 
 async function run(){
-  if(RUNNING)return;RUNNING=true;DONE=false;APPLIED=null;SNAP=null;MF='all';stopPresent();refreshGo();$('#home').style.display='none';$('#app').style.display='grid';lock(true);T0=Date.now();$('#log').innerHTML='';$('#bd').style.display='none';
+  if(RUNNING)return;RUNNING=true;DONE=false;APPLIED=null;SNAP=null;MF='all';stopPresent();refreshGo();$('#home').style.display='none';$('#app').style.display='grid';document.body.classList.remove('home');lock(true);T0=Date.now();$('#log').innerHTML='';$('#bd').style.display='none';
   $('#pbadge').innerHTML='<span class="chip off"><span class="dot"></span>AI working</span>';$('#sco').textContent=CTX.name||'Your books';$('#crumb').textContent=(CTX.name||'Your books')+' · reconciliation';
   $('#wt').textContent='AI working in background';$('#ws').textContent='Reading, recognising and matching your books.';go('activity');
   SG=[{id:'read_cashbook',label:'Reading the cash book'},{id:'ai_cashbook',label:'Recognising cash book columns',ai:true},{id:'read_passbook',label:'Reading the passbook'},{id:'ai_passbook',label:'Recognising passbook columns',ai:true},{id:'cat',label:'Categorising unclear cash book entries',ai:true},{id:'match',label:'Matching every entry between the two books',ai:true},{id:'explain',label:'Writing the explanation',ai:true}];
@@ -503,7 +552,7 @@ async function run(){
     await stage('explain',mode=='ai'?'ok':'warn',mode=='ai'?'Explanation written by the AI from your figures':'AI not connected, so the built-in explanation is shown');
     const live=await api('/api/state');ST={...ST,cashbook:live.cashbook,passbook:live.passbook,cb_open:live.cb_open,pb_open:live.pb_open};
     log('Done. Preparing your windows: Overview, Statement, Entries, Insights, Ask AI.','hd');$('#wt').textContent='AI finished';$('#ws').textContent='Your reconciliation is ready. Use the menu on the left to explore it.';$('#pg').style.width='100%';
-    buildAll(say,mode);DONE=true;lock(false);await sleep(500);go('overview')
+    T1=Date.now();buildAll(say,mode);DONE=true;lock(false);await sleep(500);go('overview')
   }catch(e){const r_=SG.find(x=>x.state=='run');if(r_){r_.state='fail';r_.detail=e.message;drawStages()}log('× '+e.message,'er');$('#wt').textContent='Something went wrong';$('#ws').textContent=e.message;toast(e.message,6000);$('#pbadge').innerHTML='<span class="badge no">Stopped</span>'}
   RUNNING=false;refreshGo()}
 
@@ -705,18 +754,33 @@ async function rebuild(){REC=await api('/api/reconcile');const live=await api('/
   drawOverview();drawMatching();drawStatement();drawCorrections();drawEntriesShell();drawInsights()}
 
 /* ---------- present mode (for the exhibition stand) ---------- */
-const TOUR=[['overview','The AI read both books','Summary of the reconciliation: how many entries matched, what needs action and what is only timing.'],
- ['matching','Every entry, side by side','Green rows were paired automatically by reference, amount and date. The rest are the differences.'],
- ['statement','The Bank Reconciliation Statement','Prepared in the textbook format. Click any line to see the entries behind it.'],
- ['corrections','Journal entries, written by the AI','Rectification entries and the amended cash book. One click posts them.'],
- ['entries','Each difference, explained','Every item comes with the reason and the suggested fix.'],
- ['insights','What the books are telling us','Cash flow, top customers, bank clearing time and data health.']];
-let PI=-1,PT=null;
-function present(){if(!DONE){toast('Prepare a reconciliation first.');return}PI=-1;$('#cap').style.display='block';presStep(1)}
-function presStep(d){clearTimeout(PT);PI+=d;if(PI<0)PI=0;if(PI>=TOUR.length){stopPresent();return}const[p,t,s]=TOUR[PI];go(p);$('#capT').textContent=`${PI+1}/${TOUR.length} · ${t}`;$('#capS').textContent=s;
-  const bar=$('#capP');bar.style.transition='none';bar.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='width 7s linear';bar.style.width='100%'}));PT=setTimeout(()=>presStep(1),7000)}
-function stopPresent(){clearTimeout(PT);PI=-1;$('#cap').style.display='none'}
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key=='Escape')stopPresent();
+const TEAM=['Aarav Sharma','Shaurya Vardhan','Anuj Kumar Tiwari','Aniket Bhalla'];
+const teamHtml=()=>`<div class="team">${TEAM.map(t=>`<b>${t}</b>`).join('')}</div>`;
+const TOUR=[
+ ['title'],
+ ['slide','The problem',()=>`<div class="kick">Why it matters</div><h1>Two books. One bank account.<br>They never agree.</h1><p>Every month an accountant compares the cash book with the bank passbook line by line, to find cheques in transit, bank charges, bounced cheques and typing errors. It is slow and easy to get wrong.</p><div class="rule"></div>`],
+ ['slide','Our solution',()=>`<div class="kick">Our solution</div><h1>An AI agent that does the reconciliation</h1><p>Upload two CSV files. The AI recognises the columns, pairs every entry, explains each difference and writes the journal entries.</p><div class="stats"><div><b>${REC.stats.cb_count+REC.stats.pb_count}</b><span>entries read</span></div><div><b>${REC.stats.match_rate}%</b><span>matched automatically</span></div><div><b>${Math.max(1,Math.round((T1-T0)/1000))}s</b><span>to prepare the BRS</span></div></div>`],
+ ['activity','The AI at work','It reads both files, recognises the columns and pairs the entries.'],
+ ['overview','What the AI found','How many entries matched, what needs action and what is only timing.'],
+ ['matching','Every entry, side by side','Green rows were paired automatically. The rest are the differences.'],
+ ['statement','Bank Reconciliation Statement','Prepared in the standard format, and it ties out to the rupee.'],
+ ['corrections','Journal entries, written by the AI','Amended cash book first, then the BRS. One click posts the entries.'],
+ ['insights','What the books tell us','Cash flow, top customers, bank clearing time and data health.'],
+ ['slide','Thank you',()=>`<div class="kick">Ideathon · Exhibition organised by DPS Doranda, Ranchi</div><h1>Thank you</h1><p>Application of Artificial Intelligence in Accounting</p>${teamHtml()}<p style="margin-top:28px;font-size:15px">Questions welcome. Try it with your own cash book.</p>`]];
+let PI=-1,PT=null,AUTO=true,T1=0;
+function present(){if(!DONE){toast('Prepare a reconciliation first.');return}document.body.classList.add('pres');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}
+  $('#sDots').innerHTML=TOUR.map((_,i)=>`<i data-i="${i}"></i>`).join('');$$('#sDots i').forEach(d=>d.onclick=()=>{PI=+d.dataset.i-0;presStep(0)});PI=-1;presStep(1)}
+function presStep(d){clearTimeout(PT);PI+=d;if(PI<0)PI=0;if(PI>=TOUR.length){stopPresent();return}const s=TOUR[PI],deck=$('#deck');
+  $$('#sDots i').forEach((x,i)=>x.classList.toggle('on',i==PI));
+  if(s[0]=='title'){deck.classList.remove('see');$('#shead').classList.remove('on');$('#slide').innerHTML=`<div class="kick">Ideathon · Exhibition organised by DPS Doranda, Ranchi</div><h1>Application of Artificial Intelligence in Accounting</h1><p>Bank reconciliation, prepared by an AI agent${CTX.name?` · live demo with ${esc(CTX.name)}`:''}</p>${teamHtml()}`;resetSlide()}
+  else if(s[0]=='slide'){deck.classList.remove('see');$('#shead').classList.remove('on');$('#slide').innerHTML=s[2]();resetSlide()}
+  else{deck.classList.add('see');go(s[0]);$('.main').scrollTop=0;const n=TOUR.slice(0,PI+1).filter(x=>x[0]!='title'&&x[0]!='slide').length;$('#sNo').textContent=String(n).padStart(2,'0');$('#sT').textContent=s[1];$('#sS').textContent=s[2];$('#shead').classList.add('on')}
+  const bar=$('#sPb');bar.style.transition='none';bar.style.width='0';if(AUTO){requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition='width 8s linear';bar.style.width='100%'}));PT=setTimeout(()=>presStep(1),8000)}}
+function resetSlide(){const s=$('#slide');s.style.animation='none';s.offsetHeight;s.style.animation=''}
+function toggleAuto(){AUTO=!AUTO;$('#sAuto').classList.toggle('on',AUTO);$('#sAuto').textContent=AUTO?'Auto ▶':'Auto ❚❚';presStep(0)}
+function stopPresent(){clearTimeout(PT);if(PI<0&&!document.body.classList.contains('pres'))return;PI=-1;document.body.classList.remove('pres');$('#shead').classList.remove('on');$('#deck').classList.remove('see');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}if(DONE)go('overview')}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('pres'))stopPresent()});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key=='Escape')stopPresent();if((e.key=='p'||e.key=='P')&&DONE&&PI<0){present();return}
   if(PI>=0&&(e.key=='ArrowRight'||e.key==' ')){e.preventDefault();presStep(1)}if(PI>=0&&e.key=='ArrowLeft')presStep(-1);
   const order=['overview','matching','statement','corrections','entries','insights','ask','activity'];if(DONE&&/^[1-8]$/.test(e.key))go(order[+e.key-1])});
 
